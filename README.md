@@ -80,7 +80,7 @@ lado a lado. Veja [`app/LEIA-ME.md`](app/LEIA-ME.md).
 
 ## Testes
 
-`testes/auditoria.test.js` roda 188 situações num navegador simulado: 72 do ponto (relatórios fora do padrão, tolerância, turno noturno, meses, abono, ponto facultativo, virada da meia-noite, arquivo de dados fora do formato etc.) e 116 da Programação de Férias (ciclos, validação, dicas, melhor combinação, prazos, lembretes, e-mail, lançar na tabela, cópia do plano):
+`testes/auditoria.test.js` roda 193 situações num navegador simulado: 73 do ponto (relatórios fora do padrão, tolerância, turno noturno, meses, abono, ponto facultativo, virada da meia-noite, arquivo de dados fora do formato etc.) e 120 da Programação de Férias (ciclos, validação, dicas, melhor combinação, prazos, lembretes, e-mail, lançar na tabela, cópia do plano):
 
 ```
 cd testes
@@ -90,7 +90,7 @@ node auditoria.test.js ../index.html
 
 Termina com código de erro se algum caso falhar, e grava o detalhe em `testes/resultado.json`.
 
-Para rodar tudo, essas 188 mais as 118 do aplicativo (306 ao todo):
+Para rodar tudo, essas 193 mais as 118 do aplicativo (311 ao todo):
 
 ```
 cd app

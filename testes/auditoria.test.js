@@ -1172,6 +1172,59 @@ caso('Férias — lançar','Depois de corrigir a admissão (ciclo passa a acabar
   const ok=dentro.length>0&&dentro.every(x=>x[1]&&!x[2])&&fora.length>0&&fora.every(x=>!x[1]&&x[2])&&diaP(p,'2026-12-14').tipo==='ferias'&&diaP(p,'2026-12-15').tipo==='util'&&!diaP(p,'2026-12-15').lancFerias;
   return {ok,obs:`dentro do prazo: ${dentro.length} dias marcados · fora: ${fora.length} dias desmarcados, com aviso · depois de lançar: 14/12 ${diaP(p,'2026-12-14').tipo}, 15/12 ${diaP(p,'2026-12-15').tipo}`}});
 
+// ---------- REAUDITORIA DE 04/12/2026 (AUDITORIA-CARTINHAS-2026-12-04-ENTREGA.md) ----------
+const cartao=(p,k)=>(p.d.querySelector(`[data-ciclo="${k}"]`)||{textContent:''}).textContent.replace(/\s+/g,' ');
+caso('Férias — histórico','Arquivo com o mesmo período usufruído duas vezes (05 a 19/10): é aceito sem apagar nada, os 15 dias contam uma vez, a faixa não dá o ciclo por coberto e o ciclo pede revisão; apagar o repetido resolve',()=>{const p=abre();comPlano(p);const K='2025-03-15';
+  for(let i=0;i<2;i++)poePeriodo(p,K,{ini:'2026-10-05',fim:'2026-10-19',estado:'usufruido'});
+  const {q,ok:aceitou}=reabre(p);V(q).abre();
+  const t=cartao(q,K),fx=q.T('fFaixa'),tudo=q.T('ferias');
+  const a={n:cicloDe(q,K).periodos.length,usu:/Usufruído\s*15(?!\d)/.test(t),aviso:/Períodos sobrepostos:/.test(t)&&/têm 15 dias em comum/.test(t)&&/Nada foi apagado/.test(t),
+    prov:/Saldo provisório/.test(t)&&/se sobrepõem/.test(t),coberto:/estão programadas/.test(fx),card:/Períodos sobrepostos no histórico/.test(tudo)&&/cruzam no ciclo 2025\/2026/.test(tudo)};
+  clica(q,`[data-ciclo="${K}"] [data-pa="apagar"]`);clica(q,`[data-ciclo="${K}"] [data-pa="apagar"]`);
+  const t2=cartao(q,K),b={n:cicloDe(q,K).periodos.length,usu:/Usufruído\s*15(?!\d)/.test(t2),aviso:/Períodos sobrepostos/.test(q.T('ferias')),prov:/se sobrepõem/.test(t2)};
+  const ok=aceitou===true&&a.n===2&&a.usu&&a.aviso&&a.prov&&!a.coberto&&a.card&&b.n===1&&b.usu&&!b.aviso&&!b.prov;
+  return {ok,obs:`arquivo aceito: ${aceitou===true} · registros guardados: ${a.n} · usufruído 15 (não 30): ${a.usu} · aviso no ciclo: ${a.aviso} · saldo provisório: ${a.prov} · faixa diz "programadas": ${a.coberto} · cartão no topo: ${a.card} · depois de apagar o repetido: ${b.n} registro, usufruído 15: ${b.usu}, aviso: ${b.aviso}`}});
+
+caso('Férias — histórico','Os mesmos dias usufruídos em dois ciclos (05 a 19/10): os dois ciclos aparecem pedindo a decisão, dizem com qual ciclo coincidem e ficam com o saldo provisório; apagar um resolve',()=>{const p=abre();comPlano(p);const A='2025-03-15',B='2024-03-15';
+  poePeriodo(p,A,{ini:'2026-10-05',fim:'2026-10-19',estado:'usufruido'});poePeriodo(p,B,{ini:'2026-10-05',fim:'2026-10-19',estado:'usufruido'});
+  const {q,ok:aceitou}=reabre(p);V(q).abre();const ta=cartao(q,A),tb=cartao(q,B);
+  const a={entre:q.d.querySelectorAll('[data-sobre="entre"]').length,nomeA:/registrado no ciclo 2024\/2025/.test(ta),nomeB:/registrado no ciclo 2025\/2026/.test(tb),
+    doisCiclos:/contando nos dois ciclos/.test(ta)&&/de qual ciclo esses dias são/.test(ta),prov:/se sobrepõem/.test(ta)&&/se sobrepõem/.test(tb),coberto:/estão programadas/.test(q.T('fFaixa'))};
+  clica(q,`[data-ciclo="${B}"] [data-pa="apagar"]`);clica(q,`[data-ciclo="${B}"] [data-pa="apagar"]`);
+  const b={a:cicloDe(q,A).periodos.length,b:cicloDe(q,B).periodos.length,aviso:/Períodos sobrepostos/.test(q.T('ferias'))};
+  const ok=aceitou===true&&a.entre===2&&a.nomeA&&a.nomeB&&a.doisCiclos&&a.prov&&!a.coberto&&b.a===1&&b.b===0&&!b.aviso;
+  return {ok,obs:`avisos (um em cada ciclo): ${a.entre} · cada um nomeia o outro ciclo: ${a.nomeA&&a.nomeB} · pede a decisão: ${a.doisCiclos} · saldo provisório nos dois: ${a.prov} · depois de apagar o do ciclo 2024/2025: ficou ${b.a} no 2025/2026, aviso: ${b.aviso}`}});
+
+caso('Férias — histórico','Aprovado e usufruído nas mesmas datas, ou períodos que se cruzam em parte: cada dia conta uma vez no saldo e nos dias pendentes',()=>{
+  const p=abre();comPlano(p);const K='2025-03-15';
+  poePeriodo(p,K,{ini:'2026-10-05',fim:'2026-10-19',estado:'usufruido'});poePeriodo(p,K,{ini:'2026-10-05',fim:'2026-10-19',estado:'aprovado'});
+  const {q}=reabre(p);V(q).abre();const t=cartao(q,K),fx=q.T('fFaixa');
+  const mesmo=/Usufruído\s*15(?!\d)/.test(t)&&/Aprovado\s*0(?!\d)/.test(t)&&!/estão programadas/.test(fx);
+  const r=abre();comPlano(r);poePeriodo(r,K,{ini:'2026-10-05',fim:'2026-10-19',estado:'usufruido'});poePeriodo(r,K,{ini:'2026-10-12',fim:'2026-10-25',estado:'usufruido'});
+  const s=reabre(r).q;V(s).abre();const t2=cartao(s,K);
+  const parte=/Usufruído\s*21(?!\d)/.test(t2)&&/têm 8 dias em comum/.test(t2);
+  return {ok:mesmo&&parte,obs:`aprovado sobre usufruído: usufruído 15, aprovado 0, faixa não dá por coberto: ${mesmo} · 05–19/10 com 12–25/10: 21 dias distintos (não 29), 8 em comum: ${parte}`}});
+
+caso('Férias — prazos','Datas do Populis fora de ordem (escolha em 05/12, automática em 30/11, hoje 25/11): os dois eventos aparecem separados, sem prometer 10 dias "antes da programação automática", e a contagem usa a mais próxima; em ordem, a frase volta e diz a origem',()=>{
+  const p=abre('2026-11-25');comPlano(p);const K='2025-03-15',fd=(n,v)=>campoCiclo(p,K,'data-fd',n,v);
+  fd('dataEscolha','2026-12-05');fd('dataAutomatica','2026-11-30');
+  const t=p.T('ferias'),fx=p.T('fFaixa');
+  const conflito=/Datas do Populis não fecham/.test(t)&&/05\/12\/2026 \(daqui a 10 dias\)/.test(t)&&/30\/11\/2026 \(daqui a 5 dias\)/.test(t)&&!!p.d.querySelector('[data-datas="conflito"]');
+  const semPromessa=!/para marcar suas férias antes da programação automática/.test(t)&&!/Você tem 10 dias/.test(fx);
+  const proxima=/faltam 5 dias para a mais próxima/.test(fx);
+  fd('dataAutomatica','2026-11-20');const t2=p.T('ferias');
+  const passada=/Datas do Populis não fecham/.test(t2)&&/20\/11\/2026 \(já passou\)/.test(t2)&&/Confira se o Populis programou/.test(t2)&&/Você tem 10 dias para marcar/.test(p.T('fFaixa'));
+  fd('dataEscolha','2026-11-28');fd('dataAutomatica','2026-11-30');const t3=p.T('ferias');
+  const emOrdem=!/não fecham/.test(t3)&&!p.d.querySelector('[data-datas="conflito"]')&&/Você tem 3 dias para marcar suas férias antes da programação automática que você informou para 30\/11\/2026, sem dizer a origem/.test(t3);
+  fd('fonteDatas','e-mail do gestor');
+  const comFonte=/antes da programação automática prevista no Populis, em 30\/11\/2026 \(e-mail do gestor\)/.test(p.T('ferias'));
+  const ok=conflito&&semPromessa&&proxima&&passada&&emOrdem&&comFonte;
+  return {ok,obs:`cartão com os dois eventos (10 e 5 dias): ${conflito} · sem a promessa de 10 dias: ${semPromessa} · faixa: ${fx} · automática já passada (20/11): ${passada} · em ordem (28/11 e 30/11), sem origem: ${emOrdem} · com origem: ${comFonte}`}});
+
+caso('Ponto facultativo','A nota da tabela ensina a escolher o tipo Ponto facultativo, como o seletor, e não mais Feriado',()=>{const p=abre();const t=p.d.body.textContent.replace(/\s+/g,' ');
+  const nova=/se não houve expediente, mude o Tipo do dia para Ponto facultativo/.test(t),velha=/mude o Tipo do dia para Feriado/.test(t);
+  return {ok:nova&&!velha,obs:`nota manda escolher Ponto facultativo: ${nova} · ainda manda Feriado: ${velha}`}});
+
 // ---------- SAÍDA ----------
 Promise.all(PEND).then(()=>{
 R.sort((a,b)=>a.id-b.id);

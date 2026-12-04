@@ -224,7 +224,7 @@ window.pdfjsPronto.catch(()=>{});/* se falhar, a mensagem aparece quando o usuar
   </table>
   </div>
   <p class="note aviso"><b>Ferramenta de apoio, não oficial.</b> O registro que vale é o do SRP. Tudo roda no seu computador: nenhum dado é enviado para lugar nenhum.</p>
-  <p class="note">Regras, iguais às do SRP: dia útil = 8 h; o crédito do dia vai até 2 h, e o que passar é "crédito irregular", que não entra no saldo; passando de 8 h no dia, o intervalo precisa ter 1 h, e o que faltar é descontado; com número ímpar de batidas, a batida sem par é ignorada. O dia de hoje com batida aberta e os dias futuros não entram no saldo. Fins de semana, feriados e férias não têm carga. Ponto facultativo (Carnaval, Corpus Christi etc.): se não houve expediente, mude o Tipo do dia para Feriado. Abono (consulta, atestado etc.): digite as horas abonadas na coluna Abono (ex.: 4:00); elas cobrem o débito do dia. Os abonos do relatório do SRP já vêm preenchidos. Para corrigir um dia, edite as marcações; a marcação original do SRP fica anotada embaixo. Os dados ficam salvos só neste navegador.</p>
+  <p class="note">Regras, iguais às do SRP: dia útil = 8 h; o crédito do dia vai até 2 h, e o que passar é "crédito irregular", que não entra no saldo; passando de 8 h no dia, o intervalo precisa ter 1 h, e o que faltar é descontado; com número ímpar de batidas, a batida sem par é ignorada. O dia de hoje com batida aberta e os dias futuros não entram no saldo. Fins de semana, feriados e férias não têm carga. Ponto facultativo (Carnaval, Corpus Christi etc.): se não houve expediente, mude o Tipo do dia para Ponto facultativo (conta como o feriado: dia sem carga); quando o relatório do SRP já traz o dia assim, o Cartinhas marca sozinho. Abono (consulta, atestado etc.): digite as horas abonadas na coluna Abono (ex.: 4:00); elas cobrem o débito do dia. Os abonos do relatório do SRP já vêm preenchidos. Para corrigir um dia, edite as marcações; a marcação original do SRP fica anotada embaixo. Os dados ficam salvos só neste navegador.</p>
 </div></section>
 <section class="band ponto"><div class="wrap">
   <div class="plan">
@@ -760,16 +760,27 @@ function fCiclos(adm,ajuste,hoje){
     emConcessivo:lista.filter(c=>c.coIni<=hoje&&hoje<=c.coFim),
     emAquisitivo:lista.find(c=>c.aqIni<=hoje&&hoje<=c.aqFim)||null};
 }
+/* Dias por estado, cada dia UMA vez. A tela não deixa criar períodos que se cruzam, mas um arquivo restaurado
+   ou editado pode trazer o mesmo período duas vezes: somar as durações contaria os mesmos dias em dobro e
+   daria o ciclo por coberto. Na ordem usufruído, aprovado, planejado, o dia fica com o primeiro estado. */
+function fDiasPorEstado(per){const r={usufruido:0,aprovado:0,planejado:0};let cruza=false;
+  for(let i=0;i<per.length&&!cruza;i++)for(let j=i+1;j<per.length;j++)if(per[i].ini<=per[j].fim&&per[j].ini<=per[i].fim){cruza=true;break}
+  if(!cruza){for(const p of per)if(p.estado in r)r[p.estado]+=fDur(p);return r}
+  const visto=new Set();
+  for(const e of ['usufruido','aprovado','planejado'])for(const p of per)if(p.estado===e)for(let x=fNum(p.ini),b=fNum(p.fim);x<=b;x++)if(!visto.has(x)){visto.add(x);r[e]++}
+  return r}
+/* Tira da lista o período que está inteiro dentro de outro (o repetido): para contar blocos, vale um só. */
+const semRepetidos=ps=>ps.filter((p,i)=>!ps.some((q,j)=>j!==i&&q.ini<=p.ini&&p.fim<=q.fim&&(q.ini<p.ini||p.fim<q.fim||j<i)));
 /* Saldo de um ciclo (seção 7.1). d = os dados do ciclo no arquivo; pend = o que ainda pode
    mudar o saldo. O saldo é provisório enquanto houver qualquer pendência, e diz qual. */
 function fSaldo(c,d,pend,hoje){
   d=d||{};const per=Array.isArray(d.periodos)?d.periodos:[];
-  const soma=e=>per.filter(p=>p.estado===e).reduce((s,p)=>s+fDur(p),0);
   const direito=d.direito!=null?d.direito:30,abono=d.abono||0;
-  const usufruido=soma('usufruido'),aprovado=soma('aprovado'),planejado=soma('planejado');
+  const {usufruido,aprovado,planejado}=fDiasPorEstado(per);
   const motivos=[];
   if(!d.direitoInformado)motivos.push('o direito está presumido em '+direito+' dias');
   if(pend&&pend.fila)motivos.push(pend.fila>1?pend.fila+' períodos achados no histórico ainda não foram confirmados':'um período achado no histórico ainda não foi confirmado');
+  if(pend&&pend.repetidos)motivos.push('há períodos registrados que se sobrepõem, a conferir no Populis');
   if(pend&&pend.semRelatorio&&pend.semRelatorio.length){const s=pend.semRelatorio;
     motivos.push(s.length<=2?'falta o relatório de '+s.map(nomeMes).join(' e '):'faltam os relatórios de '+s.length+' meses, de '+nomeMesF(s[0])+' a '+nomeMesF(s[s.length-1]))}
   if(!d.abonoInformado&&c&&hoje&&hoje<=fSoma(c.aqFim,-FERIAS_PARAM.abonoPrazoDias))motivos.push('o abono ainda não foi informado');
@@ -910,7 +921,7 @@ function pendencias0(c){
   const sem=[];
   if(!d.historicoConfirmado){const ate=todayISO<c.coFim?todayISO:c.coFim;
     for(let ym=c.coIni.slice(0,7);ym<=ate.slice(0,7)&&c.coIni<=ate;ym=proxMes(ym)){const m=months[ym];if(!m||!m.days.some(x=>!x.futuro))sem.push(ym)}}
-  return {fila,semRelatorio:sem}}
+  return {fila,semRelatorio:sem,repetidos:sobrepostosDo(c).length}}
 function resumoPlano(f){
   if(!f)return 'sem plano';
   const ps=Object.values(f.ciclos||{}).flatMap(y=>y.periodos||[]);
@@ -1001,6 +1012,13 @@ const novoIdFer=()=>Math.random().toString(36).slice(2,9);
 const sobrepoe=(a,b)=>a.ini<=b.fim&&b.ini<=a.fim;
 function todosPeriodos(){const r=[];if(!ferias)return r;
   for(const k of Object.keys(ferias.ciclos))for(const p of ferias.ciclos[k].periodos||[])r.push({...p,chave:k});return r}
+/* Pares de períodos registrados que se cruzam, no mesmo ciclo ou entre ciclos. Nada é apagado sozinho: o
+   registro fica como veio, para a pessoa conferir no Populis, e o ciclo fica pedindo revisão. */
+function fSobrepostos(){if(fMemo.sobre)return fMemo.sobre;const ps=todosPeriodos(),r=[];
+  for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++)if(sobrepoe(ps[i],ps[j])){const a=ps[i],b=ps[j];
+    r.push({a,b,dias:fDias(a.ini>b.ini?a.ini:b.ini,a.fim<b.fim?a.fim:b.fim)+1})}
+  return fMemo.sobre=r}
+const sobrepostosDo=c=>fSobrepostos().filter(x=>x.a.chave===c.chave||x.b.chave===c.chave);
 /* Dias de férias já passados, juntados em períodos. Fim de semana ou feriado no meio de dias de
    férias não quebra o período: férias correm em dias corridos. */
 function fHistorico(){
@@ -1403,7 +1421,7 @@ let fLembrete=null,fLembreteFeito='',fOpAberto=null,fEmail=null;
    Planejado é rascunho: continua no saldo do planejamento, mas não encerra os avisos. */
 /* Dias aprovados que caem dentro do prazo do ciclo, cada dia uma vez: o trecho de um período que passou
    do concessivo (depois de corrigir a admissão, ou de restaurar uma cópia) não conta como programado. */
-function aprovDentro(c,d){const s=new Set();for(const p of (d.periodos||[]))if(p.estado==='aprovado'){const a=p.ini>c.coIni?p.ini:c.coIni,b=p.fim<c.coFim?p.fim:c.coFim;for(let x=a;x<=b;x=fSoma(x,1))s.add(x)}return s.size}
+function aprovDentro(c,d){const s=new Set(),us=(d.periodos||[]).filter(p=>p.estado==='usufruido');for(const p of (d.periodos||[]))if(p.estado==='aprovado'){const a=p.ini>c.coIni?p.ini:c.coIni,b=p.fim<c.coFim?p.fim:c.coFim;for(let x=a;x<=b;x=fSoma(x,1))if(!us.some(u=>u.ini<=x&&x<=u.fim))s.add(x)}return s.size}
 const foraDoPrazo=(p,c)=>!c||p.estado==='usufruido'?0:Math.max(0,fDias(c.coFim,p.fim))+Math.max(0,fDias(p.ini,c.coIni));
 const pendenteCiclo=(c,d)=>{const s=fSaldo(c,d,null,todayISO);return s.direito-s.usufruido-s.abono-aprovDentro(c,d)};
 /* O início mais tarde possível de uma distribuição COMPLETA e válida dos dias pendentes: blocos que
@@ -1414,7 +1432,7 @@ const pendenteCiclo=(c,d)=>{const s=fSaldo(c,d,null,todayISO);return s.direito-s
 function fUltimoInicio(c,pend,ctx){const k='ult:'+c.chave+':'+pend;if(k in fMemo)return fMemo[k];return fMemo[k]=fUltimoInicio0(c,pend,ctx)}
 function fUltimoInicio0(c,pend,ctx){const P=ctx.P,d=dadosCiclo(c,false),conf=todosPeriodos().filter(p=>p.estado!=='planejado'),amanha=fSoma(todayISO,1);
   const de=amanha>c.coIni?amanha:c.coIni;if(de>c.coFim||pend<=0)return null;
-  const confC=conf.filter(p=>p.chave===c.chave).map(fDur),maxP=fMaxPer(d,P),vagas=maxP-confC.length;
+  const confC=semRepetidos(conf.filter(p=>p.chave===c.chave)).map(fDur),maxP=fMaxPer(d,P),vagas=maxP-confC.length;
   const concorda=d.concordaFracionar||!P.fracionarExigeConcordancia;
   const divs=[];
   if(vagas>=1&&fCombinacao(confC.concat(pend),concorda,maxP).ok)divs.push([pend]);
@@ -1438,19 +1456,25 @@ function fUltimoInicio0(c,pend,ctx){const P=ctx.P,d=dadosCiclo(c,false),conf=tod
    ou, sem ela, do último início viável menos a antecedência de 40 dias (cenário, a confirmar). */
 function fFaixa(c,ctx){const d=dadosCiclo(c,false),P=ctx.P,h=todayISO,s=fSaldo(c,d,pendencias(c),h),pend=pendenteCiclo(c,d);
   const base={c,pend,provisorio:s.provisorio,motivos:s.motivos,esc:d.dataEscolha||null,aut:d.dataAutomatica||null,fonte:d.fonteDatas||''};
+  /* o prazo para escolher informado DEPOIS da programação automática prevista: as duas datas não fecham, e
+     não dá para prometer dias "antes da programação automática". Vale para todos os tipos de faixa. */
+  base.conflito=!!(base.esc&&base.aut&&base.esc>base.aut);
   if(pend<=0)return {...base,tipo:'ok'};
   if(h>c.coFim)return {...base,tipo:'vencido'};
   const ult=fUltimoInicio(c,pend,ctx),div=false;
   /* sem encaixe válido para o saldo inteiro, o risco aparece mesmo que o prazo de escolha ainda esteja aberto */
   if(!ult)return {...base,tipo:'risco'};
-  const prazo=fSoma(ult,-P.antecedenciaDias),ref=base.esc||prazo;
-  const n=fDias(h,ref);return {...base,tipo:n<0?'passou':'conta',n,ref,prazo,ult,div,estimado:!base.esc}}
+  /* com as datas em conflito e a automática ainda por vir, a contagem usa a mais próxima das duas */
+  const pelaAut=base.conflito&&base.aut>=h;
+  const prazo=fSoma(ult,-P.antecedenciaDias),ref=pelaAut?base.aut:base.esc||prazo;
+  const n=fDias(h,ref);return {...base,tipo:n<0?'passou':'conta',n,ref,prazo,ult,div,estimado:!base.esc,pelaAut}}
 const nDias=n=>n===1?'1 dia':n+' dias';
 function textoFaixa(fx){
   if(fx.tipo==='ok')return 'Suas férias deste ciclo estão programadas.';
   if(fx.tipo==='vencido')return 'Seu período concessivo terminou com férias pendentes.';
   if(fx.tipo==='risco')return 'Os dias pendentes já não cabem antes do fim do prazo deste ciclo.';
   if(fx.tipo==='passou')return 'O prazo ordinário passou. Ainda há férias a regularizar.';
+  if(fx.pelaAut)return 'Datas do Populis a conferir: '+(fx.n===0?'a mais próxima é hoje.':(fx.n===1?'falta ':'faltam ')+nDias(fx.n)+' para a mais próxima.');
   if(fx.n===0)return 'Hoje é o último dia para solicitar a programação no prazo ordinário.';
   return (fx.estimado?'Pelo cenário estimado, você tem ':'Você tem ')+nDias(fx.n)+' para marcar suas férias.'}
 /* Marco de lembrete: um por mês antes da janela final; nos últimos 30 dias até o prazo, os marcos
@@ -1467,13 +1491,18 @@ function confereLembrete(fx){const m=fMarco(fx);if(!m)return;
   fLembrete={chave:fx.c.chave,marco:m,n:fx.n,ref:fx.ref}}
 function cardsFaixa(fx,outro){const out=[],P=fParam(),h=todayISO;
   const card=(nivel,titulo,texto,acao,rotulo)=>out.push({nivel,titulo,texto,acao,rotulo});
-  if(fLembrete&&fLembrete.chave===fx.c.chave&&fx.tipo==='conta')card('info','Lembrete',`${fx.n===0?'Hoje é o último dia para solicitar a programação, em '+br(fx.ref):(fx.n===1?'Falta ':'Faltam ')+nDias(fx.n)+' para o prazo de solicitar a programação, em '+br(fx.ref)}. Veja as datas disponíveis e prepare o pedido.`,'lembrete-ok','Ok, vi');
+  if(fLembrete&&fLembrete.chave===fx.c.chave&&fx.tipo==='conta')card('info','Lembrete',`${fx.pelaAut?(fx.n===0?'Hoje é a data mais próxima que você informou do Populis, '+br(fx.ref):(fx.n===1?'Falta ':'Faltam ')+nDias(fx.n)+' para a data mais próxima que você informou do Populis, '+br(fx.ref))+'. As datas informadas não fecham: confira no Populis':fx.n===0?'Hoje é o último dia para solicitar a programação, em '+br(fx.ref):(fx.n===1?'Falta ':'Faltam ')+nDias(fx.n)+' para o prazo de solicitar a programação, em '+br(fx.ref)}. Veja as datas disponíveis e prepare o pedido.`,'lembrete-ok','Ok, vi');
   if(fx.tipo==='passou')card('urgente','Prazo para solicitar passou',`O prazo ordinário era ${br(fx.ref)}. Ainda há ${nDias(fx.pend)} sem programação confirmada, e o prazo para tirar vai até ${br(fx.c.coFim)}: as datas que aparecem continuam valendo, sujeitas à regularização.`,'ver-datas','Ver datas e falar com o gestor');
   if(fx.tipo==='risco')card('urgente','Risco de vencer com saldo',`${nDias(fx.pend)} estão sem programação confirmada e já não cabem antes de ${br(fx.c.coFim)}, com as regras de início e de intervalo. Fora do prazo, a remuneração das férias é paga em dobro.`,'email','Conferir com o gestor ou a Gestão de Pessoas');
   if(fx.tipo==='vencido')card('urgente','Férias pendentes de regularização',`O prazo deste ciclo terminou em ${br(fx.c.coFim)} com ${nDias(fx.pend)} sem programação confirmada.`,'email','Falar com o gestor');
+  const repetidos=[...new Set(fSobrepostos().flatMap(x=>[x.a.chave,x.b.chave]))].map(cicloPorChave).filter(Boolean);
+  if(repetidos.length)card('atencao','Períodos sobrepostos no histórico',`Há períodos de férias registrados que se cruzam no ${repetidos.map(c=>esc(nomeCiclo(c).toLowerCase())).join(' e no ')}. Cada dia foi contado uma vez, e nada foi apagado: confira no Populis e corrija na lista do ciclo.`);
+  if(fx.conflito&&fx.tipo!=='ok'){const ne=fDias(h,fx.esc),na=fDias(h,fx.aut),quando=n=>n<0?'já passou':n===0?'é hoje':'daqui a '+nDias(n);
+    card(na>=0&&na<=10?'urgente':'atencao','Datas do Populis não fecham',`Você informou o prazo para escolher em ${br(fx.esc)} (${quando(ne)}) e a programação automática prevista para ${br(fx.aut)} (${quando(na)})${fx.fonte?'; origem: '+esc(fx.fonte):', sem dizer de onde veio a informação'}. Pela ordem esperada, o prazo para escolher vem antes da programação automática. Confira as duas datas no Populis e corrija no cartão do ciclo${na>=0?'; até lá, conte com a mais próxima':''}.`,na>=0?'email':undefined,'Preparar o pedido')}
   if(fx.aut){const na=fDias(h,fx.aut);
     if(na<0)card('atencao','Confira se o Populis programou suas férias',`A programação automática estava prevista para ${br(fx.aut)}${fx.fonte?' ('+esc(fx.fonte)+')':''}. Se o Populis já programou, marque o período como aprovado na lista do ciclo.`);
-    else if(fx.esc&&fx.tipo==='conta'&&fx.n<=10)card('urgente','Programação automática chegando',`Você tem ${nDias(fx.n)} para marcar suas férias antes da programação automática prevista no Populis, em ${br(fx.aut)}${fx.fonte?' ('+esc(fx.fonte)+')':''}.`,'email','Preparar o pedido');
+    else if(fx.conflito){/* já dito no cartão "Datas do Populis não fecham" */}
+    else if(fx.esc&&fx.tipo==='conta'&&fx.n<=10)card('urgente','Programação automática chegando',`Você tem ${nDias(fx.n)} para marcar suas férias antes da programação automática ${fx.fonte?'prevista no Populis, em '+br(fx.aut)+' ('+esc(fx.fonte)+')':'que você informou para '+br(fx.aut)+', sem dizer a origem (confira no Populis)'}.`,'email','Preparar o pedido');
     else if(!fx.esc&&na<=10)card('urgente','Programação automática chegando',`Faltam ${nDias(na)} para a programação automática prevista, em ${br(fx.aut)}${fx.fonte?' ('+esc(fx.fonte)+')':''}.`,'email','Preparar o pedido')}
   if(outro)card('atencao','Outro ciclo tem prazo mais perto',`No ${esc(nomeCiclo(outro.c).toLowerCase())}: ${esc(textoFaixa(outro))}${outro.ref?' Prazo: '+br(outro.ref)+'.':''}`);
   return out}
@@ -1491,7 +1520,7 @@ function htmlFaixa(cs,ctx){
   confereLembrete(fx);
   const det=fx.tipo==='conta'||fx.tipo==='passou'
     ?(fx.estimado?`Prazo recomendado para solicitar a programação: até ${br(fx.ref)} — o último início possível${fx.div?', com as férias divididas,':''} é ${br(fx.ult)}, menos os ${ctx.P.antecedenciaDias} dias de antecedência da regra interna, ainda a confirmar no MANPES. Se o Populis tiver um prazo para escolher ou uma programação automática prevista, informe no cartão do ciclo.`
-      :`Prazo para escolher informado por você${fx.fonte?' ('+esc(fx.fonte)+')':''}: ${br(fx.esc)}.`):fx.tipo==='ok'?'Os dias deste ciclo estão cobertos por férias aprovadas, usufruídas ou vendidas.':'';
+      :`Prazo para escolher informado por você${fx.fonte?' ('+esc(fx.fonte)+')':''}: ${br(fx.esc)}.${fx.conflito?` A programação automática prevista (${br(fx.aut)}) ficou antes dele: as duas datas não fecham${fx.pelaAut?', e a contagem acima usa a mais próxima':''}. Confira no Populis.`:''}`):fx.tipo==='ok'?'Os dias deste ciclo estão cobertos por férias aprovadas, usufruídas ou vendidas.':'';
   const lim=fx.provisorio&&fx.tipo!=='ok'?`<p class="msg">O saldo ainda é provisório (${esc(fx.motivos.join('; '))}): confirme o saldo e as datas do ciclo para o prazo valer.</p>`:'';
   const nivel=fx.tipo==='ok'?'fx-ok':fx.tipo==='conta'&&fx.n>10?'':'fx-urg';
   /* fixo no topo só o essencial; o resto rola, para a faixa não cobrir a tela de quem usa celular ou janela estreita */
@@ -1505,6 +1534,7 @@ function htmlDatasPopulis(c,d){return `<details class="fopcoes"${d.dataEscolha||
 <div class="row frow"><label class="fcampo">Prazo para escolher as férias<input type="date" data-fd="dataEscolha" value="${esc(d.dataEscolha||'')}"></label>
 <label class="fcampo">Programação automática prevista<input type="date" data-fd="dataAutomatica" value="${esc(d.dataAutomatica||'')}"></label>
 <label class="fcampo">De onde veio a informação<input data-fd="fonteDatas" value="${esc(d.fonteDatas||'')}" placeholder="ex.: e-mail do gestor"></label></div>
+${d.dataEscolha&&d.dataAutomatica&&d.dataEscolha>d.dataAutomatica?`<p class="fprov" data-datas="conflito">As duas datas não fecham: o prazo para escolher (${br(d.dataEscolha)}) ficou depois da programação automática prevista (${br(d.dataAutomatica)}). Confira no Populis e corrija a que estiver errada.</p>`:''}
 <p class="msg">Com o prazo para escolher, a faixa conta por ele. Sem ele, o Cartinhas estima pelo cenário de 40 dias de antecedência. "Programação automática" quer dizer que o Populis pode pôr as datas sozinho; confira no Populis se isso vale para você.</p></details>`}
 
 /* ---- opções e direitos (plano mestre): o que é, o que dá para escolher, qual o próximo passo ---- */
@@ -1717,20 +1747,25 @@ function htmlPeriodos(d,c){
   if(!ps.length)return '<p class="msg">Nenhum período registrado neste ciclo.</p>';
   return `<div class="scroll"><table class="fper"><thead><tr><th>Período</th><th class="n">Dias</th><th>Situação</th><th>Origem</th><th>Prazo</th><th></th></tr></thead><tbody>${ps.map(p=>
     `<tr data-pid="${esc(p.id||'')}"><td>${br(p.ini)} a ${br(p.fim)}${conflitosLanc(p)}${fora(p)}</td><td class="n">${fDur(p)}</td><td><span class="tag ${p.estado==='usufruido'?'ok':'p'}">${ESTADO_TXT[p.estado]}</span>${p.lancado?' <span class="tag">lançado na tabela</span>':''}</td><td class="msg">${p.origem==='relatorio'?'relatório do SRP':'informado por você'}</td><td class="msg">${prazoPeriodo(p)}</td><td class="fac">${acoesPeriodo(p)}</td></tr>`).join('')}</tbody></table></div>`}
+function htmlSobrepostos(c){const quem=p=>`<b>${br(p.ini)} a ${br(p.fim)}</b> (${ESTADO_TXT[p.estado]})`;
+  return sobrepostosDo(c).map(x=>{const meu=x.a.chave===c.chave?x.a:x.b,outro=meu===x.a?x.b:x.a,mesmo=outro.chave===c.chave,oc=mesmo?null:cicloPorChave(outro.chave);
+    return `<p class="fprov" data-sobre="${mesmo?'ciclo':'entre'}"><b>Períodos sobrepostos:</b> ${mesmo?`${quem(x.a)} e ${quem(x.b)} estão registrados neste ciclo e têm ${nDias(x.dias)} em comum. No saldo, cada dia foi contado uma vez.`
+      :`${quem(meu)} deste ciclo tem ${nDias(x.dias)} em comum com ${quem(outro)}, registrado no ${oc?esc(nomeCiclo(oc).toLowerCase()):'ciclo iniciado em '+br(outro.chave)}. Os mesmos dias estão contando nos dois ciclos.`} Nada foi apagado: confira no Populis ${mesmo?'qual registro vale':'de qual ciclo esses dias são'} e, na lista abaixo, use Apagar ou Desfazer a confirmação no registro que não vale.</p>`}).join('')}
 function htmlCiclo(c){
   const d=dadosCiclo(c,false),hoje=todayISO,pend=pendencias(c),s=fSaldo(c,d,pend,hoje);
   const emCo=c.coIni<=hoje&&hoje<=c.coFim;
   const prazo=emCo?`Você tem até <b>${br(c.coFim)}</b> para tirar estas férias — faltam ${fDias(hoje,c.coFim)} dias.`
     :`Estas férias estão sendo ganhas até ${br(c.aqFim)}; poderão ser tiradas de ${br(c.coIni)} a ${br(c.coFim)}.`;
   const maxAb=Math.floor(s.direito*FERIAS_PARAM.abonoFracao+1e-9),resto=s.direito-s.abono;
-  const usu=(d.periodos||[]).filter(p=>p.estado==='usufruido').map(fDur),somaUsu=usu.reduce((a,b)=>a+b,0);
-  const maxP=fMaxPer(d,FERIAS_PARAM),irregular=usu.length>=2&&!fCompletavel(usu,Math.max(0,resto-somaUsu),true,maxP);
+  const usu=semRepetidos((d.periodos||[]).filter(p=>p.estado==='usufruido')).map(fDur),somaUsu=s.usufruido;
+  const maxP=fMaxPer(d,FERIAS_PARAM),irregular=!pend.repetidos&&usu.length>=2&&!fCompletavel(usu,Math.max(0,resto-somaUsu),true,maxP);
   const n=(r,v,x)=>`<div><small>${r}</small><b>${v}</b>${x?`<small>${x}</small>`:''}</div>`;
   return `<div class="fcard" data-ciclo="${c.chave}"><h3>${esc(nomeCiclo(c))}${c.ajustado?' <span class="tag p">aquisitivo ajustado</span>':''}</h3>
 <p class="msg">Aquisitivo de ${br(c.aqIni)} a ${br(c.aqFim)} · concessivo de ${br(c.coIni)} a ${br(c.coFim)}</p><p>${prazo}</p>
 <div class="fnums">${n('Direito',s.direito,d.direitoInformado?'informado':'presumido')}${n('Usufruído',s.usufruido)}${n('Vendido (abono)',s.abono)}${n('Aprovado',s.aprovado)}${n('Planejado',s.planejado)}${n('Livre para planejar',s.livre,s.provisorio?'provisório':'firme')}</div>
 ${s.provisorio?`<p class="fprov"><b>Saldo provisório:</b> ${esc(s.motivos.join('; '))}. Dá para simular, mas nenhuma data aparece como viável enquanto isso não fechar.</p>`:''}
 ${fAvisosCiclo(c,s).map(t=>`<p class="fnat fnat-aviso">${t}</p>`).join('')}
+${htmlSobrepostos(c)}
 ${irregular?`<p class="fprov">O que já foi usufruído (${usu.join(' + ')} dias) não fecha com as regras de fracionamento: falta um período de 14, ou há um abaixo de 5. Confira com a Gestão de Pessoas; o Cartinhas segue a conta com o saldo que sobra.</p>`:''}
 ${s.livre<0?`<p class="fprov">Há mais dias registrados do que o direito do ciclo (${-s.livre} a mais). Confira os períodos e o direito.</p>`:''}
 ${htmlDatasPopulis(c,d)}${htmlOpcoes(c,d,s)}
@@ -1816,6 +1851,8 @@ ${fEditaAdm?'':'<p class="msg">Já tinha um plano em outro computador, ou uma ve
   /* a ordem da seção 13.1: o saldo dos ciclos primeiro, porque é nele que se dá a concordância e se
      confere o direito — o que muda as dicas; depois a fila, as dicas e o mês */
   const mostrar=[...cs.emConcessivo];if(cs.emAquisitivo&&!mostrar.includes(cs.emAquisitivo))mostrar.push(cs.emAquisitivo);
+  /* ciclo fora dessa lista, mas com períodos sobrepostos: aparece, para a pessoa poder revisar */
+  for(const c of cs.lista)if(!mostrar.includes(c)&&sobrepostosDo(c).length)mostrar.unshift(c);
   h+=mostrar.map(htmlCiclo).join('');
   h+=htmlFila(cs);
   h+=htmlDicas(cs,ctx)+htmlMes(cs,ctx);
