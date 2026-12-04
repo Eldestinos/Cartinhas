@@ -261,7 +261,7 @@ Abra **Conferência com o relatório do SRP**, quando ela estiver disponível. E
 
 ### Como conectar o arquivo de dados?
 
-**Termos de busca** — guardar num arquivo, conectar cartinhas-dados.json, arquivo, navegador, permissão, escolher JSON.
+**Termos de busca** — guardar num arquivo, salvar meus dados, como salvar, gravar no arquivo, conectar cartinhas-dados.json, arquivo, navegador, permissão, escolher JSON.
 
 Abra no Chrome ou Edge. Abaixo do painel de saldo, clique em **Usar o arquivo que já tenho** para selecionar seu `cartinhas-dados.json`, ou em **Criar um arquivo novo** se for a primeira vez. Para recuperar histórico, escolha o arquivo existente. Faça uma cópia antes de confirmar uma troca se o Cartinhas encontrar dados diferentes. Autorize a leitura e a gravação se o navegador pedir e confira ali o nome do arquivo conectado.
 
@@ -293,7 +293,7 @@ A página pode recarregar o arquivo quando volta ao foco. Se ele mudou, o Cartin
 
 ### Como fazer backup e mudar de computador?
 
-**Termos de busca** — cópia de segurança, backup, pendrive, trocar PC, exportar JSON.
+**Termos de busca** — cópia de segurança, backup, salvar uma cópia, pendrive, trocar PC, exportar JSON.
 
 Depois de conectar e gravar os dados, copie `cartinhas-dados.json` pelo Explorador do Windows para um local protegido. Na outra máquina, guarde a cópia numa pasta conhecida e conecte a ela. Para as férias, você também pode usar **Configurações e cópia → Salvar cópia do plano**. O JSON principal carrega o ponto e, nas edições que o suportam, as férias. A cópia específica de férias guarda o plano.
 

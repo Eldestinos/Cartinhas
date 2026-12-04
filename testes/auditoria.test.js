@@ -1375,6 +1375,31 @@ caso('Ponto','Afastamento médico aparece em laranja, como no SRP: o que vem do 
   const titulo=q.w.getComputedStyle(q.d.getElementById('mesTit')).textAlign==='center';
   return {ok:rel&&hoje&&digitado&&outro&&titulo,obs:`01 a 03/12 do relatório em laranja: ${rel} · 04/12 sem cor: ${hoje} · abono digitado com "atestado": ${digitado} · abono com "consulta": sem cor ${outro} · título do mês centralizado: ${titulo}`}});
 
+// ---------- AUDITORIA GERAL DE 04/12/2026: lista de meses, concordância à vista, busca da Ajuda, laranja e calculadora ----------
+caso('Férias — lançar','Lançar num mês que ainda não existe faz o mês aparecer na caixa "Mês", sem sobrar a opção "Começar" desse mês',()=>{const p=abre('2026-12-04');
+  comPlano(p);poePeriodo(p,'2025-03-15',{ini:'2027-01-04',fim:'2027-01-23',estado:'aprovado'});clica(p,'[data-pa="lancar"]');clica(p,'#fLancaOk');
+  const vals=[...p.d.getElementById('mesSel').options].map(o=>o.value),lancados=diaP(p,'2027-01-05').tipo==='ferias';
+  return {ok:lancados&&vals.includes('2027-01')&&!vals.includes('+2027-01'),obs:`05/01/2027 lançado como férias: ${lancados} · opções da caixa Mês: ${vals.join(', ')}`}});
+caso('Férias — interface','Marcação recusada por falta da concordância: o aviso diz onde está o campo e a seção "Direito, abono e fracionamento" abre sozinha',()=>{const p=abre('2026-12-04');comPlano(p);
+  const det=()=>p.d.querySelector('#fPainel-planejar [data-ciclo]:not([hidden]) details[data-fdet^="direito-"]');
+  const antes=det().open;marca(p,'2027-01-11','2027-01-30');const t=p.T('fMesCard');
+  const aviso=/Marque a concordância em "Direito, abono e fracionamento"/.test(t),abriu=det().open,campo=!!det().querySelector('[data-fc="concorda"]');
+  const fechaNaMao=(det().open=false,V(p).render(),!det().open);
+  return {ok:!antes&&aviso&&abriu&&campo&&fechaNaMao,obs:`seção fechada antes: ${!antes} · aviso cita a seção: ${aviso} · seção aberta depois: ${abriu} · campo da concordância dentro dela: ${campo} · fechada à mão, continua fechada: ${fechaNaMao}`}});
+caso('Ajuda','Buscar "como salvar" traz a pergunta do arquivo de dados, e não só a de férias',()=>{const p=abre();const panel=abreAjudaTeste(p);
+  const r=buscaAjudaTeste(p,'como salvar');panel.close();
+  const arquivo=r.includes('Como conectar o arquivo de dados?'),copia=r.includes('Como fazer backup e mudar de computador?');
+  return {ok:arquivo&&copia,obs:`pergunta do arquivo de dados: ${arquivo} · pergunta da cópia de segurança: ${copia}`}});
+caso('Ponto','Laranja do afastamento médico tem contraste de texto de pelo menos 4,5:1 nos dois temas, e a calculadora tem a regra de tela estreita',()=>{const p=abre();
+  const css=[...p.d.querySelectorAll('style')].map(s=>s.textContent).join('\n');
+  const par=(re)=>{const m=re.exec(css);return m?[m[1],m[2]]:null};
+  const fundo=par(/tr\.afast td\{background:light-dark\((#[0-9a-f]{6}),(#[0-9a-f]{6})\)/i),tinta=par(/--rowink:light-dark\((#[0-9a-f]{6}),(#[0-9a-f]{6})\)/i);
+  const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+  const razao=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+  const claro=fundo&&tinta?razao(fundo[0],tinta[0]):0,escuro=fundo&&tinta?razao(fundo[1],tinta[1]):0;
+  const calc=/@media\(max-width:600px\)\{\.pcard\{padding:14px 12px\}\.calc th,\.calc td\{padding:3px 2px\}/.test(css);
+  return {ok:claro>=4.5&&escuro>=4.5&&calc,obs:`contraste no tema claro ${claro.toFixed(1)}:1 · no tema escuro ${escuro.toFixed(1)}:1 · regra da calculadora para tela estreita: ${calc}`}});
+
 // ---------- SAÍDA ----------
 (async()=>{
 for(const {id,grupo,nome,fn} of CASOS){
