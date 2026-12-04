@@ -732,7 +732,7 @@ function conferiaDia(){const h=iso(new Date());if(h===todayISO)return false;
   todayISO=h;garanteMeses();
   const ym=h.slice(0,7);
   if(eraMesDeHoje&&months[ym]&&cur!==ym)useMonth(ym);
-  save();renderMeses();render();return true}
+  save();renderMeses();render();if(modoFerias)renderFerias();return true}
 function agendaVirada(){const d=new Date();const vira=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,0,0,30);
   setTimeout(()=>{conferiaDia();agendaVirada()},Math.max(1000,vira-d))}
 agendaVirada();
@@ -1424,7 +1424,7 @@ function conflitosLanc(p){if(!p.lancado)return '';
    (PLANO-MESTRE-CARTINHAS.md, "Prazos e lembretes" e "Opções e direitos"). Nada aqui muda o ponto:
    ver um aviso, mudar uma opção ou preparar o e-mail mantém o banco de horas igual. */
 const KFL=KEYM+'.ferias.lembretes';  /* marcos de lembrete já mostrados, por ciclo: estado local deste computador */
-let fLembrete=null,fLembreteFeito=false,fOpAberto=null,fEmail=null;
+let fLembrete=null,fLembreteFeito='',fOpAberto=null,fEmail=null;
 /* Dias que ainda pedem programação: o direito menos o usufruído, o vendido e o APROVADO.
    Planejado é rascunho: continua no saldo do planejamento, mas não encerra os avisos. */
 const pendenteCiclo=(c,d)=>{const s=fSaldo(c,d,null,todayISO);return s.direito-s.usufruido-s.abono-s.aprovado};
@@ -1461,13 +1461,13 @@ function textoFaixa(fx){
 function fMarco(fx){if(!fx||(fx.tipo!=='conta'&&fx.tipo!=='passou'))return null;
   if(fx.tipo==='passou')return 'passou';if(fx.n>30)return 'mes:'+todayISO.slice(0,7);
   return 'dias:'+[0,5,10,15,20,25,30].find(m=>fx.n<=m)}
-function confereLembrete(fx){if(fLembreteFeito)return;fLembreteFeito=true;const m=fMarco(fx);if(!m)return;
+function confereLembrete(fx){if(fLembreteFeito===todayISO)return;fLembreteFeito=todayISO;const m=fMarco(fx);if(!m)return;
   let reg={};try{reg=JSON.parse(localStorage.getItem(KFL))||{}}catch(e){}
   const k=fx.c.chave+':ordinario';if(reg[k]===m)return;reg[k]=m;try{localStorage.setItem(KFL,JSON.stringify(reg))}catch(e){}
   fLembrete={chave:fx.c.chave,marco:m,n:fx.n,ref:fx.ref}}
 function cardsFaixa(fx,outro){const out=[],P=fParam(),h=todayISO;
   const card=(nivel,titulo,texto,acao,rotulo)=>out.push({nivel,titulo,texto,acao,rotulo});
-  if(fLembrete&&fLembrete.chave===fx.c.chave&&fx.tipo==='conta')card('info','Lembrete',`Faltam ${nDias(fx.n)} para o prazo de solicitar a programação, em ${br(fx.ref)}. Veja as datas disponíveis e prepare o pedido.`,'lembrete-ok','Ok, vi');
+  if(fLembrete&&fLembrete.chave===fx.c.chave&&fx.tipo==='conta')card('info','Lembrete',`${fx.n===0?'Hoje é o último dia para solicitar a programação, em '+br(fx.ref):(fx.n===1?'Falta ':'Faltam ')+nDias(fx.n)+' para o prazo de solicitar a programação, em '+br(fx.ref)}. Veja as datas disponíveis e prepare o pedido.`,'lembrete-ok','Ok, vi');
   if(fx.tipo==='passou')card('urgente','Prazo para solicitar passou',`O prazo ordinário era ${br(fx.ref)}. Ainda há ${nDias(fx.pend)} sem programação confirmada, e o prazo para tirar vai até ${br(fx.c.coFim)}: as datas que aparecem continuam valendo, sujeitas à regularização.`,'ver-datas','Ver datas e falar com o gestor');
   if(fx.tipo==='risco')card('urgente','Risco de vencer com saldo',`${nDias(fx.pend)} estão sem programação confirmada e já não cabem antes de ${br(fx.c.coFim)}, com as regras de início e de intervalo. Fora do prazo, a remuneração das férias é paga em dobro.`,'email','Conferir com o gestor ou a Gestão de Pessoas');
   if(fx.tipo==='vencido')card('urgente','Férias pendentes de regularização',`O prazo deste ciclo terminou em ${br(fx.c.coFim)} com ${nDias(fx.pend)} sem programação confirmada.`,'email','Falar com o gestor');
@@ -1604,6 +1604,7 @@ function textoEmail(c,E,s,fx){const d=dadosCiclo(c,false),ps=(d.periodos||[]).fi
   return {assunto:ps.length?'Solicitação de programação de férias':'Orientação para programação de férias',corpo}}
 function htmlEmail(cs,ctx){const E=fEmail;if(!E)return '';const c=cs.lista.find(x=>x.chave===E.chave);if(!c)return '';
   const d=dadosCiclo(c,false),s=fSaldo(c,d,pendencias(c),todayISO),fx=fFaixa(c,ctx),maxAb=Math.floor(s.direito*FERIAS_PARAM.abonoFracao+1e-9);
+  const st=estadoRascunho(c,E,s,fx);
   const ps=(d.periodos||[]).filter(p=>p.estado!=='usufruido'&&p.fim>=todayISO).sort((a,b)=>a.ini<b.ini?-1:1),sel=ps.filter(p=>E.sel.has(p.id));
   const tri=(k,rot,expl,extra)=>`<div class="fitem-op"><h4>${rot}</h4><p class="fexpl">${expl}</p><div class="fescolha" role="radiogroup" aria-label="${esc(rot.replace(/^\S+\s/,''))}">${[['sim','Quero'],['nao','Não quero'],['decidir','A decidir']].map(([v,t])=>`<label><input type="radio" name="fe-${k}" data-fe="${k}" value="${v}"${E[k]===v?' checked':''}> ${t}</label>`).join('')}</div>${extra||''}</div>`;
   const resumo=[sel.length?`${sel.length} ${sel.length>1?'períodos':'período'}, ${sel.reduce((a,p)=>a+fDur(p),0)} dias corridos`:'nenhum período escolhido: o rascunho vira um pedido de orientação',
@@ -1623,20 +1624,28 @@ ${tri('adiant','🏦 Receber um adiantamento de férias',EXPL.adiant,`<label cla
 <div class="fitem-op"><h4>ℹ️ Adicional de um terço</h4><p class="fexpl">${EXPL.terco}</p></div>
 <label class="fchk"><input type="checkbox" data-fe="orientar"${E.orientar?' checked':''}> Pedir orientação sobre o que está "a decidir"</label>
 <div class="fitem-op"><h4>Resumo</h4><ul class="floc">${resumo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${avisos.map(t=>`<p class="fnat fnat-aviso">${esc(t)}</p>`).join('')}</div>
-<h4>3. Rascunho</h4><div class="row"><button type="button" class="pri" data-fx="gerar">${E.rascunho?'Gerar de novo':'Gerar rascunho'}</button><button type="button" data-fx="email-fecha">Fechar</button></div>
+<h4>3. Rascunho</h4>${st.velho?`<p class="fnat fnat-aviso" id="fEmVelho" role="status">${st.editado?'Você mudou as escolhas depois de gerar o rascunho, e o texto abaixo, com a sua edição, ainda segue as escolhas antigas. Gere de novo para o texto acompanhar as escolhas (a sua edição será substituída), ou mantenha o seu texto se você já o ajustou.':'Você mudou as escolhas depois de gerar o rascunho: o texto abaixo ainda segue as escolhas antigas. Gere de novo para atualizar.'}</p>`:''}
+<div class="row"><button type="button" class="pri" data-fx="gerar">${!E.rascunho?'Gerar rascunho':st.velho&&st.editado?'Gerar de novo (substitui a sua edição)':'Gerar de novo'}</button>${st.velho&&st.editado?'<button type="button" data-fx="manter">Manter o meu texto</button>':''}<button type="button" data-fx="email-fecha">Fechar</button></div>
 ${E.rascunho?`<label class="fcampo">Assunto<input id="fEmAssunto" value="${esc(E.rascunho.assunto)}"></label>
 <label class="fcampo">Texto<textarea id="fEmCorpo" rows="16">${esc(E.rascunho.corpo)}</textarea></label>
 <p class="msg">Confira o texto, troque [Nome] pela sua assinatura e ponha o endereço do seu gestor no seu e-mail.</p>
-<div class="row"><button type="button" class="pri" data-fx="copiar">Copiar e-mail</button><span class="msg" id="fEmCopiado" role="status"></span></div>`:''}</div>`}
+<div class="row"><button type="button" class="pri" data-fx="copiar"${st.velho?' disabled':''}>Copiar e-mail</button><span class="msg" id="fEmCopiado" role="status"></span></div>`:''}</div>`}
+/* Rascunho: {assunto, corpo} é o que está na tela (com as edições); gerado é o texto que as escolhas
+   produziram. velho = as escolhas de agora produziriam outro texto; editado = a pessoa mexeu no texto. */
+function estadoRascunho(c,E,s,fx){const r=E.rascunho;if(!r)return {velho:false,editado:false};const n=textoEmail(c,E,s,fx);
+  return {velho:n.assunto!==r.gerado.assunto||n.corpo!==r.gerado.corpo,editado:r.assunto!==r.gerado.assunto||r.corpo!==r.gerado.corpo,novo:n}}
+function rascunhoAgora(){const E=fEmail;if(!E||!E.rascunho)return null;const cs=ciclosAgora(),c=cs&&cs.lista.find(x=>x.chave===E.chave);if(!c)return null;
+  const d=dadosCiclo(c,false);return estadoRascunho(c,E,fSaldo(c,d,pendencias(c),todayISO),fFaixa(c,fContexto()))}
 /* gerar o rascunho guarda as escolhas como preferências do ciclo (não o texto do e-mail) */
 function geraEmail(){const E=fEmail;if(!E)return;const cs=ciclosAgora(),c=cs.lista.find(x=>x.chave===E.chave);if(!c)return;
-  const d=dadosCiclo(c,false),s=fSaldo(c,d,pendencias(c),todayISO),fx=fFaixa(c,fContexto());E.rascunho=textoEmail(c,E,s,fx);
+  const d=dadosCiclo(c,false),s=fSaldo(c,d,pendencias(c),todayISO),fx=fFaixa(c,fContexto()),t=textoEmail(c,E,s,fx);E.rascunho={...t,gerado:t};
   const est=(x,v)=>x&&x.estado&&x.estado!=='decidir'?x.estado:v;
   mudaFerias(()=>{const y=dadosCiclo(c,true);y.opcoes=y.opcoes||{};const o=y.opcoes,pd=(y.periodos||[]).find(p=>p.id===E.decimoPer);
     o.abono={...(o.abono||{}),estado:E.abono==='sim'?est(o.abono,'pretendo'):(o.abono&&o.abono.estado)||'decidir',dias:E.abono==='sim'?+E.abonoDias:(o.abono&&o.abono.dias)||null};
     o.decimo={...(o.decimo||{}),escolha:E.decimo==='sim'?'ferias':E.decimo==='nao'?'fora':'decidir',periodo:E.decimo==='sim'&&pd?pd.id:null,snap:E.decimo==='sim'&&pd?{ini:pd.ini,fim:pd.fim}:null,ano:E.decimo==='sim'&&pd?+pd.ini.slice(0,4):null,estado:E.decimo==='sim'?est(o.decimo,'pretendo'):(o.decimo&&o.decimo.estado)||'decidir'};
     o.adiantamento={...(o.adiantamento||{}),escolha:E.adiant,parcelas:E.adiant==='sim'&&E.parcelas?+E.parcelas:null,estado:E.adiant==='sim'?est(o.adiantamento,'pretendo'):(o.adiantamento&&o.adiantamento.estado)||'decidir'}})}
-async function copiaEmail(){const a=$('fEmAssunto'),b=$('fEmCorpo');if(!a||!b)return;const t='Assunto: '+a.value+'\n\n'+b.value;let ok=false;
+async function copiaEmail(){const a=$('fEmAssunto'),b=$('fEmCorpo');if(!a||!b)return;
+  const st=rascunhoAgora();if(st&&st.velho){const m=$('fEmCopiado');if(m)m.textContent='O texto segue escolhas antigas: gere de novo antes de copiar.';return}const t='Assunto: '+a.value+'\n\n'+b.value;let ok=false;
   try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(t);ok=true}}catch(e){}
   if(!ok)try{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();ok=document.execCommand('copy');x.remove()}catch(e){}
   const m=$('fEmCopiado');if(m)m.textContent=ok?'Copiado. Cole no seu e-mail, confira e envie.':'Não consegui copiar sozinho: selecione o texto, copie com Ctrl+C e cole no seu e-mail.'}
@@ -1649,6 +1658,7 @@ function acaoFx(t){const a=t.dataset.fx,cs=ciclosAgora();
   if(a==='nao-antecipa'){const c=cicloDoCartao(t);if(c)naoAntecipa(c);return}
   if(a==='nao-antecipa-email'&&fEmail){fEmail.decimo='nao';fEmail.adiant='nao';fEmail.parcelas='';fEmail.decimoPer=null;renderFerias();return}
   if(a==='gerar'){geraEmail();return}
+  if(a==='manter'){const st=rascunhoAgora();if(st&&st.novo){fEmail.rascunho.gerado=st.novo;renderFerias()}return}
   if(a==='copiar'){copiaEmail();return}}
 function campoFx(t){
   if(t.dataset.fd){const c=cicloDoCartao(t);if(!c)return;const v=t.value.trim();

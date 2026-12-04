@@ -957,6 +957,49 @@ casoA('Férias — arquivo','Datas do Populis e opções vão para o arquivo e v
   return {ok:y.dataEscolha==='2026-12-20'&&y.opcoes.adiantamento.escolha==='sim'&&h2.gravacoes===0&&/fora do formato/.test(C.T('nuvem')),
     obs:`voltou: prazo ${y.dataEscolha}, adiantamento ${y.opcoes.adiantamento.escolha} · 9 parcelas: ${h2.gravacoes?'GRAVOU':'recusado'} (${C.T('nuvem').replace(/^.*\((.*)\).*$/,'$1')})`}});
 
+// ---------- PROGRAMAÇÃO DE FÉRIAS — auditoria de 04/12/2026: rascunho desatualizado e virada do dia ----------
+/* relógio da janela: a página pergunta "que dia é hoje?" com new Date(); aqui ele passa a responder o dia pedido */
+const relogio=(p,dia)=>{const D0=p.w.__D0||(p.w.__D0=p.w.Date),fixo=new D0(dia+'T09:00:00').getTime();
+  p.w.Date=class extends D0{constructor(...a){if(a.length)super(...a);else super(fixo)}static now(){return fixo}}};
+const volta=(p,dia)=>{relogio(p,dia);p.w.dispatchEvent(new p.w.Event('focus'))};   /* a pessoa volta para a janela num dia novo */
+const okLembrete=p=>{const b=p.d.querySelector('[data-fx="lembrete-ok"]');if(b)b.click();return !!b};
+const btnCopiar=p=>p.d.querySelector('[data-fx="copiar"]');
+
+casoA('Férias — e-mail','Mudou a escolha depois de gerar: a tela avisa, a cópia fica bloqueada e "Gerar de novo" atualiza o texto',async()=>{const p=abre();comPlano(p);marca(p,'2027-01-04','2027-01-23');
+  let copiado='';Object.defineProperty(p.w.navigator,'clipboard',{value:{writeText:async t=>{copiado=t}},configurable:true});
+  clica(p,'#fFaixaDet [data-fx="email"]');radioEm(p,'adiant','sim');selEm(p,'parcelas','4');clica(p,'[data-fx="gerar"]');
+  const fresco=!p.d.getElementById('fEmVelho')&&!btnCopiar(p).disabled&&/devolução em 4 parcelas/.test(corpo(p));
+  clica(p,'[data-fx="nao-antecipa-email"]');const aviso=p.T('fEmVelho'),bloq=btnCopiar(p).disabled;
+  btnCopiar(p).disabled=false;clica(p,'[data-fx="copiar"]');await espera(20);const recusou=copiado===''&&/gere de novo antes de copiar/.test(p.T('fEmCopiado'));
+  clica(p,'[data-fx="gerar"]');const novo=corpo(p);clica(p,'[data-fx="copiar"]');await espera(20);
+  const ok=fresco&&/ainda segue as escolhas antigas/.test(aviso)&&bloq&&recusou&&!/adiantamento de férias, com devolução/.test(novo)&&/nem o adiantamento de férias/.test(novo)
+    &&!p.d.getElementById('fEmVelho')&&/nem o adiantamento/.test(copiado);
+  return {ok,obs:`logo após gerar: sem aviso ${fresco} · depois de mudar: aviso ${!!aviso}, cópia bloqueada ${bloq}, clique forçado recusado ${recusou} · gerado de novo e copiado: ${/nem o adiantamento/.test(copiado)}`}});
+
+caso('Férias — e-mail','Texto editado e escolha mudada: a edição fica até a pessoa decidir; "Manter o meu texto" libera a cópia, "Gerar de novo" substitui',()=>{const p=abre();comPlano(p);marca(p,'2027-01-04','2027-01-23');
+  clica(p,'#fFaixaDet [data-fx="email"]');radioEm(p,'adiant','sim');clica(p,'[data-fx="gerar"]');
+  const t=p.d.getElementById('fEmCorpo');t.value=t.value.replace('[Nome]','Fulano');t.dispatchEvent(new p.w.Event('input',{bubbles:true}));
+  const editadoSemMudar=!p.d.getElementById('fEmVelho')&&!btnCopiar(p).disabled;
+  radioEm(p,'adiant','nao');const aviso=p.T('fEmVelho'),manteve=/Fulano/.test(corpo(p)),bloq=btnCopiar(p).disabled,rot=(p.d.querySelector('[data-fx="gerar"]')||{}).textContent||'';
+  clica(p,'[data-fx="manter"]');const liberou=!btnCopiar(p).disabled&&!p.d.getElementById('fEmVelho')&&/Fulano/.test(corpo(p));
+  radioEm(p,'decimo','nao');const deNovo=!!p.d.getElementById('fEmVelho');clica(p,'[data-fx="gerar"]');const subst=!/Fulano/.test(corpo(p))&&/\[Nome\]/.test(corpo(p))&&!btnCopiar(p).disabled;
+  const ok=editadoSemMudar&&/com a sua edição/.test(aviso)&&manteve&&bloq&&/substitui a sua edição/.test(rot)&&liberou&&deNovo&&subst;
+  return {ok,obs:`só editar: ${editadoSemMudar?'sem aviso':'AVISOU'} · editar e mudar: edição mantida ${manteve}, cópia bloqueada ${bloq}, botão "${rot}" · manter: ${liberou} · nova mudança avisa: ${deNovo} · gerar de novo substitui: ${subst}`}});
+
+caso('Férias — lembretes','Aba aberta na virada do mês: a faixa conta de novo e o lembrete do mês novo aparece, sem recarregar',()=>{const p=abre('2026-08-31');comJan(p);
+  const a=faixa(p);okLembrete(p);volta(p,'2026-09-01');const b=faixa(p),t=p.T('ferias');
+  const ok=/você tem 53 dias/.test(a)&&/você tem 52 dias/.test(b)&&/Lembrete/.test(t)&&p.w.cartinhasTeste.hoje()==='2026-09-01';
+  return {ok,obs:`31/08: ${(a.match(/você tem \d+ dias/)||['—'])[0]} · voltou em 01/09: ${(b.match(/você tem \d+ dias/)||['—'])[0]}, lembrete de setembro: ${/Lembrete/.test(t)}`}});
+
+caso('Férias — lembretes','Aba aberta dia após dia: entra na janela de 30 dias, avisa de 5 em 5, no dia do prazo, e não repete o mesmo marco',()=>{const p=abre('2026-09-22');comJan(p);okLembrete(p);
+  const L=[];const dia=d=>{volta(p,d);const t=p.T('ferias');L.push([d,(t.match(/Faltam \d+ dias?/)||t.match(/Hoje é o último dia para solicitar a programação, em/)||['—'])[0],/Lembrete/.test(t)]);okLembrete(p)};
+  ['2026-09-23','2026-09-24','2026-09-28','2026-10-02','2026-10-03','2026-10-23'].forEach(dia);
+  const r=Object.fromEntries(L.map(([d,,v])=>[d,v]));
+  const q=abre('2026-10-23');q.w.localStorage.setItem(KFL,p.w.localStorage.getItem(KFL));comJan(q);const reabriu=/Lembrete/.test(q.T('ferias'));
+  const ok=r['2026-09-23']&&!r['2026-09-24']&&r['2026-09-28']&&!r['2026-10-02']&&r['2026-10-03']&&r['2026-10-23']&&!reabriu
+    &&/Faltam 30 dias/.test(L[0][1])&&/Faltam 25 dias/.test(L[2][1])&&/Faltam 20 dias/.test(L[4][1])&&/Hoje é o último dia para solicitar a programação, em/.test(L[5][1]);
+  return {ok,obs:L.map(([d,x,v])=>`${d.slice(8)}/${d.slice(5,7)}: ${v?x:'—'}`).join(' · ')+` · reabrir em 23/10: ${reabriu?'REPETIU':'não repetiu'}`}});
+
 // ---------- SAÍDA ----------
 Promise.all(PEND).then(()=>{
 R.sort((a,b)=>a.id-b.id);
