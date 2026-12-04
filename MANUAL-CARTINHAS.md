@@ -1,36 +1,28 @@
 # Manual do Cartinhas
 
-Atualizado em 04/12/2026 · Edição para computador com Painel mensal · Fonte das respostas de Ajuda
+Atualizado em 04/12/2026 · Edição para computador com Painel mensal e Programação de Férias · Fonte das respostas da Ajuda
 
-## Como usar este manual
+## Primeiros passos
 
-Use as perguntas no fim do documento para orientar a pessoa em linguagem simples. Os botões aparecem com o rótulo da tela. Quando a interface divergir, confira primeiro se a pessoa abriu a edição instalada ou uma página com a aba de férias.
+| Botão no cabeçalho | O que você pode fazer |
+| --- | --- |
+| **Ponto** | Mudar o mês, ver o saldo diário, importar o espelho do SRP, corrigir batidas e conectar seu arquivo de dados. |
+| **Férias** | Planejar datas, conferir o histórico e os prazos do Populis, preparar um e-mail para o gestor e guardar uma cópia do plano. |
+| **Ajuda** | Digitar uma dúvida ou navegar pelas perguntas do próprio sistema. |
 
-### Disponibilidade na versão conferida
-
-| Função | Painel mensal nesta branch e HTML de instalação desta branch | Edição publicada anterior ao Painel mensal |
-| --- | --- | --- |
-| Banco de horas, importação do SRP, cálculo do dia e arquivo local | Disponível | Disponível |
-| Programação de Férias, calendário, saldo do ciclo e recuperação do plano | Disponível | Disponível |
-| Dicas, melhor combinação, avisos e lançamento na tabela | Disponível | Disponível |
-| Faixa permanente de contagem, lembretes mensais ou de cinco em cinco dias, card de urgência e contagem para o Populis | Disponível | Disponível |
-| Opções e direitos com explicações e **Preparar e-mail para o chefe** | Disponível | Disponível |
-| Botão **Ajuda** com pesquisa de perguntas e respostas | Disponível | Consulte a revisão instalada |
-| Aplicativo com login e VPS | Suspenso no Plano Mestre | Fora da edição para computador |
-
-A edição instalada normalmente abre `Cartinhas.html`. A edição de desenvolvimento abre `index.html`. A data desta conferência descreve os arquivos lidos no projeto. Para cada distribuição futura, verificar a disponibilidade novamente e publicar o manual junto da mesma edição.
+O atalho do Windows costuma abrir `Cartinhas.html`. Se algum botão estiver em outro lugar ou não aparecer, confira qual edição você abriu antes de seguir os passos do manual.
 
 ## Ajuda dentro do Cartinhas
 
 O botão **Ajuda** tem um balão azul com **?** branco. Fica no cabeçalho, ao lado do controle de tema, tanto em **Ponto** quanto em **Férias**.
 
-1. Clicar no ícone abre o painel **Ajuda do Cartinhas** com o campo **Qual é sua dúvida?**.
-2. Digitar do próprio jeito, como **meu saldo sumiu** ou **falta uma batida**. O painel compara a pergunta com os títulos e os termos de busca cadastrados neste manual.
-3. Se houver uma resposta clara, mostrar os passos com os nomes da tela. Se a pergunta puder significar mais de uma coisa, mostrar até três opções. Por exemplo, **abono** pode significar horas abonadas no ponto ou venda de dias de férias.
+1. Clique no ícone para abrir a **Ajuda do Cartinhas**.
+2. Digite sua pergunta em **Qual é sua dúvida?**, como “meu saldo sumiu” ou “falta uma batida”. O painel procura pelos títulos e termos de busca cadastrados no manual.
+3. Se aparecer mais de uma resposta, escolha a que combina com o seu caso. Por exemplo, “abono” pode significar horas abonadas no ponto ou venda de dias de férias.
 4. Se não houver correspondência suficiente, escolha **Instalação**, **Ponto**, **Dados** ou **Férias**. **Todas as perguntas** mostra o catálogo completo.
-5. **Esc** fecha o painel. O foco volta ao botão **Ajuda**. Em atalho para outra área, informar para onde o usuário vai.
+5. Pressione **Esc** para voltar ao botão **Ajuda**. Algumas respostas têm um atalho, como **Ir para a importação**.
 
-As respostas vêm deste manual. As sugestões iniciais acompanham a aba aberta. O texto perguntado fica na sessão do painel. A Ajuda funciona offline com o catálogo incluído na edição do Cartinhas.
+As sugestões iniciais acompanham a aba aberta. A busca roda no navegador com o catálogo incluído na edição do Cartinhas e funciona offline.
 
 ### Regras editoriais e formato do catálogo
 
@@ -57,7 +49,7 @@ As respostas vêm deste manual. As sugestões iniciais acompanham a aba aberta. 
 
 **Termos de busca** — ajuda, manual, dúvidas, procurar uma resposta, ponto de interrogação, botão novo.
 
-Clique em **Ajuda** no cabeçalho e digite sua pergunta em **Qual é sua dúvida?**. Você também pode escolher um tópico. A busca consulta este manual, funciona offline e aceita termos como **meu saldo sumiu** ou **batida faltando**. Use **Todas as perguntas** para ler o catálogo sem pesquisar. **Esc** fecha a Ajuda e volta ao botão.
+Clique em **Ajuda** no cabeçalho e digite sua pergunta em **Qual é sua dúvida?**. A busca consulta o catálogo deste manual no próprio navegador e funciona offline. Experimente “meu saldo sumiu” ou “batida faltando”. Se não achar a resposta, tente algumas palavras do botão que você está vendo ou abra **Todas as perguntas**. **Esc** fecha a Ajuda e volta ao botão.
 
 <a id="instalar"></a>
 
@@ -81,7 +73,7 @@ Guarde uma cópia de `cartinhas-dados.json` e, se já usar férias, salve també
 
 **Termos de busca** — não tem opção, sumiu programação de férias, ícone ausente, versão, atualizar.
 
-Confira qual arquivo abriu. O HTML em desenvolvimento pode ter funções ainda ausentes no `Cartinhas.html` instalado. Abra o atalho habitual e compare o rótulo do botão com a tabela de disponibilidade. Se a função estiver planejada ou ausente na edição instalada, o suporte deve informar isso. Para problema de navegação, recarregue a página. Para uma atualização, use a distribuição indicada pelo responsável.
+Abra o Cartinhas pelo seu atalho habitual. No cabeçalho desta edição ficam **Ponto**, **Férias** e **Ajuda**. Se você vir outros rótulos, pode estar usando uma edição mais antiga. Confira com quem mantém o Cartinhas qual pacote de atualização corresponde à sua cópia.
 
 <a id="sem-internet"></a>
 
@@ -89,7 +81,7 @@ Confira qual arquivo abriu. O HTML em desenvolvimento pode ter funções ainda a
 
 **Termos de busca** — offline, sem rede, internet, PDF branco.
 
-A tabela e os dados locais funcionam no navegador. O HTML da pasta de desenvolvimento carrega o leitor de PDF pela internet. No HTML de instalação conferido, o leitor vem embutido. Se o PDF não abrir, tente copiar o texto de dentro do relatório e usar **Ler texto colado**. O recurso de ajuda descrito neste plano foi projetado para funcionar localmente.
+No `Cartinhas.html` da instalação, o painel, o plano de férias, a Ajuda e o leitor de PDF funcionam no navegador mesmo sem internet. A página de desenvolvimento (`index.html`) carrega o leitor de PDF pela rede. Nessa página, se o leitor não carregar, copie o texto de dentro do relatório e use **Ler texto colado**.
 
 <a id="desinstalar"></a>
 
@@ -147,7 +139,15 @@ Sim. O relatório atualiza as datas que contém e preserva os outros dias já ex
 
 **Termos de busca** — não acho meus dias, mês errado, mês novo, dezembro, histórico.
 
-Use a lista **Mês** no painel **Banco de horas**. A importação guarda as datas no mês delas e pode abrir o último mês do relatório. A troca de mês muda o que aparece na tela. Em **Saldo por dia**, selecione uma data para ver seu resumo e use **Ver na tabela** para abrir a linha correspondente.
+Em **Ponto**, use a lista **Mês** acima do gráfico, ao lado de **Importar espelho**. O título acima da tabela mostra o mês selecionado. Se o relatório traz datas de meses diferentes, o Cartinhas guarda cada data no mês correspondente.
+
+<a id="grafico-dia"></a>
+
+### Como vejo no gráfico qual dia gerou crédito ou débito?
+
+**Termos de busca** — saldo por dia, barras vermelhas, barras verdes, gráfico diário, clicar na barra, ver na tabela, linha do dia.
+
+Em **Ponto**, clique na barra ou no número do dia em **Saldo por dia**. As barras de crédito sobem em verde e as de débito descem em vermelho. A linha abaixo da legenda mostra a data, o valor do dia e, se for o caso, **Batida sem par**. Clique em **Ver na tabela** para ir à linha e conferir as marcações, o tipo do dia e o abono.
 
 <a id="editar-batidas"></a>
 
@@ -155,7 +155,7 @@ Use a lista **Mês** no painel **Banco de horas**. A importação guarda as data
 
 **Termos de busca** — corrigir ponto, entrada, saída, almoço, editar hora, 932, batida errada.
 
-Na tabela **Dias do mês**, localize o dia e edite os campos de **Marcações**. Por exemplo, `932` vira `09:32`, `0032` vira `00:32` e `8` vira `08:00`. Se você só marcou entrada e saída, deixe os campos do almoço vazios. Saia do campo para gravar a edição. Em uma linha alterada, **SRP** mostra as batidas originais e **voltar** as recupera localmente.
+Na tabela com o nome do mês, localize o dia e edite os campos de **Marcações**. Você pode chegar à linha pelo gráfico com **Ver na tabela**. Por exemplo, `932` vira `09:32`, `0032` vira `00:32` e `8` vira `08:00`. Se você só marcou entrada e saída, deixe os campos do almoço vazios. Saia do campo para gravar a edição. Em uma linha alterada, **SRP** mostra as batidas originais e **voltar** as recupera localmente.
 
 <a id="batida-faltando"></a>
 
@@ -177,9 +177,17 @@ Na linha do dia, abra **Tipo**. As opções são **Útil**, **Fim de semana**, *
 
 ### Como preencher o abono de um dia?
 
-**Termos de busca** — consulta, atestado, 30min, abono de horas, débito, abono do ponto.
+**Termos de busca** — abono, consulta, atestado, 30min, abono de horas, débito, abono do ponto.
 
 Na linha do dia, preencha **Abono**, por exemplo `30min`, `1h30` ou `4:00`. O valor cobre o débito daquele dia até o limite do débito. O relatório também pode trazer abono já preenchido. Confira o registro oficial no SRP. Venda de dias de férias é outro assunto, explicado em **O que é vender dias de férias?**.
+
+<a id="afastamento-laranja"></a>
+
+### Por que meu ponto ficou laranja?
+
+**Termos de busca** — linha laranja, meu ponto ficou laranja, atestado, afastamento médico, abono médico, licença médica.
+
+O laranja destaca um dia útil associado a afastamento médico. Ele aparece quando o Cartinhas identifica informação médica no afastamento do SRP ou quando a linha tem abono preenchido e uma observação com “atestado” ou referência a médico. A cor ajuda a localizar esses dias. Confira a coluna **Abono** e o espelho do SRP para saber o que foi registrado.
 
 <a id="apagar"></a>
 
@@ -261,9 +269,17 @@ Abra **Conferência com o relatório do SRP**, quando ela estiver disponível. E
 
 ### Como conectar o arquivo de dados?
 
-**Termos de busca** — guardar num arquivo, salvar meus dados, como salvar, gravar no arquivo, conectar cartinhas-dados.json, arquivo, navegador, permissão, escolher JSON.
+**Termos de busca** — guardar num arquivo, salvar meus dados, como salvar, guardar meu ponto, salvar o ponto, gravar no arquivo, conectar cartinhas-dados.json, arquivo, navegador, permissão, escolher JSON.
 
-Abra no Chrome ou Edge. Abaixo do painel de saldo, clique em **Usar o arquivo que já tenho** para selecionar seu `cartinhas-dados.json`, ou em **Criar um arquivo novo** se for a primeira vez. Para recuperar histórico, escolha o arquivo existente. Faça uma cópia antes de confirmar uma troca se o Cartinhas encontrar dados diferentes. Autorize a leitura e a gravação se o navegador pedir e confira ali o nome do arquivo conectado.
+Abra no Chrome ou Edge. Em **Ponto**, logo abaixo do gráfico, clique em **Usar o arquivo que já tenho** para localizar seu `cartinhas-dados.json`. Para começar um arquivo do zero, use **Criar um arquivo novo**. Se o navegador pedir permissão, autorize a leitura e a gravação. Enquanto o arquivo estiver desconectado, a tela pode mostrar **Seus dados estão só neste navegador**. No uso normal com o arquivo conectado, a gravação acontece sem aviso a cada edição.
+
+<a id="comparar-arquivo"></a>
+
+### Qual opção escolho quando o arquivo e a tela têm dados diferentes?
+
+**Termos de busca** — usar os do arquivo, gravar os da tela, dados diferentes, qual vale, escolher arquivo, cancelar troca.
+
+Compare **No arquivo** com **Na tela**. Para recuperar o histórico do arquivo escolhido, use **Usar os do arquivo**. Para gravar no arquivo o que você acabou de editar na tela, use **Gravar os da tela no arquivo**. Faça uma cópia do arquivo escolhido antes de gravar por cima dele. Se tiver dúvida sobre qual versão vale, clique em **Cancelar** e confirme onde está o histórico que você procura.
 
 <a id="sumiram"></a>
 
@@ -307,6 +323,14 @@ Depois de conectar e gravar os dados, copie `cartinhas-dados.json` pelo Explorad
 
 Clique em **Férias** no cabeçalho. Para começar, informe a **Data de admissão** e clique em **Calcular os ciclos**. Em **Planejar**, escolha o **Ciclo de férias** no topo e clique em **Marcar período** para ir ao calendário. Em **Histórico**, confirme os períodos que vieram do SRP, acrescente férias já tiradas ou lance na tabela períodos aprovados. Em **Configurações e cópia**, confira **Sua jornada e o seu calendário**, incluindo repouso semanal, UF e feriados da lotação. Nessa mesma aba ficam os dados do Populis e a cópia do plano. Clique em **Ponto** para voltar ao banco de horas.
 
+<a id="numeros-ciclo"></a>
+
+### O que significam os números no cartão do ciclo de férias?
+
+**Termos de busca** — direito, usufruído, vendido, aprovado, planejado, livre para planejar, zero dias, saldo do ciclo.
+
+Em **Planejar**, veja o cartão ao lado do calendário. **Direito** é o total de dias do ciclo. **Usufruído** são os dias já tirados e registrados. **Vendido (abono)** são os dias informados como vendidos. **Aprovado** são os dias que você confirmou no Populis e registrou como aprovados. **Planejado** são os dias marcados no Cartinhas que ainda estão no plano. **Livre para planejar** indica quantos dias sobraram para escolher novas datas. Se estiver em zero, confira a lista **Períodos do ciclo** antes de procurar mais datas.
+
 <a id="ciclos"></a>
 
 ### O que são período aquisitivo e concessivo?
@@ -331,13 +355,21 @@ Em **Planejar**, abra **Saldo provisório** para ver o que falta. Confira **Dire
 
 Em **Histórico**, encontre o cartão **Férias achadas no histórico**. Escolha **De qual ciclo são?** e confirme. A sugestão pela data pode divergir do ciclo real. Se já houver o mesmo período no plano, a tela pode oferecer **Marcar esse período como usufruído**. Se as datas coincidirem só em parte, confira as alternativas. Para registrar um período manualmente, clique em **Acrescentar férias já tiradas**, informe o primeiro dia, o último e o ciclo e confirme com **Acrescentar**.
 
+<a id="periodos-sobrepostos"></a>
+
+### O que fazer se o Cartinhas mostrar “Períodos sobrepostos”?
+
+**Termos de busca** — férias duplicadas, período repetido, dias em comum, duas vezes, sobreposição, saldo provisório.
+
+Abra **Histórico** e localize os ciclos e as datas citados no aviso. Dentro de um mesmo ciclo, os dias em comum contam uma vez. Se dois ciclos tiverem registros sobrepostos, os mesmos dias podem entrar nas duas contas e os saldos ficam provisórios. Confira no Populis qual registro vale. Na linha que precisar corrigir, use **Apagar** ou **Desfazer a confirmação**, conforme as opções que aparecem. Confira o aviso antes de confirmar.
+
 <a id="calendario"></a>
 
 ### Como marcar datas, inclusive atravessando meses?
 
 **Termos de busca** — primeiro dia, último dia, dezembro janeiro, marcar no mês, cancelar.
 
-Em **Planejar**, clique em **Marcar período** para ir ao **Calendário**. Escolha o primeiro dia e depois o último. Use as setas para mudar de mês sem perder a primeira data. Para recomeçar, use **cancelar** ou **Esc**. O sistema valida o intervalo e registra um período **Planejado** se as datas forem aceitas. Fins de semana e feriados dentro do bloco contam como dias corridos.
+Em **Planejar**, clique em **Marcar período** para ir ao **Calendário**. Escolha o primeiro dia e depois o último. Use as setas para mudar de mês sem perder a primeira data. Para recomeçar, use **cancelar** ou **Esc**. Se aparecer um pedido de concordância para dividir as férias, procure **Concordo em dividir as férias deste ciclo** na seção **Direito, abono e fracionamento**. Quando as datas forem aceitas, o período aparece como **Planejado**. Fins de semana e feriados dentro do bloco contam como dias corridos.
 
 <a id="dica"></a>
 
@@ -361,7 +393,7 @@ Em **Planejar**, escolha o ciclo, abra **Direito, abono e fracionamento** e marq
 
 **Termos de busca** — aprovado, confirmar férias, planejado, gestor, aprovação, soltar escala.
 
-Use o botão depois de verificar que as datas foram aprovadas no Populis. O Cartinhas muda o estado local de **Planejado** para **Aprovado**, o que ajuda a separar os dias escolhidos dos confirmados. Quem programa de fato é o gestor no sistema oficial. Mudar esse estado no Cartinhas não altera as batidas nem o saldo de horas.
+Em **Planejar**, abra o ciclo correto e encontre a linha em **Períodos do ciclo**. Depois de conferir a aprovação das datas pelo gestor, clique em **Aprovado no Populis**. O registro vai para **Histórico** como aprovado. Para aplicar as férias ao banco de horas, use a ação separada **Lançar na tabela** em **Histórico**.
 
 <a id="avisos-basicos"></a>
 
@@ -385,7 +417,7 @@ Em **Histórico**, abra **Lançar na tabela** no período aprovado. Confira a pr
 
 **Termos de busca** — desfazer o lançamento, conflito, dias mudaram, lançamento errado, reimportação.
 
-No período lançado, clique em **Desfazer o lançamento**. Dias que continuam como ficaram no lançamento podem voltar ao tipo anterior. Se algum já mudou, confira a comparação. A tela oferece **Manter estes dias como estão agora** ou **Voltar o tipo ao de antes, mantendo as edições**. As batidas e os registros trazidos pelo SRP continuam sendo referência.
+Em **Histórico**, encontre o período lançado e clique em **Desfazer o lançamento**. Dias que continuam como ficaram no lançamento podem voltar ao tipo anterior. Se algum já mudou, confira a comparação. A tela oferece **Manter estes dias como estão agora** ou **Voltar o tipo ao de antes, mantendo as edições**. As batidas e os registros trazidos pelo SRP continuam sendo referência.
 
 <a id="copia-ferias"></a>
 
@@ -401,7 +433,7 @@ Em **Configurações e cópia**, use **Salvar cópia do plano** para gerar `cart
 
 ### O que é vender dias de férias?
 
-**Termos de busca** — abono pecuniário, vender férias, vender dez dias, dinheiro de férias, 1/3 dos dias.
+**Termos de busca** — abono, abono pecuniário, vender férias, vender dez dias, dinheiro de férias, 1/3 dos dias.
 
 É converter parte dos dias de descanso em pagamento. Exemplo: com 30 dias de direito, converter 10 deixa 20 dias para descansar. Na aba, **Dias vendidos (abono)** informa os dias ao cálculo do ciclo, e o painel **Opções e direitos** do ciclo anota se você pretende vender e quantos dias. Confira no canal oficial se pode solicitar e até quando. O abono pecuniário é diferente do abono de horas no ponto e do adicional constitucional de um terço.
 
