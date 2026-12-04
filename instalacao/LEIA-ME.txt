@@ -36,7 +36,9 @@ REGRAS USADAS (iguais às observadas no SRP)
 
 DICAS
 - Abono (consulta, atestado): digite as horas na coluna Abono do dia (ex.: 4:00, 4h, 30min).
-- Ponto facultativo (Carnaval, Corpus Christi): se não houve expediente, mude o Tipo do dia para Feriado.
+- Ponto facultativo (Carnaval, Corpus Christi): se não houve expediente, mude o Tipo do dia para
+  "Ponto facultativo" (conta como o feriado: dia sem carga). Quando o relatório do SRP traz o dia assim,
+  o Cartinhas já marca sozinho.
 - Use o PDF do relatório; o texto copiado da tela do SRP não é aceito.
 
 QUANDO SAIR VERSÃO NOVA

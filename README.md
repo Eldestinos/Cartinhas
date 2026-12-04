@@ -41,7 +41,9 @@ aprovadas na tabela.
    Populis, preencha **Prazo para escolher as férias** no cartão do ciclo; sem elas, a conta é uma estimativa.
 4. Em **Marcar no mês**, clique no primeiro e no último dia do período. As **dicas** mostram as melhores
    datas de cada mês, emendando feriados e fins de semana, e a validação aponta o que não pode
-   (início nos 2 dias antes de feriado ou descanso, mínimo de 14 dias num período e 5 nos demais etc.).
+   (início nos 2 dias antes de feriado ou descanso, mínimo de 14 dias num período e 5 nos demais, 20 dias
+   entre um período e outro, até 2 períodos quando há venda de dias etc.). As regras internas dos Correios
+   aparecem marcadas como "a confirmar no MANPES".
 5. Em **Opções e direitos**, anote se quer vender dias, receber o 13º nas férias ou um adiantamento.
 6. Clique em **Preparar e-mail para o chefe**: escolha os períodos e as opções, **Gerar rascunho**,
    revise o texto e use **Copiar e-mail**. O Cartinhas não envia nada. Se você mudar uma escolha depois
@@ -62,7 +64,7 @@ As regras seguem a CLT e as orientações internas conhecidas; a confirmação v
 - Turnos que passam da meia-noite são tratados como um dia só.
 - Abonos, compensações (COMP. MENSAL) e lançamentos com "Total" são considerados.
 - Trabalho em folga ou feriado, e hora extra autorizada, é hora extra paga e fica fora do banco.
-- Ponto facultativo no relatório = dia sem carga; afastamento ou licença = dia abonado.
+- Ponto facultativo no relatório = dia sem carga, mostrado na tabela como "Ponto facultativo"; afastamento ou licença = dia abonado.
 
 ## Aplicativo para celular (suspenso)
 
@@ -78,7 +80,7 @@ lado a lado. Veja [`app/LEIA-ME.md`](app/LEIA-ME.md).
 
 ## Testes
 
-`testes/auditoria.test.js` roda 169 situações num navegador simulado: 69 do ponto (relatórios fora do padrão, tolerância, turno noturno, meses, abono, virada da meia-noite, arquivo de dados fora do formato etc.) e 100 da Programação de Férias (ciclos, validação, dicas, melhor combinação, prazos, lembretes, e-mail, lançar na tabela, cópia do plano):
+`testes/auditoria.test.js` roda 188 situações num navegador simulado: 72 do ponto (relatórios fora do padrão, tolerância, turno noturno, meses, abono, ponto facultativo, virada da meia-noite, arquivo de dados fora do formato etc.) e 116 da Programação de Férias (ciclos, validação, dicas, melhor combinação, prazos, lembretes, e-mail, lançar na tabela, cópia do plano):
 
 ```
 cd testes
@@ -88,7 +90,7 @@ node auditoria.test.js ../index.html
 
 Termina com código de erro se algum caso falhar, e grava o detalhe em `testes/resultado.json`.
 
-Para rodar tudo, essas 169 mais as 118 do aplicativo (287 ao todo):
+Para rodar tudo, essas 188 mais as 118 do aplicativo (306 ao todo):
 
 ```
 cd app

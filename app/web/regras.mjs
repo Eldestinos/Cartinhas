@@ -2,7 +2,7 @@
    a proxima montagem apaga qualquer mudanca feita aqui. Para mudar uma regra de
    calculo, mude no index.html e rode "node montar-regras.cjs" de novo.
 
-   Origem: index.html (leitor de PDF 5.4.149) · montado em 2026-11-26 */
+   Origem: index.html (leitor de PDF 5.4.149) · montado em 2026-12-04 */
 
 /* O dia de hoje e a lista do mes vivem fora destas funcoes no Cartinhas do computador.
    Aqui elas entram pelos dois ajustes abaixo, que o aplicativo chama ao abrir e na virada. */
@@ -167,13 +167,16 @@ function parseReport(text){
       lanc:(/Lan[çc]amento:\s*([^;]+)/i.exec(occ)||[])[1]||''};
     let t=head.match(/\d{1,2}:\d{2}/g)||[];
     let tipo='util';
-    if(/f[ée]rias/i.test(occ))tipo='ferias';else if(/folga/i.test(occ))tipo='folga';else if(/feriado|ponto\s+facultativo/i.test(occ))tipo='feriado';
+    /* Ponto facultativo: dia sem carga, como o feriado (a conta é a mesma), mas a categoria fica guardada em `fac`
+       para a tabela dizer o que o dia é. Se a linha diz as duas coisas, vale feriado. */
+    let fac=false;
+    if(/f[ée]rias/i.test(occ))tipo='ferias';else if(/folga/i.test(occ))tipo='folga';else if(/feriado/i.test(occ))tipo='feriado';else if(/ponto\s+facultativo/i.test(occ)){tipo='feriado';fac=true}
     else if(!t.length&&!occ){const w=new Date(iso+'T12:00').getDay();tipo=(w===0||w===6)?'folga':'util'}
     let carga=null;if(t.length&&tipo!=='folga'){carga=toM(t[t.length-1]);t=t.slice(0,-1)}
-    const d=mk(iso,tipo,t.join(' '));d.srp=srp;if(carga&&carga!==480)d.carga=carga;
+    const d=mk(iso,tipo,t.join(' '));d.srp=srp;if(carga&&carga!==480)d.carga=carga;if(fac)d.fac=true;
     const lan=(/Afastamento:\s*([^;]+)/i.exec(occ)||[])[1]||srp.lanc;
     if(srp.abono&&tipo==='util')d.obs=(lan?lan.trim():'Abono')+' '+hm(srp.abono<0?(carga||480):srp.abono);
-    else if(tipo!=='util'&&t.length)d.obs='Trabalho em '+(tipo==='feriado'?'feriado':tipo==='ferias'?'férias':'folga')+' (hora extra, fora do banco)';
+    else if(tipo!=='util'&&t.length)d.obs='Trabalho em '+(fac?'ponto facultativo':tipo==='feriado'?'feriado':tipo==='ferias'?'férias':'folga')+' (hora extra, fora do banco)';
     else if(srp.comp==='deb')d.obs='Compensação de débito (COMP. MENSAL DEB)';
     else if(srp.comp==='cred')d.obs='Compensação de crédito (COMP. MENSAL CRED)';
     out.push(d);
@@ -181,14 +184,16 @@ function parseReport(text){
   return out.sort((a,b)=>a.d<b.d?-1:1);
 }
 
-/* index.html:547 */
+/* index.html:550 */
 function uneDias(antigos,novos,ym){
   const old=new Map(antigos.map(x=>[x.d,x]));
   const doMes=novos.filter(n=>n.d.slice(0,7)===ym);
   const vindos=new Set(doMes.map(n=>n.d));
   const trocados=doMes.map(n=>{const o=old.get(n.d);if(!o)return n;
     const keep=normM(o.marcas)!==normM(o.srpMarcas)&&normM(o.srpMarcas)===normM(n.srpMarcas);
-    return {...n,marcas:keep?o.marcas:n.marcas,obs:o.obs||n.obs||'',abono:o.abono,tipo:o.tipoManual?o.tipo:n.tipo,tipoManual:o.tipoManual}});
+    const r={...n,marcas:keep?o.marcas:n.marcas,obs:o.obs||n.obs||'',abono:o.abono,tipo:o.tipoManual?o.tipo:n.tipo,tipoManual:o.tipoManual};
+    if(o.tipoManual){if(o.fac)r.fac=true;else delete r.fac}
+    return r});
   return {days:trocados.concat(antigos.filter(x=>!vindos.has(x.d))).sort((a,b)=>a.d<b.d?-1:1),vindos,old};
 }
 
