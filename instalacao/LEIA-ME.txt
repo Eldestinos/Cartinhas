@@ -12,10 +12,13 @@ INSTALAR
 3. Abra pelo atalho, no Google Chrome ou no Microsoft Edge.
 
 PRIMEIRO USO
-1. No topo, abaixo do "Mês", clique em "Conectar cartinhas-dados.json"
-   e escolha o arquivo cartinhas-dados.json que está em C:\Users\<seu usuário>\Cartinhas.
+1. No topo, abaixo do "Mês", clique em "Usar o arquivo que já tenho", escolha o arquivo
+   cartinhas-dados.json que está em C:\Users\<seu usuário>\Cartinhas e clique em Abrir.
    Autorize quando o navegador perguntar. Seus dados passam a ficar nesse arquivo,
-   iguais em qualquer navegador.
+   iguais em qualquer navegador. (Para começar do zero em outra pasta, use
+   "Criar um arquivo novo": aí a janela tem o botão Salvar.)
+   Se o arquivo tiver dados diferentes dos que estão na tela, o Cartinhas pergunta qual
+   vale antes de trocar, e o lado que sai fica guardado, com um botão para voltar.
 2. No SRP, abra "Meu Espelho Ponto", escolha o mês e gere o Relatório Espelho de Ponto em PDF.
 3. Arraste o PDF para a caixa "Importar o espelho do SRP", no fim da página.
    Repita a cada atualização do espelho (e para meses anteriores, se quiser).

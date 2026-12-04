@@ -7,8 +7,8 @@ const BASE=(()=>{const t=fs.readFileSync(ARQ,'utf8').replace(/<script src=[^>]+>
   if(!DECL.test(t))throw new Error('não achei a declaração de todayISO em '+ARQ);
   return t.replace(DECL,`let todayISO='${HOJE}';`)})();
 const JANELAS=[];
-function abre(hoje){const html=hoje?BASE.replace(`let todayISO='${HOJE}';`,`let todayISO='${hoje}';`):BASE;
-  const erros=[];const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://teste.local/',pretendToBeVisual:true,beforeParse(win){win.localStorage.clear();win.addEventListener('error',e=>erros.push(e.message))}});const w=dom.window;JANELAS.push(w);
+function abre(hoje,antes){const html=hoje?BASE.replace(`let todayISO='${HOJE}';`,`let todayISO='${hoje}';`):BASE;
+  const erros=[];const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://teste.local/',pretendToBeVisual:true,beforeParse(win){win.localStorage.clear();win.addEventListener('error',e=>erros.push(e.message));if(antes)antes(win)}});const w=dom.window;JANELAS.push(w);
   const d=w.document;const T=id=>(d.getElementById(id)||{textContent:''}).textContent.replace(/\s+/g,' ').trim();
   const api={w,d,erros,T,
     importa(txt){d.getElementById('txt').value=txt;d.getElementById('btnTxt').click()},
@@ -1224,6 +1224,61 @@ caso('Férias — prazos','Datas do Populis fora de ordem (escolha em 05/12, aut
 caso('Ponto facultativo','A nota da tabela ensina a escolher o tipo Ponto facultativo, como o seletor, e não mais Feriado',()=>{const p=abre();const t=p.d.body.textContent.replace(/\s+/g,' ');
   const nova=/se não houve expediente, mude o Tipo do dia para Ponto facultativo/.test(t),velha=/mude o Tipo do dia para Feriado/.test(t);
   return {ok:nova&&!velha,obs:`nota manda escolher Ponto facultativo: ${nova} · ainda manda Feriado: ${velha}`}});
+
+// ---------- ARQUIVO DE DADOS: dois botões e a pergunta antes de trocar (04/12/2026) ----------
+/* página com as janelas do Windows simuladas: a de escolher ("Abrir") devolve `abrir`; a de salvar devolve `salvar` */
+const abreSel=(abrir,salvar,hoje)=>abre(hoje,win=>{win.__abriu=0;win.showOpenFilePicker=async()=>{win.__abriu++;return [abrir]};
+  win.showSaveFilePicker=async o=>{win.__salvou=o&&o.suggestedName;return salvar}});
+const diaTela=(p,d)=>((p.w.cartinhasTeste.estado().months[d.slice(0,7)]||{days:[]}).days.find(x=>x.d===d)||{});
+const diaNoArq=(h,d)=>{const o=leuDoArq(h);return ((o&&o.months&&o.months[d.slice(0,7)]&&o.months[d.slice(0,7)].days)||[]).find(x=>x.d===d)||{}};
+const clicaArq=async(p,id)=>{const b=p.d.getElementById(id);if(!b)throw new Error('não achei '+id);b.click();await espera(30)};
+const M9='09:00 12:00 13:00 18:00',M8='08:00 12:00 13:00 17:00';
+/* começa com a tela sem dados: a edição pessoal abre com um exemplo de novembro */
+const limpaTela=p=>{clica(p,'#btnClear');clica(p,'#btnClear')};
+
+casoA('Dados','Sem arquivo, a tela oferece os dois caminhos: "Criar um arquivo novo" abre a janela de salvar com o nome sugerido e grava os dados da tela; "Usar o arquivo que já tenho" abre a de escolher',async()=>{
+  const novo=fakeArq(''),p=abreSel(fakeArq(''),novo);await espera(30);p.importa(L(3,11,M9));
+  const t=p.T('nuvem'),dois=/Seus dados estão só neste navegador/.test(t)&&!!p.d.getElementById('btnArqUsar')&&!!p.d.getElementById('btnArqNovo')&&!/Conectar|Guardar num arquivo/.test(t);
+  await clicaArq(p,'btnArqNovo');await espera(30);const gravou=diaNoArq(novo,'2026-11-03').marcas===M9&&/Salvo em/.test(p.T('nuvem'));
+  const q=abreSel(fakeArq(''),fakeArq(''));await espera(30);await clicaArq(q,'btnArqUsar');
+  const ok=dois&&p.w.__salvou==='cartinhas-dados.json'&&gravou&&q.w.__abriu===1;
+  return {ok,obs:`aviso com os dois botões: ${dois} · nome sugerido na janela de salvar: ${p.w.__salvou} · arquivo novo recebeu a tela: ${gravou} · "Usar o arquivo que já tenho" abriu a janela de escolher: ${q.w.__abriu===1}`}});
+
+casoA('Dados','Arquivo escolhido com dados diferentes dos da tela: pergunta antes de trocar, mostra os dois lados e nada muda até a resposta; "Usar os do arquivo" troca e guarda os da tela, com volta',async()=>{
+  const h=fakeArq(arqBase({salvoEm:'2026-11-25T18:29:00.000Z'})),p=abreSel(h,null);await espera(30);limpaTela(p);p.importa(L(3,11,M9));
+  await clicaArq(p,'btnArqUsar');const t=p.T('nuvem');
+  const perguntou=/tem dados diferentes dos que estão na tela/.test(t)&&/No arquivo: novembro de 2026 \(1 dia com batidas\), gravado em 25\/11\/2026/.test(t)&&/Na tela: novembro de 2026 \(1 dia com batidas\)/.test(t);
+  await espera(700);const intacto=h.gravacoes===0&&diaTela(p,'2026-11-03').marcas===M9;
+  await clicaArq(p,'btnArqDoArq');const trocou=diaTela(p,'2026-11-03').marcas===M8&&!!p.d.getElementById('btnMeu');
+  await clicaArq(p,'btnMeu');await espera(700);const voltou=diaTela(p,'2026-11-03').marcas===M9&&diaNoArq(h,'2026-11-03').marcas===M9;
+  const ok=perguntou&&intacto&&trocou&&voltou;
+  return {ok,obs:`perguntou mostrando os dois lados: ${perguntou} · antes da resposta, arquivo e tela intactos: ${intacto} · "Usar os do arquivo": tela com 08:00, botão de volta: ${trocou} · "voltar para os da tela": tela e arquivo com 09:00: ${voltou}`}});
+
+casoA('Dados','Na mesma pergunta, "Gravar os da tela no arquivo" grava e guarda o que havia no arquivo, com volta; "Cancelar" não liga o arquivo nem grava nada nele',async()=>{
+  const h=fakeArq(arqBase()),p=abreSel(h,null);await espera(30);limpaTela(p);p.importa(L(3,11,M9));
+  await clicaArq(p,'btnArqUsar');await clicaArq(p,'btnArqDaTela');await espera(30);
+  const gravou=diaNoArq(h,'2026-11-03').marcas===M9&&!!p.d.getElementById('btnArqVolta')&&diaTela(p,'2026-11-03').marcas===M9;
+  await clicaArq(p,'btnArqVolta');await espera(700);const voltou=diaTela(p,'2026-11-03').marcas===M8&&diaNoArq(h,'2026-11-03').marcas===M8;
+  const g=fakeArq(arqBase()),q=abreSel(g,null);await espera(30);limpaTela(q);q.importa(L(3,11,M9));
+  await clicaArq(q,'btnArqUsar');await clicaArq(q,'btnArqCancela');q.edita('04/11','obs','depois do cancelar');await espera(700);
+  const cancelou=g.gravacoes===0&&diaTela(q,'2026-11-03').marcas===M9&&/Nada foi trocado/.test(q.T('nuvem'))&&!!q.d.getElementById('btnArqUsar');
+  const ok=gravou&&voltou&&cancelou;
+  return {ok,obs:`"Gravar os da tela": arquivo com 09:00 e botão de volta: ${gravou} · "voltar para os do arquivo": tela e arquivo com 08:00: ${voltou} · "Cancelar": nenhuma gravação no arquivo, tela intacta, os dois botões de volta: ${cancelou}`}});
+
+casoA('Dados','Sem o que perder, não pergunta: tela sem batidas, ou com os mesmos dados do arquivo, passa a usar o arquivo direto',async()=>{
+  const h=fakeArq(arqBase()),p=abreSel(h,null);await espera(30);limpaTela(p);await clicaArq(p,'btnArqUsar');
+  const vazia=diaTela(p,'2026-11-03').marcas===M8&&/^Salvo em/.test(p.T('nuvem'))&&!p.d.getElementById('btnArqDoArq');
+  const g=fakeArq(arqBase()),q=abreSel(g,null);await espera(30);limpaTela(q);q.importa(L(3,11,M8));await clicaArq(q,'btnArqUsar');
+  const igual=/^Salvo em/.test(q.T('nuvem'))&&!q.d.getElementById('btnArqDoArq');
+  return {ok:vazia&&igual,obs:`tela vazia: usou o arquivo sem perguntar: ${vazia} · tela igual ao arquivo: sem pergunta: ${igual}`}});
+
+caso('Férias — e-mail','Datas do Populis que não batem (escolha 05/12, automática 30/11): o rascunho não chama nenhuma delas de prazo para solicitar e pede ao gestor que confirme as duas, cada uma com o seu nome',()=>{
+  const p=abre('2026-11-25');comPlano(p);const fd=(n,v)=>campoCiclo(p,'2025-03-15','data-fd',n,v);
+  fd('dataEscolha','2026-12-05');fd('dataAutomatica','2026-11-30');clica(p,'#fFaixaDet [data-fx="email"]');clica(p,'[data-fx="gerar"]');const a=corpo(p);
+  const semPrazo=!/prazo para solicitar a programação vai até/.test(a),pede=/o prazo informado para escolher as férias, em 05\/12\/2026, e a programação automática prevista, em 30\/11\/2026\. Poderia confirmar essas datas\?/.test(a);
+  fd('dataAutomatica','2026-12-10');clica(p,'[data-fx="gerar"]');const b=corpo(p);
+  const emOrdem=/pelo que me informaram o prazo para solicitar a programação vai até 05\/12\/2026/.test(b)&&!/Poderia confirmar essas datas/.test(b);
+  return {ok:semPrazo&&pede&&emOrdem,obs:`sem "prazo para solicitar" com as datas em conflito: ${semPrazo} · pede a confirmação das duas: ${pede} · com as datas em ordem, o prazo informado volta: ${emOrdem}`}});
 
 // ---------- SAÍDA ----------
 Promise.all(PEND).then(()=>{

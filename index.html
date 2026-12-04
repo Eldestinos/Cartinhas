@@ -245,7 +245,7 @@ window.pdfjsPronto.catch(()=>{});/* se falhar, a mensagem aparece quando o usuar
 
 <section class="band ponto" style="padding-top:0"><div class="wrap">
   <h3 id="importar">Importar o espelho do SRP</h3>
-  <ol class="passos"><li>No SRP, abra <b>Meu Espelho Ponto</b>, escolha o mês e gere o <b>Relatório Espelho de Ponto</b> em PDF.</li><li>Arraste o PDF para a caixa abaixo (ou clique nela e escolha o arquivo). Ele entra sozinho no mês certo.</li><li>No topo, clique em <b>Conectar cartinhas-dados.json</b> para guardar seus dados num arquivo da sua pasta (Chrome ou Edge).</li></ol>
+  <ol class="passos"><li>No SRP, abra <b>Meu Espelho Ponto</b>, escolha o mês e gere o <b>Relatório Espelho de Ponto</b> em PDF.</li><li>Arraste o PDF para a caixa abaixo (ou clique nela e escolha o arquivo). Ele entra sozinho no mês certo.</li><li>No topo, clique em <b>Usar o arquivo que já tenho</b> e escolha o cartinhas-dados.json da sua pasta (ou em <b>Criar um arquivo novo</b>, se ainda não tiver um): seus dados passam a ficar nele, e não só no navegador (Chrome ou Edge).</li></ol>
   <div class="imp">
     <label class="drop" id="drop">
       <b>Arraste aqui o PDF do Relatório Espelho de Ponto</b>
@@ -1621,7 +1621,7 @@ function abreEmail(){const cs=ciclosAgora(),c=fCicloEmail(cs);if(!c)return;const
 const juntaE=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
 function textoEmail(c,E,s,fx){const d=dadosCiclo(c,false),ps=(d.periodos||[]).filter(p=>E.sel.has(p.id)).sort((a,b)=>a.ini<b.ini?-1:1);
   const par=[],tot=ps.reduce((a,p)=>a+fDur(p),0);let lista='';
-  if(!ps.length)par.push(`Gostaria de orientação para programar minhas férias do ${nomeCiclo(c).toLowerCase()}: há ${nDias(Math.max(0,fx.pend))} a programar${fx.ref?', e pelo que calculei o prazo para solicitar a programação vai até '+br(fx.ref):''}. Poderia me orientar sobre as datas disponíveis?`);
+  if(!ps.length)par.push(`Gostaria de orientação para programar minhas férias do ${nomeCiclo(c).toLowerCase()}: há ${nDias(Math.max(0,fx.pend))} a programar${fx.ref&&!fx.conflito?', e pelo que '+(fx.estimado?'calculei':'me informaram')+' o prazo para solicitar a programação vai até '+br(fx.ref):''}. Poderia me orientar sobre as datas disponíveis?`);
   else if(ps.length===1)par.push(`Gostaria de solicitar a programação de férias para ${br(ps[0].ini)} a ${br(ps[0].fim)}, com ${fDur(ps[0])} dias corridos de descanso.`);
   else{par.push('Gostaria de solicitar a programação de férias nos seguintes períodos:');lista=ps.map(p=>`- ${br(p.ini)} a ${br(p.fim)} (${fDur(p)} dias corridos)`).join('\n')+`\nNo total, ${tot} dias corridos de descanso.`}
   const resto=[];
@@ -1635,6 +1635,7 @@ function textoEmail(c,E,s,fx){const d=dadosCiclo(c,false),ps=(d.periodos||[]).fi
   const dec=[E.abono==='decidir'&&'a venda de dias (abono)',E.decimo==='decidir'&&'a antecipação do 13º nas férias',E.adiant==='decidir'&&'o adiantamento de férias'].filter(Boolean);
   if(E.orientar&&dec.length)resto.push(`Gostaria também de orientação sobre ${juntaE(dec)} antes de decidir.`);
   if(s.provisorio)resto.push('Peço também a conferência do meu saldo de férias deste ciclo.');
+  if(fx.conflito)resto.push(`Anotei duas datas do Populis que não batem: o prazo informado para escolher as férias, em ${br(fx.esc)}, e a programação automática prevista, em ${br(fx.aut)}. Poderia confirmar essas datas?`);
   if(fx.tipo==='passou')resto.push('Sei que o prazo ordinário para solicitar a programação já passou; peço orientação para regularizar.');
   const corpo='Olá,\n\n'+par.join(' ')+(lista?'\n'+lista:'')+(resto.length?'\n\n'+resto.join(' '):'')
     +(ps.length?'\n\nPoderia confirmar a disponibilidade das datas e me orientar sobre o registro e os prazos?':'')+'\n\nAtenciosamente,\n[Nome]';
@@ -1963,7 +1964,7 @@ if(location.hash==='#ferias')abreFerias();
 
 /* ponte usada só pela auditoria automática (publico/testes/auditoria.test.js) */
 window.cartinhasTeste={calcDay,uneDias,validaArq,aplicaArq,conferiaDia,relerMeses,hoje:()=>todayISO,estado:()=>({cur,days,months}),
-  conecta:(h,g)=>conecta(h,g),gravaArq:()=>gravaArq(),confereArq:()=>confereArq(),pacote:()=>pacote(),ferias:FERIAS_REGRAS,
+  conecta:(h,g,p)=>conecta(h,g,p),gravaArq:()=>gravaArq(),confereArq:()=>confereArq(),pacote:()=>pacote(),ferias:FERIAS_REGRAS,
   fer:{estado:()=>ferias,oferta:()=>ofertaFerias,abre:()=>abreFerias(),fecha:()=>fechaFerias(),avaliaCopia:(c,n)=>avaliaCopia(c,n),confere:()=>confereFeriasDoArquivo(),modo:()=>modoFerias,contexto:(c,d)=>fContexto(c,d),fila:()=>{fMemo={};return fFila()},render:()=>renderFerias(),
     valida:(i,f)=>{fMemo={};return fValida(i,f,fContexto())},inicioCtx:(d,ctx)=>fInicio(d,ctx),
     foco:()=>fCicloFoco(ciclosAgora()),duracoes:()=>{fMemo={};return fDuracoes(fCicloFoco(ciclosAgora()))},
@@ -2009,7 +2010,7 @@ async function gravaArq(){if(gravando){fila=setTimeout(gravaArq,300);return}grav
     const p=pacote();const js=JSON.stringify({...p,salvoEm:''});
     if(js!==ultJS||aviso){const txNovo=JSON.stringify(p,null,1);const w=await FH.createWritable();await w.write(txNovo);await w.close();ultJS=js;ultTxt=txNovo;ultMod=(await FH.getFile()).lastModified}
     if(aviso){status(aviso,true);ligaMeu()}else status('Salvo em '+NOME_ARQ);
-  }catch(e){status('Não consegui gravar o arquivo; salvo neste navegador. <button id="btnArq" type="button">Reconectar</button>',true);ligaBotao()}
+  }catch(e){status('Não consegui gravar o arquivo; salvo neste navegador. <button id="btnArq" type="button">Voltar a guardar no arquivo</button> ou '+BOT_ARQ,true);ligaBotao()}
   gravando=false}
 const TIPOS=['util','folga','feriado','ferias'];
 /* Confere a estrutura ANTES de trocar o estado: um JSON válido mas fora do formato
@@ -2098,24 +2099,76 @@ function ligaMeu(){const b=$('btnMeu');if(!b)return;b.onclick=()=>{let p=null;
   try{localStorage.removeItem(KEYM+'.conflito')}catch(e){}
   nuvemAgenda()}}
 async function leArq(){const f=await FH.getFile();ultMod=f.lastModified;const tx=await f.text();ultTxt=tx;if(!tx.trim())return null;try{return JSON.parse(tx)}catch(e){return 'invalido'}}
-async function conecta(h,gesto){FH=h;let perm=await FH.queryPermission({mode:'readwrite'});
+/* Ligar a página ao arquivo de dados. Dois caminhos, cada um com a janela certa do Windows: "Usar o arquivo
+   que já tenho" abre a janela de escolher (botão Abrir); "Criar um arquivo novo" abre a de salvar (botão Salvar).
+   Se o arquivo escolhido traz meses diferentes dos que estão na tela, a pessoa decide qual vale ANTES de qualquer
+   troca, e o lado que sai fica guardado neste navegador, com um botão para voltar. O arquivo lembrado de antes
+   (mesmo arquivo, outra sessão) não pergunta: vale o arquivo, como sempre. */
+const BOT_ARQ='<button id="btnArqUsar" type="button">Usar o arquivo que já tenho</button> <button id="btnArqNovo" type="button">Criar um arquivo novo</button>';
+const temDia=x=>!!x&&!!((x.marcas&&String(x.marcas).trim())||(x.obs&&String(x.obs).trim())||(x.abono!=null&&String(x.abono).trim()!=='')||x.tipoManual);
+const assDia=x=>x?[x.tipo||'',String(x.marcas||'').trim(),String(x.obs||'').trim(),x.abono==null?'':String(x.abono).trim()].join('|'):'';
+function difereDados(a,b){a=a||{};b=b||{};
+  for(const k of new Set([...Object.keys(a),...Object.keys(b)])){
+    const da=(a[k]&&a[k].days)||[],m=new Map(((b[k]&&b[k].days)||[]).filter(Boolean).map(x=>[x.d,x]));
+    for(const x of da){if(!x)continue;const y=m.get(x.d);m.delete(x.d);if((temDia(x)||temDia(y))&&assDia(x)!==assDia(y))return true}
+    for(const y of m.values())if(temDia(y))return true}
+  return false}
+function resumoDados(ms,salvoEm){ms=ms||{};const ks=Object.keys(ms).filter(k=>((ms[k]&&ms[k].days)||[]).some(temDia)).sort();
+  const n=ks.reduce((s,k)=>s+ms[k].days.filter(x=>x&&x.marcas&&String(x.marcas).trim()).length,0);
+  const dt=salvoEm?new Date(salvoEm):null,quando=dt&&!isNaN(dt)?', gravado em '+dt.toLocaleDateString('pt-BR')+' às '+dt.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
+  if(!ks.length)return 'nenhum mês com batidas ou correções'+quando;
+  return (ks.length===1?nomeMes(ks[0]):nomeMes(ks[0])+' a '+nomeMes(ks[ks.length-1]))+' ('+n+(n===1?' dia':' dias')+' com batidas)'+quando}
+let arqPendente=null;  /* arquivo escolhido esperando a pessoa dizer qual dado vale */
+async function lembraArq(){try{await idb('readwrite',st=>st.put(FH,'arq'))}catch(e){}}
+async function conecta(h,gesto,pergunta){FH=h;pronto=false;arqPendente=null;let perm=await FH.queryPermission({mode:'readwrite'});
   if(perm!=='granted'&&gesto)perm=await FH.requestPermission({mode:'readwrite'});
-  if(perm!=='granted'){status('Arquivo de dados: <button id="btnArq" type="button">Abrir '+NOME_ARQ+'</button>',true);ligaBotao(h);return}
+  if(perm!=='granted'){status('Para continuar guardando em '+NOME_ARQ+', o navegador pede a sua autorização. <button id="btnArq" type="button">Autorizar</button>',true);ligaBotao(h);return}
   const o=await leArq();
-  if(o==='invalido'){FH=null;status('Esse arquivo não é um JSON legível; não gravei nada nele. <button id="btnArq" type="button">Escolher outro</button>',true);ligaBotao();return}
+  if(o==='invalido'){FH=null;status('Esse arquivo não é um JSON legível; não gravei nada nele. '+BOT_ARQ.replace('Usar o arquivo que já tenho','Escolher outro arquivo'),true);ligaBotao(null);return}
   if(o===null){pronto=true;await gravaArq()}        /* arquivo vazio: pode ser usado */
-  else if(o.months&&Object.keys(o.months).length){try{localStorage.setItem(KEYM+'.backup',JSON.stringify({cur,months}))}catch(e){}
-    if(!aplicaArq(o))return;/* fora do formato: não conecta, para não gravar em cima */
-    ultJS=JSON.stringify({...pacote(),salvoEm:''});pronto=true;status('Salvo em '+NOME_ARQ);confereFeriasDoArquivo();if(modoFerias)renderFerias()}
+  else if(o.months&&Object.keys(o.months).length){
+    if(cur)months[cur]={days,meta};
+    if(pergunta&&!(typeof o.versao==='number'&&o.versao>VERSAO_ARQ)&&!validaArq(o)&&Object.keys(months).some(k=>((months[k]&&months[k].days)||[]).some(temDia))&&difereDados(months,o.months)){
+      arqPendente={h,o,tx:ultTxt};
+      status('O arquivo '+NOME_ARQ+' tem dados diferentes dos que estão na tela. Nada foi trocado ainda.<br>No arquivo: '+esc(resumoDados(o.months,o.salvoEm))+'.<br>Na tela: '+esc(resumoDados(months))+'.<br>Qual vale? <button id="btnArqDoArq" type="button">Usar os do arquivo</button> <button id="btnArqDaTela" type="button">Gravar os da tela no arquivo</button> <button id="btnArqCancela" type="button">Cancelar</button>',true);
+      ligaEscolhaArq();return}
+    if(!usaDoArquivo(o,false))return;/* fora do formato: não conecta, para não gravar em cima */
+  }
   else{/* JSON legível, com conteúdo, mas sem os meses: é de outro programa. Não gravar em cima. */
     FH=null;pronto=false;
-    status('Esse arquivo tem conteúdo que não é do Cartinhas; não gravei nada nele. Escolha outro arquivo, ou um arquivo novo e vazio. <button id="btnArq" type="button">Escolher outro</button>',true);ligaBotao();return}
-  try{await idb('readwrite',st=>st.put(FH,'arq'))}catch(e){}}
-function ligaBotao(h){const b=$('btnArq');if(!b)return;b.onclick=async()=>{try{
-    if(h){await conecta(h,true);return}
-    let novo;try{[novo]=await showOpenFilePicker({id:'cartinhas',types:[{description:'Dados do Cartinhas',accept:{'application/json':['.json']}}]})}
-    catch(e){if(e&&e.name==='AbortError'){try{const n=await showSaveFilePicker({id:'cartinhas',suggestedName:NOME_ARQ,types:[{description:'Dados do Cartinhas',accept:{'application/json':['.json']}}]});await conecta(n,true)}catch(e2){}return}throw e}
-    await conecta(novo,true)}catch(e){try{const n=await showSaveFilePicker({id:'cartinhas',suggestedName:NOME_ARQ,types:[{description:'Dados do Cartinhas',accept:{'application/json':['.json']}}]});await conecta(n,true)}catch(e2){}}}}
+    status('Esse arquivo tem conteúdo que não é do Cartinhas; não gravei nada nele. Escolha outro arquivo, ou crie um novo. '+BOT_ARQ.replace('Usar o arquivo que já tenho','Escolher outro arquivo'),true);ligaBotao(null);return}
+  await lembraArq()}
+/* vale o arquivo: os dados da tela ficam guardados (a mesma cópia do "usar só os meus") */
+function usaDoArquivo(o,guarda){const meu=pacote();
+  try{localStorage.setItem(KEYM+'.backup',JSON.stringify({cur,months}))}catch(e){}
+  if(!aplicaArq(o))return false;
+  ultJS=JSON.stringify({...pacote(),salvoEm:''});pronto=true;
+  if(guarda){guardaConflito(meu);status('Salvo em '+NOME_ARQ+'. Os dados que estavam na tela ficaram guardados neste navegador: <button id="btnMeu" type="button">voltar para os da tela</button>',true);ligaMeu()}
+  else status('Salvo em '+NOME_ARQ);
+  confereFeriasDoArquivo();if(modoFerias)renderFerias();return true}
+function ligaEscolhaArq(){
+  const a=$('btnArqDoArq');if(a)a.onclick=async()=>{const p=arqPendente;if(!p)return;arqPendente=null;FH=p.h;if(usaDoArquivo(p.o,true))await lembraArq()};
+  const b=$('btnArqDaTela');if(b)b.onclick=async()=>{const p=arqPendente;if(!p)return;arqPendente=null;
+    try{localStorage.setItem(KEYM+'.arqAnterior',p.tx)}catch(e){}
+    FH=p.h;ultTxt=p.tx;ultJS='';pronto=true;await gravaArq();
+    if(!/^Salvo em/.test($('nuvem').textContent))return;
+    await lembraArq();
+    status('Salvo em '+NOME_ARQ+'. O que havia no arquivo ficou guardado neste navegador: <button id="btnArqVolta" type="button">voltar para os do arquivo</button>',true);
+    const v=$('btnArqVolta');if(v)v.onclick=()=>{let o=null;try{o=JSON.parse(localStorage.getItem(KEYM+'.arqAnterior'))}catch(e){}
+      if(!o||!aplicaArq(o)){status('Não achei a cópia guardada do arquivo.');return}
+      try{localStorage.removeItem(KEYM+'.arqAnterior')}catch(e){}
+      confereFeriasDoArquivo();if(modoFerias)renderFerias();nuvemAgenda()}};
+  const c=$('btnArqCancela');if(c)c.onclick=()=>{arqPendente=null;FH=null;pronto=false;
+    status('Nada foi trocado: seus dados continuam só neste navegador. '+BOT_ARQ,true);ligaBotao(null)}}
+function ligaBotao(h){const tipos=[{description:'Dados do Cartinhas',accept:{'application/json':['.json']}}];
+  const tenta=async fn=>{try{await fn()}catch(e){if(e&&e.name==='AbortError')return;
+    FH=null;pronto=false;status('Não consegui usar esse arquivo; seus dados continuam neste navegador. '+BOT_ARQ,true);ligaBotao(null)}};
+  /* mesmo arquivo de antes: só pede a autorização de novo e segue, sem perguntar qual vale */
+  const b=$('btnArq');if(b)b.onclick=()=>tenta(async()=>{const alvo=h||FH;
+    if(alvo&&alvo===FH&&pronto){if(await FH.requestPermission({mode:'readwrite'})==='granted'){await gravaArq();return}throw new Error('sem permissão')}
+    await conecta(alvo,true)});
+  const u=$('btnArqUsar');if(u)u.onclick=()=>tenta(async()=>{const [n]=await showOpenFilePicker({id:'cartinhas',types:tipos});await conecta(n,true,true)});
+  const v=$('btnArqNovo');if(v)v.onclick=()=>tenta(async()=>{const n=await showSaveFilePicker({id:'cartinhas',suggestedName:NOME_ARQ,types:tipos});await conecta(n,true,true)})}
 /* outro navegador gravou? relê quando a janela volta ao foco */
 async function confereArq(){if(!FH||!pronto||gravando)return;try{
   const tx0=await (await FH.getFile()).text();
@@ -2141,7 +2194,7 @@ window.addEventListener('focus',confereArq);document.addEventListener('visibilit
   if(!('showOpenFilePicker' in window)){status('Use o Chrome ou o Edge para salvar no arquivo de dados');return}
   let h=null;try{h=await idb('readonly',st=>st.get('arq'))}catch(e){}
   if(h){await conecta(h,false);return}
-  status('Arquivo de dados: <button id="btnArq" type="button">Conectar '+NOME_ARQ+'</button>',true);ligaBotao(null);
+  status('Seus dados estão só neste navegador. '+BOT_ARQ,true);ligaBotao(null);
 })();
 }
 </script>

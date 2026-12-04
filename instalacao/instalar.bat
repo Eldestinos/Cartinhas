@@ -14,7 +14,7 @@ if not exist "%DEST%\cartinhas-dados.json" type nul > "%DEST%\cartinhas-dados.js
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$d=[Environment]::GetFolderPath('Desktop'); $u='file:///'+(($env:USERPROFILE+'\Cartinhas\Cartinhas.html') -replace '\\','/'); $i=$env:USERPROFILE+'\Cartinhas\cartinhas.ico'; Set-Content -Path (Join-Path $d 'Cartinhas.url') -Value @('[InternetShortcut]',('URL='+$u),('IconFile='+$i),'IconIndex=0') -Encoding ASCII"
 echo  Pronto! O atalho "Cartinhas" foi criado na Area de Trabalho.
 echo  Abra pelo atalho, no Chrome ou no Edge.
-echo  Na primeira vez, clique em "Conectar cartinhas-dados.json" e escolha
+echo  Na primeira vez, clique em "Usar o arquivo que ja tenho" e escolha
 echo  o arquivo que esta em %DEST%
 echo.
 pause

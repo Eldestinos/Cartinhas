@@ -26,7 +26,7 @@
    ou simplesmente abra `instalacao/Cartinhas.html` no Chrome ou no Edge.
 2. No SRP: *Meu Espelho Ponto* → escolha o mês → *Relatório Espelho de Ponto* em PDF.
 3. Arraste o PDF para a caixa "Importar o espelho do SRP".
-4. No topo, clique em **Conectar cartinhas-dados.json** para guardar seus dados num arquivo da sua pasta.
+4. No topo, clique em **Usar o arquivo que já tenho** e escolha o `cartinhas-dados.json` da sua pasta (ou em **Criar um arquivo novo**, se ainda não tiver um): seus dados passam a ficar nele, e não só no navegador. Se o arquivo tiver dados diferentes dos que estão na tela, o Cartinhas pergunta qual vale antes de trocar.
 
 ## Programação de Férias
 
@@ -80,7 +80,7 @@ lado a lado. Veja [`app/LEIA-ME.md`](app/LEIA-ME.md).
 
 ## Testes
 
-`testes/auditoria.test.js` roda 193 situações num navegador simulado: 73 do ponto (relatórios fora do padrão, tolerância, turno noturno, meses, abono, ponto facultativo, virada da meia-noite, arquivo de dados fora do formato etc.) e 120 da Programação de Férias (ciclos, validação, dicas, melhor combinação, prazos, lembretes, e-mail, lançar na tabela, cópia do plano):
+`testes/auditoria.test.js` roda 198 situações num navegador simulado: 77 do ponto (relatórios fora do padrão, tolerância, turno noturno, meses, abono, ponto facultativo, virada da meia-noite, arquivo de dados fora do formato etc.) e 121 da Programação de Férias (ciclos, validação, dicas, melhor combinação, prazos, lembretes, e-mail, lançar na tabela, cópia do plano):
 
 ```
 cd testes
@@ -90,7 +90,7 @@ node auditoria.test.js ../index.html
 
 Termina com código de erro se algum caso falhar, e grava o detalhe em `testes/resultado.json`.
 
-Para rodar tudo, essas 193 mais as 118 do aplicativo (311 ao todo):
+Para rodar tudo, essas 198 mais as 118 do aplicativo (316 ao todo):
 
 ```
 cd app
