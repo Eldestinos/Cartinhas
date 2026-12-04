@@ -1386,10 +1386,6 @@ caso('Férias — interface','Marcação recusada por falta da concordância: o 
   const aviso=/Marque a concordância em "Direito, abono e fracionamento"/.test(t),abriu=det().open,campo=!!det().querySelector('[data-fc="concorda"]');
   const fechaNaMao=(det().open=false,V(p).render(),!det().open);
   return {ok:!antes&&aviso&&abriu&&campo&&fechaNaMao,obs:`seção fechada antes: ${!antes} · aviso cita a seção: ${aviso} · seção aberta depois: ${abriu} · campo da concordância dentro dela: ${campo} · fechada à mão, continua fechada: ${fechaNaMao}`}});
-caso('Ajuda','Buscar "como salvar" traz a pergunta do arquivo de dados, e não só a de férias',()=>{const p=abre();const panel=abreAjudaTeste(p);
-  const r=buscaAjudaTeste(p,'como salvar');panel.close();
-  const arquivo=r.includes('Como conectar o arquivo de dados?'),copia=r.includes('Como fazer backup e mudar de computador?');
-  return {ok:arquivo&&copia,obs:`pergunta do arquivo de dados: ${arquivo} · pergunta da cópia de segurança: ${copia}`}});
 caso('Ponto','Laranja do afastamento médico tem contraste de texto de pelo menos 4,5:1 nos dois temas, e a calculadora tem a regra de tela estreita',()=>{const p=abre();
   const css=[...p.d.querySelectorAll('style')].map(s=>s.textContent).join('\n');
   const par=(re)=>{const m=re.exec(css);return m?[m[1],m[2]]:null};
@@ -1399,6 +1395,43 @@ caso('Ponto','Laranja do afastamento médico tem contraste de texto de pelo meno
   const claro=fundo&&tinta?razao(fundo[0],tinta[0]):0,escuro=fundo&&tinta?razao(fundo[1],tinta[1]):0;
   const calc=/@media\(max-width:600px\)\{\.pcard\{padding:14px 12px\}\.calc th,\.calc td\{padding:3px 2px\}/.test(css);
   return {ok:claro>=4.5&&escuro>=4.5&&calc,obs:`contraste no tema claro ${claro.toFixed(1)}:1 · no tema escuro ${escuro.toFixed(1)}:1 · regra da calculadora para tela estreita: ${calc}`}});
+
+// ---------- BUSCA DA AJUDA (repasse do Codex de 04/12/2026): resposta direta, opções ou "não encontrei" ----------
+const perguntaAjuda=(p,q)=>{buscaAjudaTeste(p,q);const r=p.d.getElementById('ajudaResultados');
+  return {tipo:r.dataset.tipo,titulos:[...r.querySelectorAll('h3')].map(h=>h.textContent),status:p.T('ajudaStatus')}};
+const ARQ_DADOS='Como conectar o arquivo de dados?',ABONO_DIA='Como preencher o abono de um dia?',VENDER='O que é vender dias de férias?';
+caso('Ajuda','Erro de digitação: "gráfco" acha a ajuda do Saldo por dia, "atualisar" acha a de atualizar, e a tela avisa que usou uma palavra parecida',()=>{const p=abre();const panel=abreAjudaTeste(p);
+  const g=perguntaAjuda(p,'gráfco'),a=perguntaAjuda(p,'atualisar'),certo=perguntaAjuda(p,'gráfico');panel.close();
+  const grafico=g.titulos.length>=1&&g.titulos.length<=3&&/gráfico/.test(g.titulos[0])&&/palavra parecida/.test(g.status);
+  const atualizar=a.titulos[0]==='Como atualizar sem perder meus dados?'&&/palavra parecida/.test(a.status);
+  const semAviso=/gráfico/.test(certo.titulos[0]||'')&&!/parecida/.test(certo.status);
+  return {ok:grafico&&atualizar&&semAviso,obs:`"gráfco": ${g.tipo}, ${g.titulos.join(' | ')} · "atualisar": ${a.titulos[0]} · grafia certa não mostra o aviso: ${semAviso}`}});
+caso('Ajuda','"abono" é ambíguo: oferece o abono de horas e a venda de dias nas duas primeiras opções, em Ponto e em Férias, e a área aberta só muda a ordem',()=>{const p=abre();let panel=abreAjudaTeste(p);
+  const ponto=perguntaAjuda(p,'abono');panel.close();p.w.cartinhasTeste.fer.abre();panel=abreAjudaTeste(p);const ferias=perguntaAjuda(p,'abono'),errado=perguntaAjuda(p,'abnoo');panel.close();
+  const dois=r=>r.tipo==='opcoes'&&r.titulos.length<=3&&r.titulos.slice(0,2).includes(ABONO_DIA)&&r.titulos.slice(0,2).includes(VENDER);
+  const ok=dois(ponto)&&dois(ferias)&&ponto.titulos[0]===ABONO_DIA&&ferias.titulos[0]===VENDER&&dois(errado);
+  return {ok,obs:`em Ponto: ${ponto.titulos.join(' | ')} · em Férias: ${ferias.titulos.join(' | ')} · "abnoo" também oferece as duas: ${dois(errado)}`}});
+caso('Ajuda','"como salvar" e "guardar meu ponto" mostram direto a resposta do arquivo de dados',()=>{const p=abre();const panel=abreAjudaTeste(p);
+  const a=perguntaAjuda(p,'como salvar'),b=perguntaAjuda(p,'guardar meu ponto');panel.close();
+  const ok=[a,b].every(r=>r.tipo==='direta'&&r.titulos.length===1&&r.titulos[0]===ARQ_DADOS&&/Resposta do manual/.test(r.status));
+  return {ok,obs:`"como salvar": ${a.tipo}, ${a.titulos.join(' | ')} · "guardar meu ponto": ${b.tipo}, ${b.titulos.join(' | ')}`}});
+caso('Ajuda','Pergunta clara de Ponto responde direto também com a área de Férias aberta: "meu ponto ficou laranja"',()=>{const p=abre();p.w.cartinhasTeste.fer.abre();const panel=abreAjudaTeste(p);
+  const r=perguntaAjuda(p,'meu ponto ficou laranja');panel.close();
+  return {ok:r.tipo==='direta'&&r.titulos.length===1&&r.titulos[0]==='Por que meu ponto ficou laranja?',obs:`com Férias aberta: ${r.tipo}, ${r.titulos.join(' | ')}`}});
+caso('Ajuda','Frase do dia a dia: e-mail para o chefe, esquecer de bater o ponto, não conseguir importar o PDF e perder os dados acham a resposta certa',()=>{const p=abre();const panel=abreAjudaTeste(p);
+  const e=perguntaAjuda(p,'quero mandar um e-mail pro chefe sobre férias'),b=perguntaAjuda(p,'esqueci de bater o ponto'),i=perguntaAjuda(p,'nao consigo importar o pdf'),d=perguntaAjuda(p,'perdi meus dados');panel.close();
+  const email=e.tipo==='direta'&&e.titulos[0]==='Onde fica “Preparar e-mail para o chefe”?',bater=b.titulos.includes('Como corrigir uma batida ou digitar minhas horas?');
+  const importar=i.titulos[0]==='Como importar meu espelho de ponto?',dados=d.tipo==='direta'&&/sumiram/.test(d.titulos[0]||'');
+  return {ok:email&&bater&&importar&&dados,obs:`e-mail para o chefe: ${email} · bater o ponto: ${bater} (${b.titulos.length} opções) · importar o PDF: ${importar} · perdi meus dados: ${dados}`}});
+caso('Ajuda','Pergunta fora do manual: a Ajuda diz que não encontrou, não mostra resposta e deixa os assuntos à mão',()=>{const p=abre();const panel=abreAjudaTeste(p);
+  const fora=['como aciono o seguro do carro?','qual o telefone do rh','receita de bolo','meu carro ponto'].map(q=>[q,perguntaAjuda(p,q)]);
+  const assuntos=p.d.querySelectorAll('#ajudaGrupos button').length;panel.close();
+  const ok=fora.every(([,r])=>r.tipo==='nenhuma'&&!r.titulos.length&&/não encontrou/.test(r.status)&&/Escolha um assunto/.test(r.status))&&assuntos>=5;
+  return {ok,obs:fora.map(([q,r])=>`"${q}": ${r.tipo}`).join(' · ')+` · botões de assunto: ${assuntos}`}});
+caso('Ajuda','Palavra genérica sozinha não vira resposta direta: "ponto" e "férias" oferecem no máximo três opções',()=>{const p=abre();const panel=abreAjudaTeste(p);
+  const a=perguntaAjuda(p,'ponto'),b=perguntaAjuda(p,'férias');panel.close();
+  const ok=[a,b].every(r=>r.tipo==='opcoes'&&r.titulos.length>=2&&r.titulos.length<=3&&/mais de um assunto/.test(r.status));
+  return {ok,obs:`"ponto": ${a.tipo}, ${a.titulos.length} opções · "férias": ${b.tipo}, ${b.titulos.length} opções`}});
 
 // ---------- SAÍDA ----------
 (async()=>{
