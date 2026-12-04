@@ -17,6 +17,7 @@
   pela metade fica em vermelho em vez de sumir calada.
 - **Abono** por dia (consulta, atestado etc.): digite as horas abonadas e elas cobrem o débito do dia.
 - **Conferência** com os totais do próprio relatório do SRP.
+- **Ajuda offline**, com perguntas e respostas do [Manual do Cartinhas](MANUAL-CARTINHAS.md).
 - **Dados num arquivo seu** (`cartinhas-dados.json`), lido e gravado por qualquer navegador (Chrome ou Edge).
 - **Programação de Férias**: uma área própria para planejar as férias do ciclo, com prazo, dicas e um rascunho de e-mail para o chefe (veja abaixo).
 
@@ -25,8 +26,9 @@
 1. Baixe o pacote da pasta [`instalacao`](instalacao) e rode `instalar.bat` (cria o atalho na Área de Trabalho),
    ou simplesmente abra `instalacao/Cartinhas.html` no Chrome ou no Edge.
 2. No SRP: *Meu Espelho Ponto* → escolha o mês → *Relatório Espelho de Ponto* em PDF.
-3. Arraste o PDF para a caixa "Importar o espelho do SRP".
-4. No topo, clique em **Usar o arquivo que já tenho** e escolha o `cartinhas-dados.json` da sua pasta (ou em **Criar um arquivo novo**, se ainda não tiver um): seus dados passam a ficar nele, e não só no navegador. Se o arquivo tiver dados diferentes dos que estão na tela, o Cartinhas pergunta qual vale antes de trocar.
+3. Clique em **Importar espelho** ao lado de **Mês** e escolha o PDF.
+4. Abaixo do painel, clique em **Usar o arquivo que já tenho** e escolha o seu `cartinhas-dados.json`, ou use **Criar um arquivo novo**. Se o arquivo e a tela já tiverem dados diferentes, o Cartinhas pergunta qual manter.
+5. Clique em um dia do gráfico para conferir o saldo. Use **Ver na tabela** para editar as batidas daquele dia.
 
 ## Programação de Férias
 
@@ -34,7 +36,7 @@ Uma área separada para **planejar** as férias. Quem programa é o gestor, no P
 escolher as datas e a montar o pedido, e nada nesta área muda o banco de horas até você lançar férias
 aprovadas na tabela.
 
-1. Clique em **Programação de Férias**, logo abaixo da escolha do mês.
+1. Clique em **Férias** no cabeçalho. Use **Ponto** para voltar ao banco de horas.
 2. Na primeira vez, informe a **data de admissão**. Os ciclos (aquisitivo e concessivo) saem dela.
    Já tinha um plano em outro computador? Use **Restaurar de uma cópia**.
 3. A **faixa no topo** diz quantos dias você tem para marcar as férias do ciclo. Se souber as datas do
@@ -80,7 +82,7 @@ lado a lado. Veja [`app/LEIA-ME.md`](app/LEIA-ME.md).
 
 ## Testes
 
-`testes/auditoria.test.js` roda 198 situações num navegador simulado: 77 do ponto (relatórios fora do padrão, tolerância, turno noturno, meses, abono, ponto facultativo, virada da meia-noite, arquivo de dados fora do formato etc.) e 121 da Programação de Férias (ciclos, validação, dicas, melhor combinação, prazos, lembretes, e-mail, lançar na tabela, cópia do plano):
+`testes/auditoria.test.js` roda 201 situações num navegador simulado, incluindo importação, Painel mensal, Ajuda e Programação de Férias:
 
 ```
 cd testes
@@ -90,7 +92,7 @@ node auditoria.test.js ../index.html
 
 Termina com código de erro se algum caso falhar, e grava o detalhe em `testes/resultado.json`.
 
-Para rodar tudo, essas 198 mais as 118 do aplicativo (316 ao todo):
+Para rodar tudo, essas 201 mais as 118 das outras suítes (319 ao todo):
 
 ```
 cd app

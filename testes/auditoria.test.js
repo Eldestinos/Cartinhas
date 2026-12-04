@@ -7,8 +7,14 @@ const BASE=(()=>{const t=fs.readFileSync(ARQ,'utf8').replace(/<script src=[^>]+>
   if(!DECL.test(t))throw new Error('não achei a declaração de todayISO em '+ARQ);
   return t.replace(DECL,`let todayISO='${HOJE}';`)})();
 const JANELAS=[];
-function abre(hoje,antes){const html=hoje?BASE.replace(`let todayISO='${HOJE}';`,`let todayISO='${hoje}';`):BASE;
-  const erros=[];const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://teste.local/',pretendToBeVisual:true,beforeParse(win){win.localStorage.clear();win.addEventListener('error',e=>erros.push(e.message));if(antes)antes(win)}});const w=dom.window;JANELAS.push(w);
+function abre(hoje,antes){const html=hoje?BASE.replace(`let todayISO='${HOJE}';`,`let todayISO='${hoje}';`):BASE,observadores=[];
+  const erros=[];const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://teste.local/',pretendToBeVisual:true,beforeParse(win){
+    win.localStorage.clear();win.scrollTo=()=>{};win.addEventListener('error',e=>erros.push(e.message));
+    win.MutationObserver=class extends win.MutationObserver{constructor(callback){super(callback);observadores.push(this)}};
+    const dialogo=win.HTMLDialogElement.prototype;
+    if(!dialogo.showModal)dialogo.showModal=function(){this.open=true};
+    if(!dialogo.close)dialogo.close=function(){this.open=false;this.dispatchEvent(new win.Event('close'))};
+    if(antes)antes(win)}});const w=dom.window;JANELAS.push(()=>{observadores.forEach(o=>o.disconnect());w.close()});
   const d=w.document;const T=id=>(d.getElementById(id)||{textContent:''}).textContent.replace(/\s+/g,' ').trim();
   const api={w,d,erros,T,
     importa(txt){d.getElementById('txt').value=txt;d.getElementById('btnTxt').click()},
@@ -34,11 +40,9 @@ function abre(hoje,antes){const html=hoje?BASE.replace(`let todayISO='${HOJE}';`
     saldo(){return T('bigLbl')+' | '+T('big')},
     calc(v){for(const [k,x] of Object.entries(v)){const e=d.getElementById(k);e.value=x;e.dispatchEvent(new w.Event('input'))}return T('hoje')}};
   return api}
-const R=[];let id=0;
-function caso(grupo,nome,fn){id++;let r;try{r=fn()}catch(e){r={ok:false,obs:'ERRO: '+e.message}}R.push({id,grupo,nome,...r});}
-/* Casos que mexem no arquivo de dados são assíncronos: guardam o número agora e resolvem no fim. */
-const PEND=[];
-function casoA(grupo,nome,fn){id++;const meu=id;PEND.push((async()=>{let r;try{r=await fn()}catch(e){r={ok:false,obs:'ERRO: '+e.message}}R.push({id:meu,grupo,nome,...r})})())}
+const R=[],CASOS=[];
+function caso(grupo,nome,fn){CASOS.push({id:CASOS.length+1,grupo,nome,fn})}
+const casoA=caso;
 /* Um arquivo de dados de verdade, em memória, com a mesma interface que a página usa.
    Assim a suíte exercita conecta/gravaArq em vez de procurar mensagens no código. */
 function fakeArq(texto){let conteudo=texto||'',mtime=1000,gravacoes=0;
@@ -424,11 +428,11 @@ const arqBase=extra=>JSON.stringify({app:'Cartinhas',versao:1,cur:'2026-11',mont
 /* o que uma versão antiga faz: regrava só com os campos que conhece */
 async function versaoAntigaGrava(h,mexe){const o=JSON.parse(h.conteudo);delete o.ferias;o.versao=1;if(mexe)mexe(o);const w=await h.createWritable();await w.write(JSON.stringify(o,null,1));await w.close();return o}
 
-caso('Férias — área','A área abre e volta pelo botão abaixo do Mês, sem mexer no banco de horas',()=>{const p=abre();
+caso('Férias — área','O cabeçalho alterna entre Ponto e Férias sem mexer no banco de horas',()=>{const p=abre();
   p.importa(L(3,11,'08:00 12:00 13:00 18:00'));const s0=p.saldo(),m0=JSON.stringify(p.w.cartinhasTeste.estado().months);
   p.d.getElementById('btnFerias').click();
-  const abriu=p.w.cartinhasTeste.fer.modo()&&p.w.location.hash==='#ferias'&&!p.d.getElementById('secFerias').hidden&&p.d.body.classList.contains('modo-ferias');
-  p.d.getElementById('btnFerias').click();
+  const abriu=p.w.cartinhasTeste.fer.modo()&&p.w.location.hash==='#ferias'&&!p.d.getElementById('secFerias').hidden&&p.d.getElementById('btnFerias').getAttribute('aria-pressed')==='true';
+  p.d.getElementById('btnPonto').click();
   const voltou=!p.w.cartinhasTeste.fer.modo()&&/^#mes-/.test(p.w.location.hash)&&p.d.getElementById('secFerias').hidden;
   const igual=p.saldo()===s0&&JSON.stringify(p.w.cartinhasTeste.estado().months)===m0;
   return {ok:abriu&&voltou&&igual,obs:`abriu em #ferias: ${abriu} · voltou ao mês: ${voltou} · saldo e meses iguais: ${igual} (${s0})`}});
@@ -606,7 +610,8 @@ caso('Férias — histórico','Histórico irregular (10 + 10) avisa e segue com 
   return {ok:/não fecha com as regras de fracionamento/.test(t)&&/Livre para planejar\s*10/.test(t),obs:`aviso: ${/não fecha/.test(t)} · livre 10: ${/Livre para planejar\s*10/.test(t)}`}});
 
 caso('Férias — histórico','Acrescentar férias já tiradas, e recusar dias que já estão em outro período',()=>{const p=abre();comPlano(p);
-  const add=(a,b)=>{p.d.getElementById('fUsIni').value=a;p.d.getElementById('fUsFim').value=b;clica(p,'#fUsAdd')};
+  clica(p,'#fAba-historico');
+  const add=(a,b)=>{clica(p,'#fUsAbrir');p.d.getElementById('fUsIni').value=a;p.d.getElementById('fUsFim').value=b;clica(p,'#fUsAdd')};
   add('2026-04-06','2026-04-15');const um=cicloDe(p,'2025-03-15').periodos.length;
   add('2026-04-10','2026-04-20');const recusou=/já estão em outro período/.test(p.T('ferias'))&&cicloDe(p,'2025-03-15').periodos.length===1;
   return {ok:um===1&&recusou&&cicloDe(p,'2025-03-15').periodos[0].origem==='digitado',obs:`acrescentou: ${um} · sobreposto recusado: ${recusou}`}});
@@ -1173,7 +1178,7 @@ caso('Férias — lançar','Depois de corrigir a admissão (ciclo passa a acabar
   return {ok,obs:`dentro do prazo: ${dentro.length} dias marcados · fora: ${fora.length} dias desmarcados, com aviso · depois de lançar: 14/12 ${diaP(p,'2026-12-14').tipo}, 15/12 ${diaP(p,'2026-12-15').tipo}`}});
 
 // ---------- REAUDITORIA DE 04/12/2026 (AUDITORIA-CARTINHAS-2026-12-04-ENTREGA.md) ----------
-const cartao=(p,k)=>(p.d.querySelector(`[data-ciclo="${k}"]`)||{textContent:''}).textContent.replace(/\s+/g,' ');
+const cartao=(p,k)=>[...p.d.querySelectorAll(`[data-ciclo="${k}"]`)].map(x=>x.textContent).join(' ').replace(/\s+/g,' ');
 caso('Férias — histórico','Arquivo com o mesmo período usufruído duas vezes (05 a 19/10): é aceito sem apagar nada, os 15 dias contam uma vez, a faixa não dá o ciclo por coberto e o ciclo pede revisão; apagar o repetido resolve',()=>{const p=abre();comPlano(p);const K='2025-03-15';
   for(let i=0;i<2;i++)poePeriodo(p,K,{ini:'2026-10-05',fim:'2026-10-19',estado:'usufruido'});
   const {q,ok:aceitou}=reabre(p);V(q).abre();
@@ -1280,15 +1285,84 @@ caso('Férias — e-mail','Datas do Populis que não batem (escolha 05/12, autom
   const emOrdem=/pelo que me informaram o prazo para solicitar a programação vai até 05\/12\/2026/.test(b)&&!/Poderia confirmar essas datas/.test(b);
   return {ok:semPrazo&&pede&&emOrdem,obs:`sem "prazo para solicitar" com as datas em conflito: ${semPrazo} · pede a confirmação das duas: ${pede} · com as datas em ordem, o prazo informado volta: ${emOrdem}`}});
 
+caso('Painel mensal','Selecionar um dia revela o saldo e leva à linha da tabela',()=>{const p=abre();
+  p.importa(L(3,11,'08:00 12:00 13:00 15:00'));
+  const b=p.d.querySelector('#bars button[data-d="2026-11-03"]');b.click();
+  const detalhe=p.T('diaGraficoNome')==='03/11/2026'&&p.T('diaGraficoSaldo').includes('−2h00')&&b.getAttribute('aria-pressed')==='true';
+  p.d.getElementById('btnDiaTabela').click();
+  const tabela=p.d.activeElement===p.linha('03/11').querySelector('select');
+  p.d.getElementById('btnImportar').click();
+  const importar=p.d.activeElement===p.d.getElementById('importar');
+  return {ok:detalhe&&tabela&&importar,obs:'detalhe '+detalhe+' · foco na tabela '+tabela+' · foco na importação '+importar}});
+
+function abreAjudaTeste(p){
+  const panel=p.d.getElementById('ajudaPainel');
+  panel.showModal=()=>{panel.open=true};
+  panel.close=()=>{panel.open=false;panel.dispatchEvent(new p.w.Event('close'))};
+  p.d.getElementById('btnAjuda').click();
+  return panel;
+}
+const buscaAjudaTeste=(p,t)=>{const input=p.d.getElementById('ajudaBusca');input.value=t;input.dispatchEvent(new p.w.Event('input',{bubbles:true}));return p.T('ajudaResultados')};
+caso('Ajuda','Busca local aceita variação de acento, desambigua abono e trata termos desconhecidos',()=>{const p=abre();const panel=abreAjudaTeste(p);
+  const foco=p.d.activeElement===p.d.getElementById('ajudaBusca');
+  const sumiu=buscaAjudaTeste(p,'MEU SALDO SUMIU!').includes('Meu saldo ou meus meses sumiram');
+  const abono=buscaAjudaTeste(p,'abono');
+  const ambigua=abono.includes('Como preencher o abono de um dia?')&&abono.includes('O que é vender dias de férias?');
+  const desconhecida=buscaAjudaTeste(p,'xyzabcknn')===''&&p.T('ajudaStatus').includes('Escolha um assunto');
+  panel.close();
+  const voltou=p.d.activeElement===p.d.getElementById('btnAjuda');
+  return {ok:foco&&sumiu&&ambigua&&desconhecida&&voltou,obs:'foco '+foco+' · saldo '+sumiu+' · abono '+ambigua+' · nenhum resultado '+desconhecida+' · retorno '+voltou}});
+
+caso('Ajuda','O atalho de importação funciona também a partir de Férias',()=>{const p=abre();p.d.getElementById('btnFerias').click();abreAjudaTeste(p);
+  const ferias=p.T('ajudaResultados').includes('Como começar meu plano de férias?');
+  buscaAjudaTeste(p,'importar espelho');
+  const b=[...p.d.querySelectorAll('#ajudaResultados button')].find(x=>x.textContent==='Ir para a importação');b?.click();
+  const alvo=p.d.activeElement===p.d.getElementById('importar');
+  return {ok:ferias&&!!b&&alvo&&p.d.getElementById('secFerias').hidden,obs:'sugestões de férias '+ferias+' · atalho '+!!b+' · foco na importação '+alvo}});
+
+caso('Férias — interface','O prazo fica visível nas três visões e os controles aparecem na seção correspondente',()=>{const p=abre();comPlano(p);
+  const visivel=id=>{const e=p.d.getElementById(id);return !!e&&!e.closest('[hidden]')};
+  const inicial=visivel('fMesCard')&&visivel('fFaixa')&&!visivel('fUsAbrir')&&!visivel('fCopia');
+  clica(p,'#fAba-historico');const historico=visivel('fUsAbrir')&&visivel('fFaixa')&&!visivel('fMesCard')&&!visivel('fCopia');
+  clica(p,'#fAba-config');const config=visivel('fCopia')&&visivel('fAbreCopia')&&visivel('fFaixa')&&!visivel('fUsAbrir')&&!visivel('fMesCard');
+  const ciclo=p.d.getElementById('fFoco');ciclo.selectedIndex=1;ciclo.dispatchEvent(new p.w.Event('change',{bubbles:true}));
+  const selecao=p.d.querySelector('#fPainel-config [data-ciclo]:not([hidden])')?.dataset.ciclo===ciclo.value;
+  return {ok:inicial&&historico&&config&&selecao,obs:`planejar ${inicial} · histórico ${historico} · configurações ${config} · ciclo ${selecao}`}});
+
+caso('Férias — interface','Preparar e-mail na linha marca só aquele período e fechar devolve o foco',()=>{const p=abre();comPlano(p);const k='2025-03-15';
+  poePeriodo(p,k,{id:'pedido-a',ini:'2027-01-04',fim:'2027-01-17',estado:'planejado'});
+  poePeriodo(p,k,{id:'pedido-b',ini:'2027-02-08',fim:'2027-02-23',estado:'planejado'});
+  const ciclo=p.d.getElementById('fFoco');ciclo.value=k;ciclo.dispatchEvent(new p.w.Event('change',{bubbles:true}));
+  const sel='[data-pid="pedido-b"] [data-fx="email-periodo"]',botao=p.d.querySelector(sel);
+  botao.focus();botao.click();const d=p.d.getElementById('fDialogo');
+  const marcado=[...d.querySelectorAll('[data-fe="sel"]:checked')].map(x=>x.value).join(',');
+  const aberto=d.open;d.dispatchEvent(new p.w.Event('cancel',{cancelable:true}));
+  const fechou=!d.open&&p.d.activeElement===p.d.querySelector(sel);
+  return {ok:aberto&&marcado==='pedido-b'&&fechou,obs:`diálogo ${aberto} · selecionado ${marcado} · cancelamento e foco ${fechou}`}});
+
+caso('Férias — interface','Histórico manual mantém as datas no erro e volta ao histórico ao gravar',()=>{const p=abre();comPlano(p);
+  clica(p,'#fAba-historico');clica(p,'#fUsAbrir');
+  const campo=(id,v)=>{p.d.getElementById(id).value=v};
+  campo('fUsIni','2026-04-06');clica(p,'#fUsAdd');
+  const d=p.d.getElementById('fDialogo');
+  const erro=d.open&&d.textContent.includes('Informe as duas datas')&&p.d.getElementById('fUsIni').value==='2026-04-06';
+  campo('fUsFim','2026-04-15');clica(p,'#fUsAdd');
+  const salvou=!d.open&&!p.d.getElementById('fPainel-historico').hidden&&p.T('fPainel-historico').includes('06/04/2026 a 15/04/2026');
+  return {ok:erro&&salvou,obs:`preservou o formulário ${erro} · gravou no histórico ${salvou}`}});
+
 // ---------- SAÍDA ----------
-Promise.all(PEND).then(()=>{
-R.sort((a,b)=>a.id-b.id);
+(async()=>{
+for(const {id,grupo,nome,fn} of CASOS){
+  let r;
+  try{r=await fn()}catch(e){r={ok:false,obs:'ERRO: '+e.message}}
+  R.push({id,grupo,nome,...r});
+  /* Deixa os callbacks do caso terminarem e libera o documento e seus relógios. */
+  await new Promise(setImmediate);
+  for(const fecha of JANELAS.splice(0))fecha();
+}
 const fal=R.filter(r=>!r.ok&&!r.aviso),av=R.filter(r=>!r.ok&&r.aviso),ok=R.filter(r=>r.ok);
 for(const r of R)console.log(`${r.ok?'PASSOU ':r.aviso?'ATENÇÃO':'FALHOU '} #${String(r.id).padStart(2,'0')} [${r.grupo}] ${r.nome} — ${r.obs}`);
 console.log(`\nTotal: ${R.length} · passou ${ok.length} · falhou ${fal.length} · atenção ${av.length}`);
 fs.writeFileSync(require('path').join(__dirname,'resultado.json'),JSON.stringify(R,null,1));
 if(fal.length)process.exitCode=1;
-/* a página agenda a virada do dia com setTimeout: encerra sem esperar esses relógios,
-   e sem fechar as janelas (fechar derruba o documento com callbacks ainda na fila) */
-setTimeout(()=>process.exit(process.exitCode||0),50);
-});
+})().catch(e=>{console.error(e);process.exitCode=1});

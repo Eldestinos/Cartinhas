@@ -12,7 +12,7 @@ INSTALAR
 3. Abra pelo atalho, no Google Chrome ou no Microsoft Edge.
 
 PRIMEIRO USO
-1. No topo, abaixo do "Mês", clique em "Usar o arquivo que já tenho", escolha o arquivo
+1. Abaixo do painel de saldo, clique em "Usar o arquivo que já tenho", escolha o arquivo
    cartinhas-dados.json que está em C:\Users\<seu usuário>\Cartinhas e clique em Abrir.
    Autorize quando o navegador perguntar. Seus dados passam a ficar nesse arquivo,
    iguais em qualquer navegador. (Para começar do zero em outra pasta, use
@@ -20,7 +20,7 @@ PRIMEIRO USO
    Se o arquivo tiver dados diferentes dos que estão na tela, o Cartinhas pergunta qual
    vale antes de trocar, e o lado que sai fica guardado, com um botão para voltar.
 2. No SRP, abra "Meu Espelho Ponto", escolha o mês e gere o Relatório Espelho de Ponto em PDF.
-3. Arraste o PDF para a caixa "Importar o espelho do SRP", no fim da página.
+3. Clique em "Importar espelho" ao lado de "Mês" e arraste o PDF para a caixa.
    Repita a cada atualização do espelho (e para meses anteriores, se quiser).
 
 O QUE ELE MOSTRA
@@ -28,6 +28,7 @@ O QUE ELE MOSTRA
 - Previsão até o fim do mês: quanto pode trabalhar a menos ou precisa fazer a mais.
 - Cálculo do dia: digite entrada e almoço e veja a que horas pode ir embora.
 - Conferência com os totais do próprio relatório do SRP.
+- Ajuda no cabeçalho, com perguntas e respostas que funcionam sem internet.
 
 REGRAS USADAS (iguais às observadas no SRP)
 - Carga do dia vem do relatório (8h, 7h15 etc.); fins de semana, feriados e férias sem carga.
