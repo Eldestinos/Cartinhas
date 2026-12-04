@@ -9,11 +9,15 @@ echo  Atualizador do Cartinhas
 echo.
 
 rem 1) a pasta de sempre, a que o instalar.bat usa
-if exist "%USERPROFILE%\Cartinhas\Cartinhas.html" set "ALVO=%USERPROFILE%\Cartinhas\Cartinhas.html"
+set "PASTA=%USERPROFILE%\Cartinhas"
+rem para testar sem tocar na instalacao em uso: CARTINHAS_DEST (pasta do programa) e CARTINHAS_ATALHOS (pasta do atalho)
+if defined CARTINHAS_DEST set "PASTA=%CARTINHAS_DEST%"
+if exist "%PASTA%\Cartinhas.html" set "ALVO=%PASTA%\Cartinhas.html"
 
-rem 2) senao, pergunta ao atalho "Cartinhas" da Area de Trabalho para onde ele aponta
+rem 2) senao, pergunta ao atalho "Cartinhas" da Area de Trabalho para onde ele aponta:
+rem    o atalho comum (Cartinhas.url) ou o de janela propria (Cartinhas.lnk)
 if not defined ALVO (
-  for /f "usebackq delims=" %%A in (`powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='SilentlyContinue';$d=[Environment]::GetFolderPath('Desktop');if($d){$c=Join-Path $d 'Cartinhas.url'};if($d -and (Test-Path $c)){$l=(Select-String -Path $c -Pattern 'URL=' -SimpleMatch | Select-Object -First 1).Line;$u=$l -replace '^URL=','';try{$p=([uri]$u).LocalPath}catch{$p=''};if($p -and (Test-Path $p)){Write-Output $p}}" 2^>nul`) do set "ALVO=%%A"
+  for /f "usebackq delims=" %%A in (`powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='SilentlyContinue';$d=if($env:CARTINHAS_ATALHOS){$env:CARTINHAS_ATALHOS}else{[Environment]::GetFolderPath('Desktop')};$p='';if($d){$c=Join-Path $d 'Cartinhas.url';if(Test-Path $c){$l=(Select-String -Path $c -Pattern 'URL=' -SimpleMatch | Select-Object -First 1).Line;$u=$l -replace 'URL=','';try{$p=([uri]$u).LocalPath}catch{$p=''}};if(-not $p){$w=New-Object -ComObject WScript.Shell;$q=[char]34;foreach($nome in 'Cartinhas.lnk','Cartinhas instalado.lnk'){$c=Join-Path $d $nome;if((-not $p) -and (Test-Path $c)){$a=$w.CreateShortcut($c).Arguments;$m=[regex]::Match($a,'--app='+$q+'(file:.+?)'+$q);if(-not $m.Success){$m=[regex]::Match($a,'--app=(file:\S+)')};if($m.Success){try{$p=([uri]$m.Groups[1].Value).LocalPath}catch{$p=''}}}}}};if($p -and (Test-Path $p)){Write-Output $p}" 2^>nul`) do set "ALVO=%%A"
 )
 if not defined ALVO goto semInstalacao
 
@@ -42,11 +46,18 @@ goto confere
 rem so troca depois de conferir que o que chegou e mesmo o Cartinhas inteiro
 powershell -NoProfile -Command "$p=$env:NOVO;if(-not (Test-Path $p)){exit 1};if((Get-Item $p).Length -lt 500000){exit 1};if(-not (Select-String -Path $p -Pattern 'cartinhas-dados.json' -SimpleMatch -Quiet)){exit 1}"
 if errorlevel 1 goto arquivoEstranho
+rem a versao do programa fica escrita dentro do Cartinhas.html (a partir da 2.1.0)
+set "VANTES="
+set "VNOVA="
+for /f "usebackq delims=" %%V in (`powershell -NoProfile -Command "$m=Select-String -Path $env:ALVO -Pattern ('const VERSAO='+[char]39+'([0-9.]+)') | Select-Object -First 1;if($m){$m.Matches[0].Groups[1].Value}" 2^>nul`) do set "VANTES=%%V"
 copy /Y "%NOVO%" "!ALVO!" >nul
 if errorlevel 1 goto naoGravou
+for /f "usebackq delims=" %%V in (`powershell -NoProfile -Command "$m=Select-String -Path $env:ALVO -Pattern ('const VERSAO='+[char]39+'([0-9.]+)') | Select-Object -First 1;if($m){$m.Matches[0].Groups[1].Value}" 2^>nul`) do set "VNOVA=%%V"
 del "%NOVO%" >nul 2>&1
 echo.
 echo  Pronto, o Cartinhas esta atualizado.
+if defined VNOVA if defined VANTES echo  Versao: passou de !VANTES! para !VNOVA!.
+if defined VNOVA if not defined VANTES echo  Versao instalada agora: !VNOVA!.
 echo.
 echo  Abra pelo atalho de sempre: nada mudou de lugar e nenhum atalho novo
 echo  foi criado. Seus dados continuam no cartinhas-dados.json.
@@ -58,7 +69,7 @@ exit /b 0
 :semInstalacao
 echo  Nao achei o Cartinhas nesta maquina.
 echo.
-echo  Procurei em %USERPROFILE%\Cartinhas e no atalho "Cartinhas" da Area
+echo  Procurei em %PASTA% e no atalho "Cartinhas" da Area
 echo  de Trabalho, e nao achei nenhum Cartinhas.html.
 echo.
 echo  Este arquivo e so para quem ja usa. Para instalar pela primeira vez,

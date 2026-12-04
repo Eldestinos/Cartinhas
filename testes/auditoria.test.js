@@ -1433,6 +1433,27 @@ caso('Ajuda','Palavra genérica sozinha não vira resposta direta: "ponto" e "f�
   const ok=[a,b].every(r=>r.tipo==='opcoes'&&r.titulos.length>=2&&r.titulos.length<=3&&/mais de um assunto/.test(r.status));
   return {ok,obs:`"ponto": ${a.tipo}, ${a.titulos.length} opções · "férias": ${b.tipo}, ${b.titulos.length} opções`}});
 
+// ---------- VERSÃO DO PROGRAMA E JANELA CHEIA (04/12/2026) ----------
+caso('Versão','O número da versão aparece no rodapé e na Ajuda, no formato MAIOR.MENOR.CORREÇÃO, e é o mesmo do topo do histórico em VERSOES.md',()=>{const p=abre();
+  const rod=p.T('versaoTxt'),aj=p.d.getElementById('ajudaVersao').textContent,m=/^Cartinhas (\d+\.\d+\.\d+) · (\d{2}\/\d{2}\/\d{4})/.exec(rod);
+  const noCodigo=(/const VERSAO='(\d+\.\d+\.\d+)',VERSAO_DATA='(\d{4})-(\d{2})-(\d{2})';/.exec(BASE)||[]);
+  const igual=!!m&&noCodigo[1]===m[1]&&`${noCodigo[4]}/${noCodigo[3]}/${noCodigo[2]}`===m[2]&&aj.startsWith('Cartinhas '+m[1]);
+  /* o histórico fica ao lado da página publicada; a versão pessoal não tem o arquivo, e aí só a página é conferida */
+  const arq=require('path').join(require('path').dirname(require('path').resolve(ARQ)),'VERSOES.md');let hist='sem VERSOES.md ao lado',bate=true;
+  if(fs.existsSync(arq)){const t=/^### (\d+\.\d+\.\d+) — (\d{2}\/\d{2}\/\d{4})/m.exec(fs.readFileSync(arq,'utf8'));hist=t?t[1]+' de '+t[2]:'sem versão no topo';bate=!!t&&!!m&&t[1]===m[1]&&t[2]===m[2]}
+  return {ok:igual&&bate,obs:`rodapé: "${rod}" · Ajuda: "${aj}" · topo do histórico: ${hist}`}});
+caso('Versão','Aberto em janela própria, o Cartinhas pede a tela inteira uma vez por janela; numa aba comum não pede nada',()=>{
+  const prepara=(modo,pedidos)=>win=>{win.matchMedia=q=>({matches:q.includes('standalone')?modo==='janela':false,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}});
+    Object.defineProperty(win.screen,'availWidth',{value:1920,configurable:true});Object.defineProperty(win.screen,'availHeight',{value:1032,configurable:true});
+    win.moveTo=(x,y)=>pedidos.push('moveTo '+x+','+y);win.resizeTo=(w,h)=>pedidos.push('resizeTo '+w+'x'+h)};
+  const janela=[],aba=[];const p=abre(undefined,prepara('janela',janela));abre(undefined,prepara('aba',aba));
+  const marcou=p.w.sessionStorage.getItem('cartinhas.v3.cheia')==='1';
+  return {ok:janela.join(' · ')==='moveTo 0,0 · resizeTo 1920x1032'&&!aba.length&&marcou,obs:`em janela própria: ${janela.join(' · ')||'nada'} · em aba comum: ${aba.join(' · ')||'nada'} · marcado para não repetir: ${marcou}`}});
+caso('Ajuda','Perguntar pela versão ("qual versão estou usando") leva à resposta que diz onde o número aparece',()=>{const p=abre();const panel=abreAjudaTeste(p);
+  const r=perguntaAjuda(p,'qual versão estou usando'),s=perguntaAjuda(p,'saber se atualizou');panel.close();
+  const alvo='Como vejo qual versão do Cartinhas estou usando?';
+  return {ok:r.titulos[0]===alvo&&s.titulos.includes(alvo),obs:`"qual versão estou usando": ${r.tipo}, ${r.titulos.join(' | ')} · "saber se atualizou": ${s.titulos.join(' | ')}`}});
+
 // ---------- SAÍDA ----------
 (async()=>{
 for(const {id,grupo,nome,fn} of CASOS){

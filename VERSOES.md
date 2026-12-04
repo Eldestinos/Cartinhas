@@ -1,0 +1,76 @@
+# Versões do Cartinhas
+
+A versão em uso aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo
+`Cartinhas 2.1.0 · 04/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
+
+## Como o número funciona
+
+O número tem três partes: `MAIOR.MENOR.CORREÇÃO`.
+
+| Parte | Quando muda | Exemplo |
+|---|---|---|
+| MAIOR | A tela ou o jeito de usar muda de forma que a pessoa percebe ao abrir | 1.3.0 → 2.0.0 |
+| MENOR | Entra uma função nova, sem mudar o que já existia | 2.0.0 → 2.1.0 |
+| CORREÇÃO | Conserto ou ajuste de texto, sem função nova | 2.1.0 → 2.1.1 |
+
+A versão do programa não é a versão do arquivo de dados. O `cartinhas-dados.json` tem um número de
+formato próprio, que só muda quando o arquivo passa a guardar algo novo.
+
+## Histórico
+
+### 2.1.0 — 04/12/2026
+
+- Ajuda: a busca entende frases do dia a dia e pequenos erros de digitação. Ela mostra a resposta direta, até três
+  opções ou avisa que o manual não cobre a pergunta.
+- Manual com cerca de 20 termos de busca por pergunta e uma pergunta nova sobre a versão.
+- Número da versão no rodapé e na Ajuda.
+- Atualizador: mostra a versão instalada e acha a instalação também pelo atalho de janela própria.
+
+### 2.0.0 — 04/12/2026
+
+- Tela nova: Painel mensal com o saldo e o gráfico por dia, e botões Ponto, Férias e Ajuda no cabeçalho.
+- Programação de Férias em três visões: Planejar, Histórico e Configurações e cópia.
+- Ajuda offline, gerada do Manual do Cartinhas.
+- Correções da auditoria geral: lista de meses depois de lançar férias, campo da concordância à vista,
+  contraste do afastamento médico no tema escuro e calculadora em tela estreita.
+
+Publicada no commit `6bcca19`.
+
+### 1.3.0 — 04/12/2026
+
+- Férias: regras do comunicado de 04/12/2026, ponto facultativo como categoria, histórico sobreposto contado uma
+  vez e aviso de datas do Populis que não fecham.
+- Arquivo de dados: botões "Usar o arquivo que já tenho" e "Criar um arquivo novo", com pergunta antes de trocar.
+- Relatório do SRP: a legenda do afastamento não vira abono no último dia; afastamento médico em laranja.
+
+Publicada no commit `aa2de69`.
+
+### 1.2.0 — 26/11/2026
+
+- Programação de Férias: ciclos, saldo, fracionamento, calendário, dicas mês a mês, avisos, lançamento na tabela
+  do ponto e rascunho de e-mail para o chefe.
+
+Publicada no commit `0132a30`.
+
+### 1.1.0 — 26/11/2026
+
+- Marcações com um campo por hora.
+- Atualizador separado do instalador, e desinstalador que só remove o atalho da própria instalação.
+
+Publicada no commit `4184f2a`.
+
+### 1.0.0 — 25/11/2026
+
+- Primeira versão: banco de horas a partir do Relatório Espelho de Ponto do SRP, coluna de abono, cálculo do dia e
+  arquivo de dados.
+
+Publicada no commit `e568396`.
+
+## Como lançar uma versão
+
+1. Decida o número pela tabela acima.
+2. Em `index.html`, troque `VERSAO` e `VERSAO_DATA`.
+3. Acrescente a versão no topo do **Histórico** deste arquivo.
+4. Rode os testes. Um dos casos confere se o número da página é o mesmo do topo do Histórico.
+5. Remonte o instalador (`instalacao/montar.cjs`), faça o commit e marque-o com a etiqueta `v` + número, por
+   exemplo `v2.1.0`.

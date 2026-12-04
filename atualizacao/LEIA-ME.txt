@@ -16,7 +16,13 @@ página: o navegador estava mostrando a cópia guardada dele.
 ONDE ELE PROCURA O SEU CARTINHAS
 Primeiro em C:\Users\<seu usuario>\Cartinhas (a pasta que o instalar.bat usa)
 e, se não achar, no atalho "Cartinhas" da Área de Trabalho: ele lê o atalho e
-atualiza o arquivo para onde o atalho aponta.
+atualiza o arquivo para onde o atalho aponta. Vale o atalho comum e o de janela
+própria.
+
+A VERSÃO
+No fim, ele mostra a versão que ficou instalada, por exemplo "Versao instalada
+agora: 2.1.0". O número também aparece no rodapé do Cartinhas e na Ajuda.
+Versões anteriores à 2.1.0 não trazem número.
 
 ANTES DE TROCAR, ELE CONFERE
 Só grava depois de conferir que o arquivo chegou inteiro e que é mesmo o

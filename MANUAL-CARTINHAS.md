@@ -67,6 +67,14 @@ Extraia o pacote de instalação. Abra a pasta extraída e execute `instalar.bat
 
 Guarde uma cópia de `cartinhas-dados.json` e, se já usar férias, salve também uma cópia do plano. Extraia o pacote de atualização e execute seu `atualizar.bat`. Ele troca o HTML instalado e mantém o arquivo de dados e o atalho. Se a tela parecer antiga, pressione **Ctrl+F5** ou feche e abra de novo pelo atalho habitual. Para um download bloqueado, use um `Cartinhas.html` fornecido pelo responsável ao lado do atualizador.
 
+<a id="versao-programa"></a>
+
+### Como vejo qual versão do Cartinhas estou usando?
+
+**Termos de busca** — versão, qual versão, número da versão, versão instalada, versão atual, minha versão é a mais nova, estou atualizado, saber se atualizou, rodapé, 2.1.0, histórico de versões, o que mudou, novidades.
+
+O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.1.0 · 04/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
+
 <a id="falta-botao"></a>
 
 ### Por que o meu Cartinhas não mostra um botão do manual?
