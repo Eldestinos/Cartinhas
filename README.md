@@ -80,11 +80,11 @@ lado a lado. Veja [`app/LEIA-ME.md`](app/LEIA-ME.md).
 ## Versões
 
 A versão em uso aparece no rodapé da página e na Ajuda. O número segue `MAIOR.MENOR.CORREÇÃO`, e o histórico
-está em [`VERSOES.md`](VERSOES.md). A versão atual é a **2.1.0**.
+está em [`VERSOES.md`](VERSOES.md). A versão atual é a **2.2.0**.
 
 ## Testes
 
-`testes/auditoria.test.js` roda 220 situações num navegador simulado, incluindo importação do ponto, gravação de dados, Painel mensal, Ajuda e Programação de Férias:
+`testes/auditoria.test.js` roda 227 situações num navegador simulado, incluindo importação do ponto, gravação de dados, Painel mensal, Ajuda e Programação de Férias:
 
 ```
 cd testes
@@ -94,7 +94,7 @@ node auditoria.test.js ../index.html
 
 Termina com código de erro se algum caso falhar, e grava o detalhe em `testes/resultado.json`.
 
-Para rodar tudo, use o comando abaixo. Ele soma as 220 verificações do computador às 118 das outras suítes, com 338 ao todo.
+Para rodar tudo, use o comando abaixo. Ele soma as 227 verificações do computador às 118 das outras suítes, com 345 ao todo.
 
 ```
 cd app

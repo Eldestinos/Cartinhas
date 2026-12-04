@@ -17,10 +17,11 @@ O atalho do Windows costuma abrir `Cartinhas.html`. Se algum botão estiver em o
 O botão **Ajuda** tem um balão azul com **?** branco. Fica no cabeçalho, ao lado do controle de tema, tanto em **Ponto** quanto em **Férias**.
 
 1. Clique no ícone para abrir a **Ajuda do Cartinhas**.
-2. Digite sua pergunta em **Qual é sua dúvida?**, como “meu saldo sumiu” ou “falta uma batida”. O painel procura pelos títulos e termos de busca cadastrados no manual.
-3. Se aparecer mais de uma resposta, escolha a que combina com o seu caso. Por exemplo, “abono” pode significar horas abonadas no ponto ou venda de dias de férias.
-4. Se não houver correspondência suficiente, escolha **Instalação**, **Ponto**, **Dados** ou **Férias**. **Todas as perguntas** mostra o catálogo completo.
-5. Pressione **Esc** para voltar ao botão **Ajuda**. Algumas respostas têm um atalho, como **Ir para a importação**.
+2. Com o campo vazio, aparecem quatro **ações rápidas** da área aberta. Em **Férias**, duas delas são verificadores: **Posso começar férias numa data?** e **Como dividir dias ou vender abono?**. Eles só leem o seu calendário e as regras; não marcam nada nem mudam seus dados.
+3. Para procurar, digite em **Filtrar por palavra-chave**, como “laranja”, “quinta” ou “falta uma batida”. O painel procura pelos títulos e termos de busca cadastrados no manual.
+4. Se aparecer mais de uma resposta, escolha a que combina com o seu caso. Por exemplo, “abono” pode significar horas abonadas no ponto ou venda de dias de férias.
+5. Se não houver resposta exata, mas a frase citar um assunto (férias, ponto, dados, instalação, PDF, SRP, Populis), o painel mostra os tópicos desse assunto. Os botões **Instalação**, **Ponto**, **Dados** e **Férias** listam as perguntas de cada um, e **Todas** mostra o catálogo completo.
+6. Pressione **Esc** para voltar ao botão **Ajuda**. Algumas respostas têm um atalho, como **Ir para a importação**.
 
 As sugestões iniciais acompanham a aba aberta. A busca roda no navegador com o catálogo incluído na edição do Cartinhas e funciona offline.
 
@@ -49,7 +50,7 @@ As sugestões iniciais acompanham a aba aberta. A busca roda no navegador com o 
 
 **Termos de busca** — ajuda, manual, dúvidas, procurar uma resposta, ponto de interrogação, botão novo, como pesquisar dentro do cartinhas, onde digito minha pergunta, campo de busca não acha nada, não achei o que procurava, ver a lista de todas as perguntas, tem tutorial explicando o programa, onde tiro uma dúvida, como fecho a janela de perguntas, a busca não entendeu o que escrevi, preciso de suporte para usar, onde fica o passo a passo, escrevi errado e não encontrou, guia de uso do cartinhas, a pesquisa mostrou três opções.
 
-Clique em **Ajuda** no cabeçalho e digite sua pergunta em **Qual é sua dúvida?**. A busca consulta o catálogo deste manual no próprio navegador e funciona offline. Experimente “meu saldo sumiu” ou “batida faltando”. Você pode escrever do seu jeito, e um pequeno erro de digitação não atrapalha. Quando a pergunta serve para mais de um assunto, a Ajuda mostra até três opções. Se não achar a resposta, tente algumas palavras do botão que você está vendo ou abra **Todas as perguntas**. **Esc** fecha a Ajuda e volta ao botão.
+Clique em **Ajuda** no cabeçalho. Com o campo vazio, aparecem ações rápidas da área aberta, incluindo os verificadores de férias. Para procurar, digite em **Filtrar por palavra-chave**. A busca consulta o catálogo deste manual no próprio navegador e funciona offline. Experimente “meu saldo sumiu” ou “batida faltando”. Você pode escrever do seu jeito, e um pequeno erro de digitação não atrapalha. Quando a pergunta serve para mais de um assunto, a Ajuda mostra até três opções. Se não achar a resposta, tente algumas palavras do botão que você está vendo ou abra **Todas as perguntas**. **Esc** fecha a Ajuda e volta ao botão.
 
 <a id="instalar"></a>
 
@@ -73,7 +74,7 @@ Guarde uma cópia de `cartinhas-dados.json` e, se já usar férias, salve també
 
 **Termos de busca** — versão, qual versão, número da versão, versão instalada, versão atual, minha versão é a mais nova, estou atualizado, saber se atualizou, rodapé, 2.1.0, histórico de versões, o que mudou, novidades.
 
-O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.1.0 · 04/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
+O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.2.0 · 04/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
 
 <a id="falta-botao"></a>
 
@@ -277,7 +278,7 @@ Abra **Conferência com o relatório do SRP**, quando ela estiver disponível. E
 
 ### Como conectar o arquivo de dados?
 
-**Termos de busca** — guardar num arquivo, salvar meus dados, como salvar, guardar meu ponto, salvar o ponto, gravar no arquivo, conectar cartinhas-dados.json, arquivo, navegador, permissão, escolher JSON, usar o arquivo que já tenho, criar um arquivo novo, onde ficam guardadas minhas informações, preciso clicar em salvar sempre, ligar o cartinhas ao json, o chrome pediu para editar arquivos, vincular meu arquivo pela primeira vez, mostrar onde está meu json, salva sozinho ou tenho de salvar, botões do arquivo abaixo do gráfico, como abrir meu json no cartinhas, qual browser usar para gravar, começar um arquivo em branco, a gravação é automática.
+**Termos de busca** — guardar num arquivo, salvar meus dados, como salvar, guardar meu ponto, salvar o ponto, gravar no arquivo, conectar cartinhas-dados.json, arquivo, navegador, permissão, escolher JSON, usar o arquivo que já tenho, criar um arquivo novo, onde ficam guardadas minhas informações, preciso clicar em salvar sempre, ligar o cartinhas ao json, o chrome pediu para editar arquivos, vincular meu arquivo pela primeira vez, mostrar onde está meu json, salva sozinho ou tenho de salvar, como abrir meu json no cartinhas, qual browser usar para gravar, começar um arquivo em branco, a gravação é automática.
 
 Abra no Chrome ou Edge. Em **Ponto**, logo abaixo do gráfico, clique em **Usar o arquivo que já tenho** para localizar seu `cartinhas-dados.json`. Para começar um arquivo do zero, use **Criar um arquivo novo**. Se o navegador pedir permissão, autorize a leitura e a gravação. Enquanto o arquivo estiver desconectado, a tela pode mostrar **Seus dados estão só neste navegador**. No uso normal com o arquivo conectado, a gravação acontece sem aviso a cada edição.
 
@@ -378,6 +379,14 @@ Abra **Histórico** e localize os ciclos e as datas citados no aviso. Dentro de 
 **Termos de busca** — primeiro dia, último dia, dezembro janeiro, marcar no mês, cancelar, como escolher as datas das férias, selecionar os dias no calendário, férias começando num mês e terminando noutro, setas para passar o mês, cliquei no dia errado do calendário, recomeçar a seleção das datas, férias que viram o ano, sábado e domingo contam nas férias, feriado no meio das férias conta, onde clico para marcar período, não consigo marcar a data final, escolhi o início e não sei terminar, marcar férias de um mês para outro, as férias contam em dias corridos.
 
 Em **Planejar**, clique em **Marcar período** para ir ao **Calendário**. Escolha o primeiro dia e depois o último. Use as setas para mudar de mês sem perder a primeira data. Para recomeçar, use **cancelar** ou **Esc**. Se aparecer um pedido de concordância para dividir as férias, procure **Concordo em dividir as férias deste ciclo** na seção **Direito, abono e fracionamento**. Quando as datas forem aceitas, o período aparece como **Planejado**. Fins de semana e feriados dentro do bloco contam como dias corridos.
+
+<a id="iniciar-ferias-dia"></a>
+
+### Em que dia da semana posso começar as férias?
+
+**Termos de busca** — iniciar férias, começar férias, quinta, quinta-feira, sexta, sexta-feira, dia da semana, dois dias antes, feriado, repouso semanal, DSR, data bloqueada, não deixa marcar, posso começar numa quinta, começar na sexta, dia de início, início das férias, testar uma data.
+
+Pela CLT (art. 134 §3º), as férias não podem começar nos dois dias antes de um feriado ou do repouso semanal. Com o repouso no domingo, isso já impede a sexta e o sábado. Pela norma dos Correios (a confirmar no MANPES), também não começam no próprio feriado ou dia de repouso. O Cartinhas usa, por padrão, uma leitura mais restrita da tabela de férias dos Correios: começar de segunda a quarta, porque a quinta fica a dois dias do sábado, que você não trabalha. Se a sua unidade aceita a quinta, troque **Dia de início das férias** para **CLT e repouso semanal** em **Configurações e cópia**, na aba Férias. Ali também ficam os dias que você trabalha, o repouso semanal, a UF e os feriados locais, que mudam o resultado. Para conferir uma data sem marcar nada, use **Testar uma data agora**.
 
 <a id="dica"></a>
 

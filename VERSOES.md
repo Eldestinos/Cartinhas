@@ -1,7 +1,7 @@
 # Versões do Cartinhas
 
 A versão em uso aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo
-`Cartinhas 2.1.0 · 04/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
+`Cartinhas 2.2.0 · 04/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
 
 ## Como o número funciona
 
@@ -17,6 +17,15 @@ A versão do programa não é a versão do arquivo de dados. O `cartinhas-dados.
 formato próprio, que só muda quando o arquivo passa a guardar algo novo.
 
 ## Histórico
+
+### 2.2.0 — 04/12/2026
+
+- Ajuda em formato de filtro: o campo vira **Filtrar por palavra-chave**, e com ele vazio aparecem quatro
+  ações rápidas da área aberta (Ponto ou Férias). O assunto da área fica destacado nos botões.
+- Dois verificadores de férias, só de leitura: **Posso começar férias numa data?** (a regra do dia de início
+  com o seu calendário, e a próxima data livre) e **Como dividir dias ou vender abono?** (as combinações que fecham).
+- Cada resposta mostra o assunto. Sem resposta exata, uma frase que cita um assunto mostra os tópicos dele.
+- Manual: pergunta nova **Em que dia da semana posso começar as férias?**, com o botão **Testar uma data agora**.
 
 ### 2.1.0 — 04/12/2026
 

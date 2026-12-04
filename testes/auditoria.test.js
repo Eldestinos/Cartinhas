@@ -1314,7 +1314,7 @@ caso('Ajuda','Busca local aceita variação de acento, desambigua abono e trata 
   return {ok:foco&&sumiu&&ambigua&&desconhecida&&voltou,obs:'foco '+foco+' · saldo '+sumiu+' · abono '+ambigua+' · nenhum resultado '+desconhecida+' · retorno '+voltou}});
 
 caso('Ajuda','O atalho de importação funciona também a partir de Férias',()=>{const p=abre();p.d.getElementById('btnFerias').click();abreAjudaTeste(p);
-  const ferias=p.T('ajudaResultados').includes('Como começar meu plano de férias?');
+  const ferias=p.T('ajudaResultados').includes('Posso começar férias numa data?');
   buscaAjudaTeste(p,'importar espelho');
   const b=[...p.d.querySelectorAll('#ajudaResultados button')].find(x=>x.textContent==='Ir para a importação');b?.click();
   const alvo=p.d.activeElement===p.d.getElementById('importar');
@@ -1424,9 +1424,9 @@ caso('Ajuda','Frase do dia a dia: e-mail para o chefe, esquecer de bater o ponto
   const importar=i.titulos[0]==='Como importar meu espelho de ponto?',dados=d.tipo==='direta'&&/sumiram/.test(d.titulos[0]||'');
   return {ok:email&&bater&&importar&&dados,obs:`e-mail para o chefe: ${email} · bater o ponto: ${bater} (${b.titulos.length} opções) · importar o PDF: ${importar} · perdi meus dados: ${dados}`}});
 caso('Ajuda','Pergunta fora do manual: a Ajuda diz que não encontrou, não mostra resposta e deixa os assuntos à mão',()=>{const p=abre();const panel=abreAjudaTeste(p);
-  const fora=['como aciono o seguro do carro?','qual o telefone do rh','receita de bolo','meu carro ponto'].map(q=>[q,perguntaAjuda(p,q)]);
+  const fora=['como aciono o seguro do carro?','qual o telefone do rh','receita de bolo','meu carro velho'].map(q=>[q,perguntaAjuda(p,q)]);
   const assuntos=p.d.querySelectorAll('#ajudaGrupos button').length;panel.close();
-  const ok=fora.every(([,r])=>r.tipo==='nenhuma'&&!r.titulos.length&&/não encontrou/.test(r.status)&&/Escolha um assunto/.test(r.status))&&assuntos>=5;
+  const ok=fora.every(([,r])=>r.tipo==='nenhuma'&&!r.titulos.length&&/^Não encontrei uma resposta para esta pergunta/.test(r.status)&&/Escolha um assunto/.test(r.status))&&assuntos>=5;
   return {ok,obs:fora.map(([q,r])=>`"${q}": ${r.tipo}`).join(' · ')+` · botões de assunto: ${assuntos}`}});
 caso('Ajuda','Palavra genérica sozinha não vira resposta direta: "ponto" e "férias" oferecem no máximo três opções',()=>{const p=abre();const panel=abreAjudaTeste(p);
   const a=perguntaAjuda(p,'ponto'),b=perguntaAjuda(p,'férias');panel.close();
@@ -1453,6 +1453,61 @@ caso('Ajuda','Perguntar pela versão ("qual versão estou usando") leva à respo
   const r=perguntaAjuda(p,'qual versão estou usando'),s=perguntaAjuda(p,'saber se atualizou');panel.close();
   const alvo='Como vejo qual versão do Cartinhas estou usando?';
   return {ok:r.titulos[0]===alvo&&s.titulos.includes(alvo),obs:`"qual versão estou usando": ${r.tipo}, ${r.titulos.join(' | ')} · "saber se atualizou": ${s.titulos.join(' | ')}`}});
+
+// ---------- MODAL DA AJUDA: FILTRO, AÇÕES RÁPIDAS E VERIFICADORES SOMENTE LEITURA (04/12/2026) ----------
+const rapidasAjuda=p=>[...p.d.querySelectorAll('#ajudaResultados .ajuda-rapidas button')].map(b=>b.textContent);
+const clicaRapida=(p,t)=>{const b=[...p.d.querySelectorAll('#ajudaResultados .ajuda-rapidas button')].find(x=>x.textContent===t);if(!b)throw new Error('sem a ação '+t);b.click()};
+const retratoDados=p=>JSON.stringify([Object.entries(p.w.localStorage).sort(),p.w.cartinhasTeste.estado().months,p.w.cartinhasTeste.fer.estado()]);
+caso('Ajuda','Campo vazio mostra quatro ações rápidas da área aberta; o assunto da área fica destacado sem filtrar; o campo é um filtro por palavra-chave',()=>{const p=abre();let panel=abreAjudaTeste(p);
+  const ponto=rapidasAjuda(p),destaque=[...p.d.querySelectorAll('#ajudaGrupos button.atual')].map(b=>b.textContent).join(),pressionado=p.d.querySelectorAll('#ajudaGrupos button[aria-pressed=true]').length;
+  const rotulo=p.d.querySelector('label[for=ajudaBusca]').firstChild.textContent.trim(),dica=p.d.getElementById('ajudaBusca').placeholder;panel.close();
+  p.w.cartinhasTeste.fer.abre();panel=abreAjudaTeste(p);const ferias=rapidasAjuda(p),destaqueF=[...p.d.querySelectorAll('#ajudaGrupos button.atual')].map(b=>b.textContent).join();panel.close();
+  const ok=ponto.join('|')==='Entender meu saldo / gráfico|Por que meu ponto ficou laranja?|Falta uma batida ou hora errada|Importar espelho do SRP'
+    &&ferias.join('|')==='Posso começar férias numa data?|Como dividir dias ou vender abono?|Preparar e-mail para o chefe|Entender prazos e números do ciclo'
+    &&destaque==='Ponto'&&destaqueF==='Férias'&&pressionado===0&&rotulo==='Filtrar por palavra-chave'&&/quinta, abono, laranja, pdf/.test(dica);
+  return {ok,obs:`Ponto: ${ponto.join(' | ')} · Férias: ${ferias.join(' | ')} · destaque ${destaque}/${destaqueF} sem filtro: ${pressionado===0} · campo: "${rotulo}" (${dica})`}});
+caso('Ajuda','Ação rápida de cartões mostra as respostas com o assunto à vista e o atalho; "Voltar" devolve as ações rápidas',()=>{const p=abre();const panel=abreAjudaTeste(p);
+  clicaRapida(p,'Falta uma batida ou hora errada');const tit=[...p.d.querySelectorAll('#ajudaResultados h3')].map(h=>h.textContent),tags=[...p.d.querySelectorAll('#ajudaResultados .ajuda-assunto')].map(x=>x.textContent);
+  clicaRapida.bind(null);p.d.querySelector('#ajudaResultados .ajuda-voltar').click();const volta=rapidasAjuda(p).length===4;
+  clicaRapida(p,'Importar espelho do SRP');const at=[...p.d.querySelectorAll('#ajudaResultados button')].some(b=>b.textContent==='Ir para a importação');panel.close();
+  const ok=tit.join('|')==='O que significa batida ímpar ou hora inválida?|Como corrigir uma batida ou digitar minhas horas?'&&tags.every(t=>t==='Ponto')&&volta&&at;
+  return {ok,obs:`cartões: ${tit.join(' | ')} · assunto: ${tags.join(', ')} · voltar: ${volta} · atalho de importação: ${at}`}});
+caso('Ajuda','Verificador A (dia de início) usa a regra em uso: com a leitura padrão, quinta não pode e segunda pode; com a CLT, quinta pode; véspera de feriado não pode e indica a próxima data livre',()=>{const p=abre('2026-12-04');p.w.cartinhasTeste.fer.abre();let panel=abreAjudaTeste(p);
+  clicaRapida(p,'Posso começar férias numa data?');const dia=wd=>{[...p.d.querySelectorAll('.ajuda-semana button')].find(b=>+b.dataset.wd===wd).click();return p.T('ajVRes')};
+  const data=d=>{const i=p.d.getElementById('ajVData');i.value=d;i.dispatchEvent(new p.w.Event('change'));return p.T('ajVRes')};
+  const qui=dia(4),seg=dia(1),natal=data('2026-12-24');panel.close();
+  comPlano(p);const sel=p.d.getElementById('fLeitura');sel.value='clt';sel.dispatchEvent(new p.w.Event('change',{bubbles:true}));
+  panel=abreAjudaTeste(p);clicaRapida(p,'Posso começar férias numa data?');const quiClt=dia(4);panel.close();
+  const ok=/^Na próxima quinta, 10\/12\/2026: Não\. Restrição da tabela de férias dos Correios/.test(qui)&&/^Na próxima segunda, 07\/12\/2026: Sim\./.test(seg)
+    &&/^Não\. Proibido pela CLT .*feriado de 25\/12\/2026.*Próxima data livre: segunda-feira, 28\/12\/2026/.test(natal)&&/^Na próxima quinta, 10\/12\/2026: Sim\./.test(quiClt);
+  return {ok,obs:`quinta: ${qui.slice(0,90)}… · segunda: ${seg.slice(0,60)}… · 24/12: ${natal.slice(0,60)}… ${(/Próxima data livre: [^.]+/.exec(natal)||[''])[0]} · quinta com a CLT: ${quiClt.slice(0,50)}…`}});
+caso('Ajuda','Verificador B (divisão) mostra as combinações que fecham: 30 sem venda → 30, 15 + 15, 14 + 11 + 5; com 10 dias vendidos → 20, 15 + 5, 14 + 6; 18 dias → só de uma vez',()=>{const p=abre();p.w.cartinhasTeste.fer.abre();const panel=abreAjudaTeste(p);
+  clicaRapida(p,'Como dividir dias ou vender abono?');const sel=(id,v)=>{const s=p.d.getElementById(id);s.value=v;s.dispatchEvent(new p.w.Event('change'))};
+  const lis=()=>[...p.d.querySelectorAll('#ajVBRes li')].map(x=>x.textContent).join(' ; ');
+  const sem=lis();sel('ajVVende','sim');const com=lis(),notaCom=p.T('ajVBRes');sel('ajVVende','nao');sel('ajVDir','18');const dezoito=lis();panel.close();
+  const ok=sem==='30 dias de uma vez ; 15 + 15 ; 14 + 11 + 5'&&com==='20 dias de uma vez ; 15 + 5 ; 14 + 6'&&dezoito==='18 dias de uma vez'&&/20 dias inteiros/.test(notaCom)&&/no máximo 2 blocos/.test(notaCom);
+  return {ok,obs:`30 sem venda: ${sem} · 30 vendendo 10: ${com} · 18: ${dezoito} · lembra o intervalo e o máximo com venda: ${/20 dias inteiros/.test(notaCom)&&/no máximo 2 blocos/.test(notaCom)}`}});
+caso('Ajuda','Critérios de aceite da busca: quinta → dia de início com o verificador; laranja → direta; "gráfco … tô devendo" → gráfico; abono → Ponto e Férias; e-mail ao chefe → direta; seguro do carro → "Não encontrei"',()=>{const p=abre();const panel=abreAjudaTeste(p);
+  const r1=perguntaAjuda(p,'posso iniciar as ferias numa quinta feira?'),bot=[...p.d.querySelectorAll('#ajudaResultados button')].find(b=>b.textContent==='Testar uma data agora');
+  bot&&bot.click();const abriuA=!!p.d.getElementById('ajVData');
+  const r2=perguntaAjuda(p,'meu ponto ficou laranja'),r3=perguntaAjuda(p,'o gráfco mostra que tô devendo'),r4=perguntaAjuda(p,'abono');
+  const tags4=[...p.d.querySelectorAll('#ajudaResultados .ajuda-assunto')].map(x=>x.textContent);
+  const r5=perguntaAjuda(p,'quero mandar um e-mail pro chefe sobre férias'),r6=perguntaAjuda(p,'como aciono o seguro do carro?'),grupos=p.d.querySelectorAll('#ajudaGrupos button').length;panel.close();
+  const ok=r1.titulos[0]==='Em que dia da semana posso começar as férias?'&&abriuA&&r2.tipo==='direta'&&r2.titulos[0]==='Por que meu ponto ficou laranja?'
+    &&/gráfico|saldo, créditos/.test(r3.titulos[0]||'')&&r4.tipo==='opcoes'&&tags4.includes('Ponto')&&tags4.includes('Férias')
+    &&r5.tipo==='direta'&&/e-mail para o chefe/.test(r5.titulos[0]||'')&&r6.tipo==='nenhuma'&&/^Não encontrei uma resposta para esta pergunta/.test(r6.status)&&grupos===5;
+  return {ok,obs:`1: ${r1.titulos[0]} (verificador A ${abriuA}) · 2: ${r2.tipo} · 3: ${r3.titulos[0]} · 4: ${r4.tipo} [${tags4.join(', ')}] · 5: ${r5.tipo} · 6: ${r6.tipo}, "${r6.status.slice(0,45)}…"`}});
+caso('Ajuda','Sem resposta exata, a frase que cita um assunto mostra os tópicos dele (Ponto com as ações rápidas, Dados com as perguntas); frase fora de tudo diz que não encontrou',()=>{const p=abre();const panel=abreAjudaTeste(p);
+  const a=perguntaAjuda(p,'meu carro ponto'),ra=rapidasAjuda(p).length,b=perguntaAjuda(p,'dados desaparceram'),tb=p.d.querySelectorAll('#ajudaResultados .ajuda-topicos button').length,c=perguntaAjuda(p,'receita de bolo');panel.close();
+  const ok=a.tipo==='assunto'&&/tópicos de Ponto/.test(a.status)&&ra===4&&b.tipo==='assunto'&&/tópicos de Dados/.test(b.status)&&tb>=5&&c.tipo==='nenhuma';
+  return {ok,obs:`"meu carro ponto": ${a.tipo}, ${ra} ações · "dados desaparceram": ${b.tipo}, ${tb} tópicos · "receita de bolo": ${c.tipo}`}});
+caso('Ajuda','Nada dentro da Ajuda grava: abrir, filtrar, usar os dois verificadores e os assuntos deixa o navegador, os meses e o plano de férias como estavam, e não agenda gravação no arquivo',()=>{const p=abre('2026-12-04');comPlano(p);p.importa(L(3,11,'08:00 12:00 13:00 17:00'));
+  const antes=retratoDados(p);let gravou=0;const ls=p.w.localStorage.setItem.bind(p.w.localStorage);p.w.localStorage.setItem=(k,v)=>{gravou++;return ls(k,v)};
+  const panel=abreAjudaTeste(p);clicaRapida(p,'Posso começar férias numa data?');for(const wd of [1,4,5,0])[...p.d.querySelectorAll('.ajuda-semana button')].find(b=>+b.dataset.wd===wd).click();
+  const i=p.d.getElementById('ajVData');i.value='2026-12-24';i.dispatchEvent(new p.w.Event('change'));p.d.querySelector('.ajuda-voltar').click();
+  clicaRapida(p,'Como dividir dias ou vender abono?');for(const [id,v] of [['ajVDir','24'],['ajVVende','sim'],['ajVDir','30']]){const s=p.d.getElementById(id);s.value=v;s.dispatchEvent(new p.w.Event('change'))}
+  for(const q of ['abono','quinta','meu carro ponto','xyz'])buscaAjudaTeste(p,q);for(const b of p.d.querySelectorAll('#ajudaGrupos button'))b.click();panel.close();
+  const igual=retratoDados(p)===antes;return {ok:igual&&gravou===0,obs:`dados iguais: ${igual} · gravações no navegador durante a Ajuda: ${gravou}`}});
 
 // ---------- SAÍDA ----------
 (async()=>{
