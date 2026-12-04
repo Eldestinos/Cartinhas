@@ -39,19 +39,16 @@ aprovadas na tabela.
 1. Clique em **Férias** no cabeçalho. Use **Ponto** para voltar ao banco de horas.
 2. Na primeira vez, informe a **data de admissão**. Os ciclos (aquisitivo e concessivo) saem dela.
    Já tinha um plano em outro computador? Use **Restaurar de uma cópia**.
-3. A **faixa no topo** diz quantos dias você tem para marcar as férias do ciclo. Se souber as datas do
-   Populis, preencha **Prazo para escolher as férias** no cartão do ciclo; sem elas, a conta é uma estimativa.
-4. Em **Marcar no mês**, clique no primeiro e no último dia do período. As **dicas** mostram as melhores
-   datas de cada mês, emendando feriados e fins de semana, e a validação aponta o que não pode
-   (início nos 2 dias antes de feriado ou descanso, mínimo de 14 dias num período e 5 nos demais, 20 dias
-   entre um período e outro, até 2 períodos quando há venda de dias etc.). As regras internas dos Correios
-   aparecem marcadas como "a confirmar no MANPES".
-5. Em **Opções e direitos**, anote se quer vender dias, receber o 13º nas férias ou um adiantamento.
-6. Clique em **Preparar e-mail para o chefe**: escolha os períodos e as opções, **Gerar rascunho**,
-   revise o texto e use **Copiar e-mail**. O Cartinhas não envia nada. Se você mudar uma escolha depois
-   de gerar, a cópia fica bloqueada até gerar de novo.
-7. Depois de aprovado no Populis, clique em **Aprovado no Populis** e, se quiser, **Lançar na tabela** para os dias
-   aparecerem como férias no ponto.
+3. Em **Planejar**, escolha o **Ciclo de férias** e use **Marcar período**. Clique no primeiro e no último dia
+   no calendário. Abra **Dicas mês a mês e melhor combinação** para comparar datas, **Direito, abono e
+   fracionamento** para informar o direito e **Opções e direitos** para registrar suas preferências.
+4. A **faixa no topo** acompanha o prazo nas três visões. Em **Configurações e cópia**, informe as datas de que
+   dispõe em **Datas do Populis, se você souber**. Nessa visão também ficam jornada, feriados da lotação,
+   data de admissão e cópia do plano.
+5. Use **Preparar e-mail para o chefe** abaixo da faixa ou **Preparar e-mail** na linha de um período.
+   Confira as escolhas e selecione **Gerar rascunho** e **Copiar e-mail** para revisar e enviar pelo seu e-mail.
+6. Após a confirmação do gestor, use **Aprovado no Populis** no período. Em **Histórico**, confira os períodos
+   importados do SRP, acrescente férias já tiradas e use **Lançar na tabela** para aplicar um período aprovado ao ponto.
 
 Os lembretes aparecem dentro do próprio Cartinhas: um por mês e, nos últimos 30 dias do prazo, a cada 5 dias.
 O plano fica no mesmo `cartinhas-dados.json`, e **Salvar cópia do plano** gera um arquivo só das férias.
@@ -82,7 +79,7 @@ lado a lado. Veja [`app/LEIA-ME.md`](app/LEIA-ME.md).
 
 ## Testes
 
-`testes/auditoria.test.js` roda 201 situações num navegador simulado, incluindo importação, Painel mensal, Ajuda e Programação de Férias:
+`testes/auditoria.test.js` roda 207 situações num navegador simulado, incluindo importação do ponto, gravação de dados, Painel mensal, Ajuda e Programação de Férias:
 
 ```
 cd testes
@@ -92,7 +89,7 @@ node auditoria.test.js ../index.html
 
 Termina com código de erro se algum caso falhar, e grava o detalhe em `testes/resultado.json`.
 
-Para rodar tudo, essas 201 mais as 118 das outras suítes (319 ao todo):
+Para rodar tudo, use o comando abaixo. Ele soma as 207 verificações do computador às 118 das outras suítes, com 325 ao todo.
 
 ```
 cd app

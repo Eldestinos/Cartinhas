@@ -283,7 +283,7 @@ casoA('Dados','Arquivo vazio é adotado e recebe os dados',async()=>{
   const p=abre();const h=fakeArq('');
   await p.w.cartinhasTeste.conecta(h,true);
   const o=leuDoArq(h);const n=o&&o.months?Object.keys(o.months).length:0;
-  return {ok:n>0&&/Salvo em/.test(p.T('nuvem')),
+  return {ok:n>0&&p.T('nuvem')==='',
     obs:`gravou ${n} mês(es) no arquivo · ${p.T('nuvem').slice(0,40)}`}});
 caso('Cálculo do dia','"Usar batidas de hoje" leva a jornada do dia (6 h)',()=>{const p=abre();
   p.importa(L(25,11,'08:00 14:00','06:00'));
@@ -1244,7 +1244,7 @@ const limpaTela=p=>{clica(p,'#btnClear');clica(p,'#btnClear')};
 casoA('Dados','Sem arquivo, a tela oferece os dois caminhos: "Criar um arquivo novo" abre a janela de salvar com o nome sugerido e grava os dados da tela; "Usar o arquivo que já tenho" abre a de escolher',async()=>{
   const novo=fakeArq(''),p=abreSel(fakeArq(''),novo);await espera(30);p.importa(L(3,11,M9));
   const t=p.T('nuvem'),dois=/Seus dados estão só neste navegador/.test(t)&&!!p.d.getElementById('btnArqUsar')&&!!p.d.getElementById('btnArqNovo')&&!/Conectar|Guardar num arquivo/.test(t);
-  await clicaArq(p,'btnArqNovo');await espera(30);const gravou=diaNoArq(novo,'2026-11-03').marcas===M9&&/Salvo em/.test(p.T('nuvem'));
+  await clicaArq(p,'btnArqNovo');await espera(30);const gravou=diaNoArq(novo,'2026-11-03').marcas===M9&&p.T('nuvem')==='';
   const q=abreSel(fakeArq(''),fakeArq(''));await espera(30);await clicaArq(q,'btnArqUsar');
   const ok=dois&&p.w.__salvou==='cartinhas-dados.json'&&gravou&&q.w.__abriu===1;
   return {ok,obs:`aviso com os dois botões: ${dois} · nome sugerido na janela de salvar: ${p.w.__salvou} · arquivo novo recebeu a tela: ${gravou} · "Usar o arquivo que já tenho" abriu a janela de escolher: ${q.w.__abriu===1}`}});
@@ -1272,9 +1272,9 @@ casoA('Dados','Na mesma pergunta, "Gravar os da tela no arquivo" grava e guarda 
 
 casoA('Dados','Sem o que perder, não pergunta: tela sem batidas, ou com os mesmos dados do arquivo, passa a usar o arquivo direto',async()=>{
   const h=fakeArq(arqBase()),p=abreSel(h,null);await espera(30);limpaTela(p);await clicaArq(p,'btnArqUsar');
-  const vazia=diaTela(p,'2026-11-03').marcas===M8&&/^Salvo em/.test(p.T('nuvem'))&&!p.d.getElementById('btnArqDoArq');
+  const vazia=diaTela(p,'2026-11-03').marcas===M8&&p.T('nuvem')===''&&!p.d.getElementById('btnArqDoArq');
   const g=fakeArq(arqBase()),q=abreSel(g,null);await espera(30);limpaTela(q);q.importa(L(3,11,M8));await clicaArq(q,'btnArqUsar');
-  const igual=/^Salvo em/.test(q.T('nuvem'))&&!q.d.getElementById('btnArqDoArq');
+  const igual=q.T('nuvem')===''&&!q.d.getElementById('btnArqDoArq');
   return {ok:vazia&&igual,obs:`tela vazia: usou o arquivo sem perguntar: ${vazia} · tela igual ao arquivo: sem pergunta: ${igual}`}});
 
 caso('Férias — e-mail','Datas do Populis que não batem (escolha 05/12, automática 30/11): o rascunho não chama nenhuma delas de prazo para solicitar e pede ao gestor que confirme as duas, cada uma com o seu nome',()=>{
@@ -1349,6 +1349,31 @@ caso('Férias — interface','Histórico manual mantém as datas no erro e volta
   campo('fUsFim','2026-04-15');clica(p,'#fUsAdd');
   const salvou=!d.open&&!p.d.getElementById('fPainel-historico').hidden&&p.T('fPainel-historico').includes('06/04/2026 a 15/04/2026');
   return {ok:erro&&salvou,obs:`preservou o formulário ${erro} · gravou no histórico ${salvou}`}});
+
+// ---------- RELATÓRIO DE DEZEMBRO (04/12/2026): legenda do afastamento e cor do atestado ----------
+/* como o PDF de dezembro sai: três dias de afastamento médico, o dia de hoje com uma batida e, no fim, a legenda */
+const relDez=()=>[dia(1,12)+' 08:00 Afastamento: Abono Médico (até 15 dias); Total 08:00;',dia(2,12)+' 08:00 Afastamento: Abono Médico (até 15 dias); Total 08:00;',
+  dia(3,12)+' 08:00 Afastamento: Abono Médico (até 15 dias); Total 08:00;',dia(4,12)+' 11:05 08:00 Falta 08:00; Inter Jornada 161:27; Marcação ímpar;00000000; ;',
+  'SITUACAO 121:Abono Médico (até 15 dias);','Geral Débito Crédito'].join('\n');
+const linhaClasse=(p,dd)=>{const tr=p.linha(dd);return tr?tr.className:''};
+caso('Leitura do relatório','A legenda "SITUACAO 121:Abono Médico" no fim do relatório não vira abono do último dia: com 11:05 a 17:05 (6 h corridas), o dia fecha com 2 h de débito',()=>{
+  const p=abre('2026-12-04');p.importa(relDez());const d4=diaP(p,'2026-12-04'),d1=diaP(p,'2026-12-01');
+  const semAbono=!(d4.srp&&d4.srp.abono)&&p.cel('04/12').abono==='',afast=d1.srp&&d1.srp.abono&&p.cel('01/12').abono==='08:00'&&p.cel('01/12').deb==='';
+  p.marcas('04/12','11:05 17:05');const c=p.cel('04/12');
+  const ok=semAbono&&afast&&c.trab==='06:00'&&c.abono===''&&/^0?2:00$/.test(c.deb);
+  return {ok,obs:`04/12 sem abono do SRP: ${semAbono} · 01 a 03/12 com o abono do afastamento: ${!!afast} · 04/12 com 11:05 e 17:05: trabalhadas ${c.trab}, abono "${c.abono}", débito ${c.deb||'—'}`}});
+caso('Leitura do relatório','Mês guardado com a leitura antiga (abono da legenda no último dia) é relido sozinho: o abono indevido sai e as batidas digitadas ficam',()=>{
+  const p=abre('2026-12-04');p.importa(relDez());p.marcas('04/12','11:05 17:05');const m=p.w.cartinhasTeste.estado().months['2026-12'];
+  diaP(p,'2026-12-04').srp.abono=-1;m.meta.pv=4;p.w.cartinhasTeste.relerMeses();const d=diaP(p,'2026-12-04');
+  const ok=!d.srp.abono&&String(d.marcas).trim().split(/s+/).join(" ")==='11:05 17:05';
+  return {ok,obs:`abono do SRP depois de reler: ${d.srp.abono||0} · batidas: ${d.marcas}`}});
+caso('Ponto','Afastamento médico aparece em laranja, como no SRP: o que vem do relatório e o abono digitado com observação de atestado; dia comum e abono de outra natureza ficam sem cor',()=>{
+  const p=abre('2026-12-04');p.importa(relDez());
+  const rel=['01/12','02/12','03/12'].every(dd=>/\bafast\b/.test(linhaClasse(p,dd))),hoje=!/\bafast\b/.test(linhaClasse(p,'04/12'));
+  const q=abre();q.importa(L(3,11,'08:00 12:00 13:00 17:00')+'\n'+L(4,11,''));q.edita('04/11','abono','8:00');q.edita('04/11','obs','atestado');q.edita('03/11','abono','1:00');q.edita('03/11','obs','consulta');
+  const digitado=/\bafast\b/.test(linhaClasse(q,'04/11')),outro=!/\bafast\b/.test(linhaClasse(q,'03/11'));
+  const titulo=q.w.getComputedStyle(q.d.getElementById('mesTit')).textAlign==='center';
+  return {ok:rel&&hoje&&digitado&&outro&&titulo,obs:`01 a 03/12 do relatório em laranja: ${rel} · 04/12 sem cor: ${hoje} · abono digitado com "atestado": ${digitado} · abono com "consulta": sem cor ${outro} · título do mês centralizado: ${titulo}`}});
 
 // ---------- SAÍDA ----------
 (async()=>{
