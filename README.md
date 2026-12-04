@@ -18,6 +18,7 @@
 - **Abono** por dia (consulta, atestado etc.): digite as horas abonadas e elas cobrem o débito do dia.
 - **Conferência** com os totais do próprio relatório do SRP.
 - **Dados num arquivo seu** (`cartinhas-dados.json`), lido e gravado por qualquer navegador (Chrome ou Edge).
+- **Programação de Férias**: uma área própria para planejar as férias do ciclo, com prazo, dicas e um rascunho de e-mail para o chefe (veja abaixo).
 
 ## Como usar
 
@@ -26,6 +27,31 @@
 2. No SRP: *Meu Espelho Ponto* → escolha o mês → *Relatório Espelho de Ponto* em PDF.
 3. Arraste o PDF para a caixa "Importar o espelho do SRP".
 4. No topo, clique em **Conectar cartinhas-dados.json** para guardar seus dados num arquivo da sua pasta.
+
+## Programação de Férias
+
+Uma área separada para **planejar** as férias. Quem programa é o gestor, no Populis: o Cartinhas ajuda a
+escolher as datas e a montar o pedido, e nada nesta área muda o banco de horas até você lançar férias
+aprovadas na tabela.
+
+1. Clique em **Programação de Férias**, logo abaixo da escolha do mês.
+2. Na primeira vez, informe a **data de admissão**. Os ciclos (aquisitivo e concessivo) saem dela.
+   Já tinha um plano em outro computador? Use **Restaurar de uma cópia**.
+3. A **faixa no topo** diz quantos dias você tem para marcar as férias do ciclo. Se souber as datas do
+   Populis, preencha **Prazo para escolher as férias** no cartão do ciclo; sem elas, a conta é uma estimativa.
+4. Em **Marcar no mês**, clique no primeiro e no último dia do período. As **dicas** mostram as melhores
+   datas de cada mês, emendando feriados e fins de semana, e a validação aponta o que não pode
+   (início nos 2 dias antes de feriado ou descanso, mínimo de 14 dias num período e 5 nos demais etc.).
+5. Em **Opções e direitos**, anote se quer vender dias, receber o 13º nas férias ou um adiantamento.
+6. Clique em **Preparar e-mail para o chefe**: escolha os períodos e as opções, **Gerar rascunho**,
+   revise o texto e use **Copiar e-mail**. O Cartinhas não envia nada. Se você mudar uma escolha depois
+   de gerar, a cópia fica bloqueada até gerar de novo.
+7. Depois de aprovado no Populis, clique em **Aprovado no Populis** e, se quiser, **Lançar na tabela** para os dias
+   aparecerem como férias no ponto.
+
+Os lembretes aparecem dentro do próprio Cartinhas: um por mês e, nos últimos 30 dias do prazo, a cada 5 dias.
+O plano fica no mesmo `cartinhas-dados.json`, e **Salvar cópia do plano** gera um arquivo só das férias.
+As regras seguem a CLT e as orientações internas conhecidas; a confirmação vale sempre no Populis e com a Gestão de Pessoas.
 
 ## Regras de cálculo (as observadas no SRP)
 
@@ -38,8 +64,9 @@
 - Trabalho em folga ou feriado, e hora extra autorizada, é hora extra paga e fica fora do banco.
 - Ponto facultativo no relatório = dia sem carga; afastamento ou licença = dia abonado.
 
-## Aplicativo para celular (em construção)
+## Aplicativo para celular (suspenso)
 
+O desenvolvimento do aplicativo está parado por enquanto; o foco é a versão para computador.
 A pasta [`app`](app) tem a versão com conta por pessoa e os dados num servidor, para abrir
 no celular e no computador. É um aplicativo web instalável (PWA), em Node.js com SQLite, sem
 nenhuma dependência de npm. O Cartinhas de um arquivo só, descrito acima, continua
@@ -51,7 +78,7 @@ lado a lado. Veja [`app/LEIA-ME.md`](app/LEIA-ME.md).
 
 ## Testes
 
-`testes/auditoria.test.js` roda 69 situações (relatórios fora do padrão, tolerância, turno noturno, meses, abono, virada da meia-noite, arquivo de dados fora do formato etc.) num navegador simulado:
+`testes/auditoria.test.js` roda 169 situações num navegador simulado: 69 do ponto (relatórios fora do padrão, tolerância, turno noturno, meses, abono, virada da meia-noite, arquivo de dados fora do formato etc.) e 100 da Programação de Férias (ciclos, validação, dicas, melhor combinação, prazos, lembretes, e-mail, lançar na tabela, cópia do plano):
 
 ```
 cd testes
@@ -61,7 +88,7 @@ node auditoria.test.js ../index.html
 
 Termina com código de erro se algum caso falhar, e grava o detalhe em `testes/resultado.json`.
 
-Para rodar tudo, essas 69 mais as 118 do aplicativo (187 ao todo):
+Para rodar tudo, essas 169 mais as 118 do aplicativo (287 ao todo):
 
 ```
 cd app
@@ -77,7 +104,7 @@ node testes/todos.js
 | `instalacao/instalar.bat` / `desinstalar.bat` | Instalam e removem o atalho no Windows. |
 | `atualizacao/atualizar.bat` | Para quem já usa: busca a versão nova, confere e troca só o programa, onde ele está instalado. |
 | `instalacao/LEIA-ME.txt` | Instruções para quem vai usar. |
-| `app/` | O aplicativo para celular (PWA), com conta por pessoa. Em construção. |
+| `app/` | O aplicativo para celular (PWA), com conta por pessoa. Suspenso. |
 | `logo/` | Logo em SVG, PNG e ícone do Windows. |
 
 O leitor de PDF é o [pdf.js](https://github.com/mozilla/pdf.js) 5.4.149 (Mozilla, licença Apache 2.0).
