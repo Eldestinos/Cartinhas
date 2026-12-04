@@ -45,6 +45,10 @@ DICAS
   o Cartinhas já marca sozinho.
 - Use o PDF do relatório; o texto copiado da tela do SRP não é aceito.
 
+VERSÃO DESTE PACOTE
+Cartinhas 2.1.0, de 04/12/2026. O número aparece no rodapé da página e no fim da
+janela da Ajuda. O que mudou em cada versão está no arquivo VERSOES.md do repositório.
+
 QUANDO SAIR VERSÃO NOVA
 Este pacote é para instalar pela primeira vez; ele já vem com a versão do dia.
 Para atualizar depois, peça o "atualizar.bat": um arquivo só, que troca o programa
