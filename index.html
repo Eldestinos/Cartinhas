@@ -444,8 +444,11 @@ function garanteMeses(){const fim=todayISO.slice(0,7);const d=new Date(PRIMEIRO_
   const salva={cur,days,meta};
   for(;iso(d).slice(0,7)<=fim;d.setMonth(d.getMonth()+1)){const ym=iso(d).slice(0,7);if(months[ym]&&months[ym].days&&months[ym].days.length)continue;cur=ym;days=[];meta=null;fillMonth();months[ym]={days,meta}}
   ({cur,days,meta}=salva);if(cur)months[cur]={days,meta}}
-function renderMeses(){const ks=Object.keys(months);if(!ks.includes(cur))ks.push(cur);const prox=(()=>{const d=new Date(ks.sort().slice(-1)[0]+'-15T12:00');d.setMonth(d.getMonth()+1);return iso(d).slice(0,7)})();
-  $('mesSel').innerHTML=ks.sort().reverse().map(k=>`<option value="${esc(k)}"${k===cur?' selected':''}>${esc(cap(nomeMes(k)))}</option>`).join('')+`<option value="+${prox}">+ Começar ${esc(nomeMes(prox))}</option>`;
+function renderMeses(){const ks=Object.keys(months);if(!ks.includes(cur))ks.push(cur);
+  /* os meses que a Programação de Férias pede entram na lista, mesmo antes de existirem, para importar */
+  const pedidos=new Set(typeof mesesPedidosFerias==='function'?mesesPedidosFerias():[]);for(const k of pedidos)if(!ks.includes(k))ks.push(k);
+  const prox=(()=>{const d=new Date(ks.sort().slice(-1)[0]+'-15T12:00');d.setMonth(d.getMonth()+1);return iso(d).slice(0,7)})();
+  $('mesSel').innerHTML=ks.sort().reverse().map(k=>`<option value="${esc(k)}"${k===cur?' selected':''}>${esc(cap(nomeMes(k)))}${pedidos.has(k)?' — falta o relatório':''}</option>`).join('')+`<option value="+${prox}">+ Começar ${esc(nomeMes(prox))}</option>`;
   $('mesTit').textContent=nomeMes(cur).toUpperCase()}
 
 /* completa o mês com os dias que ainda não vieram no relatório */
@@ -1077,10 +1080,20 @@ function pendencias(c){const k='pend:'+c.chave;return fMemo[k]||(fMemo[k]=penden
 function pendencias0(c){
   const d=dadosCiclo(c,false);
   const fila=fFila().filter(p=>p.sugestao===c.chave||(!p.sugestao&&p.ini<=c.coFim&&p.fim>=c.coIni)).length;
-  const sem=[];
-  if(!d.historicoConfirmado){const ate=todayISO<c.coFim?todayISO:c.coFim;
-    for(let ym=c.coIni.slice(0,7);ym<=ate.slice(0,7)&&c.coIni<=ate;ym=proxMes(ym)){const m=months[ym];if(!m||!m.days.some(x=>!x.futuro))sem.push(ym)}}
-  return {fila,semRelatorio:sem,repetidos:sobrepostosDo(c).length}}
+  return {fila,semRelatorio:mesesSemRelatorio(c,d),repetidos:sobrepostosDo(c).length}}
+/* Os meses que o Cartinhas precisa ver para saber se houve férias no ciclo, e quantos dias: do mês
+   seguinte ao do aniversário da admissão (início do concessivo) até o mês anterior ao atual. Conta o
+   MÊS da admissão, não o ano em que a pessoa entrou. Admissão em julho, hoje em dezembro: agosto a
+   novembro. Admissão em outubro, hoje em março: novembro a fevereiro. */
+function mesesExigidos(c){const ms=[],hoje=todayISO.slice(0,7),fimC=c.coFim.slice(0,7),antes=mesAnt(hoje),ate=antes<fimC?antes:fimC;
+  for(let ym=proxMes(c.coIni.slice(0,7));ym<=ate;ym=proxMes(ym))ms.push(ym);return ms}
+const temRelatorio=ym=>{const m=months[ym];return !!(m&&Array.isArray(m.days)&&m.days.some(x=>!x.futuro))};
+/* Dos meses exigidos, os que ainda não têm relatório — a não ser que a pessoa diga que conferiu. */
+function mesesSemRelatorio(c,d){d=d||dadosCiclo(c,false);return d.historicoConfirmado?[]:mesesExigidos(c).filter(ym=>!temRelatorio(ym))}
+/* Para o seletor de Mês do ponto: os meses que a área de férias está pedindo. Roda também antes
+   de a área existir (no começo da página), por isso o try. */
+function mesesPedidosFerias(){try{const cs=ferias&&ferias.admissao?fCiclos(ferias.admissao,ferias.aquisitivoIni,todayISO):null;if(!cs)return [];
+  const s=new Set();for(const c of cs.emConcessivo)for(const ym of mesesSemRelatorio(c))s.add(ym);return [...s].sort()}catch(e){return []}}
 function resumoPlano(f){
   if(!f)return 'sem plano';
   const ps=Object.values(f.ciclos||{}).flatMap(y=>y.periodos||[]);
@@ -1266,7 +1279,7 @@ function fValida(ini,fim,ctx,ignorarId,semDatas){
   const doCiclo=(d.periodos||[]).filter(p=>p.id!==ignorarId),durs=doCiclo.map(fDur),resto=livre-dur;
   const unico=!doCiclo.length&&resto===0;   /* o saldo inteiro de uma vez (R2): não precisa de concordância nem de mínimos */
   if(!unico){
-    if(P.fracionarExigeConcordancia&&!d.concordaFracionar)return recusa('R11','legal',`Para dividir as férias é preciso a sua concordância (CLT, art. 134 §1º). Marque a concordância em "Direito, abono e fracionamento", no cartão do ${nomeCiclo(c).toLowerCase()}, ou tire os ${livre} dias de uma vez.`);
+    if(P.fracionarExigeConcordancia&&!d.concordaFracionar)return recusa('R11','legal',`Você marcou ${dur} ${dur>1?'dias':'dia'}, e o saldo livre do ${nomeCiclo(c).toLowerCase()} é de ${livre}. Para tirar menos que o saldo inteiro, é preciso dividir as férias, com a sua concordância (CLT, art. 134 §1º), ou informar os dias que vai vender (abono). Marque a concordância em "Direito, abono e fracionamento", no cartão do ciclo, ou informe ali os dias vendidos.`);
     const maxP=fMaxPer(d,P);
     if(doCiclo.length+1>maxP)return recusa('R2f',maxP<P.maxPeriodos?'interna':'legal',maxP<P.maxPeriodos?`Com venda de dias, o máximo é ${maxP} períodos (MANPES, a confirmar no original), e este ciclo já tem ${doCiclo.length}.`:`Você já tem ${P.maxPeriodos} períodos neste ciclo, o máximo.`);
     if(dur<P.minDemais)return recusa('R2f','legal',`Período de menos de ${P.minDemais} dias só é possível se for o saldo inteiro de uma vez.`);
@@ -1293,11 +1306,33 @@ function fCliqueDia(d){fAvisoTxt='';fConfirma=null;
 /* Marcar passa sempre por aqui, venha do clique ou do botão da dica: não há caminho que pule regra. */
 function fMarca(ini,fim){
   const r=fValida(ini,fim,fContexto());
-  if(r.recusa){fPainel={tipo:'recusa',ini,fim,...r.recusa};fAbreDireito=r.recusa.regra==='R11';renderFerias();return false}
+  if(r.recusa){const ajustes=r.recusa.regra==='R11'?fAjustesMenor(ini,fim,r.ciclo):[];
+    fPainel={tipo:'recusa',ini,fim,...r.recusa,ajustes,chave:r.ciclo&&r.ciclo.chave};fAbreDireito=r.recusa.regra==='R11';renderFerias();return false}
   const id=novoIdFer();fPainel={tipo:'marcado',id,avisos:r.avisos};
   mudaFerias(()=>{dadosCiclo(r.ciclo,true).periodos.push({id,ini,fim,estado:'planejado',origem:'digitado',confirmado:true})});return true}
+/* Marcar menos que o saldo sem a concordância nem a venda: em vez de só recusar, o Cartinhas testa as
+   duas saídas (dividir; vender o que sobra) com as mesmas regras e oferece as que passam. O teste
+   mexe no ciclo e desfaz logo em seguida: nada é gravado aqui. */
+function fAjustesMenor(ini,fim,c){
+  if(!c||!ferias)return [];
+  const existia=!!ferias.ciclos[c.chave],d=dadosCiclo(c,true),dur=fDias(ini,fim)+1,out=[];
+  const guarda={concordaFracionar:d.concordaFracionar,abono:d.abono,abonoInformado:d.abonoInformado};
+  const tenta=muda=>{muda(d);fMemo={};try{const r=fValida(ini,fim,fContexto());return !r.recusa}catch(e){return false}finally{Object.assign(d,guarda);fMemo={}}};
+  try{
+    const s=fSaldo(c,d,null,todayISO),vende=s.livre-dur,maxAb=Math.floor(s.direito*FERIAS_PARAM.abonoFracao+1e-9);
+    if(tenta(x=>{x.concordaFracionar=true}))out.push({tipo:'dividir'});
+    if(!(d.abono>0)&&vende>0&&vende<=maxAb&&tenta(x=>{x.abono=vende;x.abonoInformado=true}))out.push({tipo:'vender',dias:vende});
+  }finally{if(!existia)delete ferias.ciclos[c.chave]}
+  return out}
+function aplicaAjusteMenor(i){const p=fPainel,a=p&&p.ajustes&&p.ajustes[i];if(!a)return;
+  const c=cicloPorChave(p.chave);if(!c)return;
+  mudaFerias(()=>{const d=dadosCiclo(c,true);if(a.tipo==='dividir')d.concordaFracionar=true;else{d.abono=a.dias;d.abonoInformado=true}},true);
+  fMarca(p.ini,p.fim)}
 function htmlPainel(ctx){const p=fPainel;if(!p)return '';
-  if(p.tipo==='recusa')return `<div class="fnat fnat-${p.natureza}" role="alert"><b>${NATUREZA[p.natureza]}.</b> ${esc(p.msg)} <span class="msg">(${br(p.ini)} a ${br(p.fim)} não foi marcado.)</span></div>`;
+  if(p.tipo==='recusa'){const dur=fDias(p.ini,p.fim)+1;
+    const bts=(p.ajustes||[]).map((a,i)=>`<button type="button"${i?'':' class="pri"'} data-fajuste="${i}">${a.tipo==='dividir'?`Concordo em dividir as férias — marcar os ${dur} dias`:`Vou vender ${a.dias} dias (abono) — marcar os ${dur} de descanso`}</button>`).join('');
+    if(bts)return `<div class="fnat fnat-aviso" role="alert"><b>Falta uma escolha para marcar menos que o saldo.</b> ${esc(p.msg)} <span class="msg">(${br(p.ini)} a ${br(p.fim)} ainda não foi marcado.)</span><div class="row">${bts}</div></div>`;
+    return `<div class="fnat fnat-${p.natureza}" role="alert"><b>${NATUREZA[p.natureza]}.</b> ${esc(p.msg)} <span class="msg">(${br(p.ini)} a ${br(p.fim)} não foi marcado.)</span>${bts?`<div class="row">${bts}</div>`:''}</div>`}
   if(p.tipo==='msg')return `<div class="fnat fnat-${p.natureza}" role="status">${esc(p.msg)}</div>`;
   const per=todosPeriodos().find(x=>x.id===p.id);if(!per)return '';const a=fAvalia(per.ini,fDur(per),ctx);
   return `<div class="fnat fnat-ok" role="status"><b>${p.tipo==='marcado'?'Marcado':'Férias '+ESTADO_FEM[per.estado]}:</b> ${br(per.ini)} a ${br(per.fim)}, ${durTxt(per)}.
@@ -1398,6 +1433,8 @@ function htmlDicas(cs,ctx){const c=fCicloFoco(cs);if(!c)return '';
   h+=`<p class="msg">Para cada mês, o período que começa nele e rende mais, dentro das regras. Pagando os mesmos dias de férias, muda quanto tempo você fica fora: as bordas — fim de semana e feriado colados no período — não se pagam.</p>
 <div class="row frow"><label class="fcampo">Dias neste período<select id="fDicaDur">${Ls.map(x=>`<option value="${x}"${x===L?' selected':''}>${x} dias${x===s.livre&&!(d.periodos||[]).length?' (de uma vez)':''}</option>`).join('')}</select></label>
 <label class="fcampo">O que pesa mais<select id="fEstrategia">${opcoesSel([['descanso','mais dias seguidos fora'],['aproveitamento','mais dias úteis poupados por dia de férias']],est)}</select></label></div>`;
+  if(!d.concordaFracionar&&fParam().fracionarExigeConcordancia&&fPodeFracionar(s.livre))
+    h+=`<p class="msg">${Ls.length===1?`As dicas estão com os ${Ls[0]} dias de uma vez. `:''}Para planejar períodos menores, <button type="button" class="lnk" data-fdividir="${c.chave}">concorde em dividir as férias</button> ou informe os dias vendidos em "Direito, abono e fracionamento", no cartão do ciclo.</p>`;
   const cond=condicional(ctx,s);if(cond)h+=`<p class="fprov">${cond}</p>`;
   const linhas=fMesesDoCiclo(c).map(ym=>{const r=fDicasDoMes(ym,c,L,ctx,1,est),nm=cap(nomeMesF(ym));
     if(r.vazio)return `<tr class="fsem" data-mes="${ym}"><td>${esc(nm)}</td><td colspan="3">${esc(r.motivo)}</td><td></td></tr>`;
@@ -1941,6 +1978,21 @@ ${pend.semRelatorio.length||d.historicoConfirmado?`<label class="fchk"><input ty
 </div>
 <p class="msg">${fPodeFracionar(resto)?`Dividir é possível, com a sua concordância: até ${maxP} períodos, um de pelo menos 14 dias e os outros de pelo menos 5 (CLT, art. 134 §1º)${maxP<FERIAS_PARAM.maxPeriodos?'. Com venda de dias, o máximo é 2 (MANPES, a confirmar)':fIntencaoAbono(d)?'. Se a venda de dias que você pretende se confirmar, o máximo cai para 2 (MANPES, a confirmar)':''}.`
   :`Com ${resto} dias, as férias só podem ser tiradas de uma vez: dividir exige pelo menos 19 (14 + 5).`}</p></details>${htmlOpcoes(c,d,s)}</div>`}
+/* Logo depois da admissão: os relatórios do SRP dos meses anteriores do ciclo. Sem eles o Cartinhas
+   não sabe se a pessoa já tirou férias neste ciclo, nem quantos dias. */
+function htmlPedeRelatorios(cs){
+  const blocos=cs.emConcessivo.map(c=>({c,exig:mesesExigidos(c),falta:pendencias(c).semRelatorio})).filter(x=>x.falta.length);
+  if(!blocos.length)return '';
+  const curto=ym=>cap(nomeMesF(ym).replace(' de ','/'));
+  return blocos.map(({c,exig,falta})=>`<div class="faviso f-relatorios" role="status" data-ciclo-rel="${c.chave}"><b>Importe os relatórios do SRP dos meses anteriores.</b>
+Para saber se você já tirou férias no ${esc(nomeCiclo(c).toLowerCase())}, e quantos dias, o Cartinhas precisa do Relatório Espelho de Ponto de cada mês de ${esc(nomeMesF(exig[0]))} a ${esc(nomeMesF(exig[exig.length-1]))}
+(do mês seguinte ao do aniversário da sua admissão, ${br(c.coIni).slice(0,5)}, até o mês passado). ${falta.length===exig.length?'Ainda não há nenhum deles.':'Faltam '+falta.length+' de '+exig.length+'.'}
+<div class="row f-meses-rel">${falta.map(ym=>`<button type="button" data-fimporta="${ym}">Importar ${esc(curto(ym))}</button>`).join('')}</div>
+<p class="msg">No SRP: <i>Meu Espelho Ponto</i> → escolha o mês → <i>Relatório Espelho de Ponto</i> em PDF. Cada relatório entra sozinho no mês certo. Enquanto faltar algum, o saldo fica provisório. Se tem certeza de que não tirou férias nesses meses, marque "Conferi" em "Direito, abono e fracionamento".</p></div>`).join('')}
+/* Do aviso para o ponto: abre o mês pedido e leva até a importação. */
+function irParaImportar(ym){fechaFerias();try{if(location.hash==='#ferias')history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  useMonth(ym);save();renderMeses();render();mostraImportacao();
+  $('msg').textContent='Mostrando '+nomeMes(ym)+'. Importe o Relatório Espelho de Ponto deste mês e volte em Férias.'}
 function htmlFila(cs){const fila=fFila();if(!fila.length)return '';
   return `<div class="fcard"><h3>Férias achadas no histórico</h3><p>Estes períodos vieram dos meses importados. Diga de qual ciclo eles são: até você confirmar, <b>não entram no saldo</b>, e o saldo fica provisório.</p>
 ${fila.map((h,i)=>{const sug=cs.lista.find(c=>c.chave===h.sugestao);
@@ -2047,7 +2099,7 @@ function renderFerias(){
     h+=ativos.length?`<label class="fcampo">Ciclo de férias<select id="fFoco">${opcoesSel(ativos.map(c=>[c.chave,nomeCiclo(c)+' · até '+br(c.coFim)]),focoCiclo?.chave)}</select></label>`:'';
     h+='</div>';
     h+=`<nav class="f-abas" aria-label="Seções de Programação de Férias">${fAbas.map(([id,nome])=>`<button id="fAba-${id}" type="button" data-faba="${id}" aria-controls="fPainel-${id}" aria-pressed="${id===fAba}">${nome}${id==='historico'&&pendentes?` <span class="f-contagem" aria-label="${pendentes} para conferir">${pendentes}</span>`:''}</button>`).join('')}</nav>
-${htmlFaixa(cs,ctx)}${modal?'':aviso}${ofertaFerias?htmlOferta():''}
+${htmlPedeRelatorios(cs)}${htmlFaixa(cs,ctx)}${modal?'':aviso}${ofertaFerias?htmlOferta():''}
 <section class="f-painel" id="fPainel-planejar" aria-labelledby="fAba-planejar"${fAba==='planejar'?'':' hidden'}>
 <div class="fcard f-marcacao"><div><h3>Escolha as datas</h3><p class="msg">Selecione o primeiro e o último dia do período no calendário.</p></div><button type="button" class="pri" id="fMarcar">Marcar período</button></div>
 <div class="f-colunas"><div>${htmlMes(cs,ctx)}<details class="fcard f-divulgacao" data-fdet="dicas"><summary>Dicas mês a mês e melhor combinação</summary>${htmlDicas(cs,ctx)}</details></div>
@@ -2057,7 +2109,7 @@ ${htmlFaixa(cs,ctx)}${modal?'':aviso}${ofertaFerias?htmlOferta():''}
 <section class="f-painel" id="fPainel-config" aria-labelledby="fAba-config"${fAba==='config'?'':' hidden'}><div class="f-colunas"><div>${htmlConfig()}</div><div>${htmlAjuste(cs)}
 <div class="fcard"><h3>Prazo para escolher no Populis</h3>${ativos.map(c=>`<div data-ciclo="${c.chave}"${c===focoCiclo?'':' hidden'}><p class="msg">${esc(nomeCiclo(c))}</p>${htmlDatasPopulis(c,dadosCiclo(c,false))}</div>`).join('')}</div>${htmlCopia()}</div></div></section>`;
   }else h+='</div>'+aviso+(ofertaFerias?htmlOferta():'')+htmlAdmissao(false);
-  el.innerHTML=h;
+  el.innerHTML=h;renderMeses();
   for(const d of el.querySelectorAll('details[data-fdet]'))if(detalhes.has(d.dataset.fdet))d.open=detalhes.get(d.dataset.fdet);
   if(fAbreDireito){fAbreDireito=false;const dd=el.querySelector('#fPainel-planejar [data-ciclo]:not([hidden]) details[data-fdet^="direito-"]');if(dd)dd.open=true}
   if(modal){
@@ -2124,6 +2176,9 @@ $('ferias').addEventListener('click',e=>{const t=e.target.closest('button');if(!
   if(t.dataset.d){const d=t.dataset.d;fCliqueDia(d);const b=document.querySelector('#fMesCard [data-d="'+d+'"]');if(b)try{b.focus({preventScroll:true})}catch(x){}return}
   if(t.dataset.desmarca){const id=t.dataset.desmarca;fPainel=null;
     mudaFerias(f=>{for(const k of Object.keys(f.ciclos)){const ps=f.ciclos[k].periodos||[],i=ps.findIndex(x=>x.id===id&&x.estado==='planejado');if(i>=0)ps.splice(i,1)}});return}
+  if(t.dataset.fimporta){irParaImportar(t.dataset.fimporta);return}
+  if(t.dataset.fajuste!=null){aplicaAjusteMenor(+t.dataset.fajuste);return}
+  if(t.dataset.fdividir){const c=cicloPorChave(t.dataset.fdividir);if(c)mudaFerias(()=>{dadosCiclo(c,true).concordaFracionar=true},true);return}
   if(t.dataset.vai){fMes=t.dataset.vai;fSugAtiva=0;fMelhorRes=null;renderFerias();mostraCalendario();return}
   if(t.dataset.marcasug!=null){const o=(fOpMes||[])[+t.dataset.marcasug];if(o)fMarca(o.ini,o.fim);return}
   if(t.dataset.pa){acaoPeriodo(t);return}
@@ -2177,7 +2232,7 @@ $('ferias').addEventListener('change',e=>{const t=e.target;
     if(campo==='concorda')d.concordaFracionar=t.checked;
     if(campo==='historico')d.historicoConfirmado=t.checked})});
 $('fDialogo').addEventListener('cancel',e=>{e.preventDefault();fechaDialogoFerias()});
-ferias=feriasDoNavegador();
+ferias=feriasDoNavegador();renderMeses();
 $('btnFerias').addEventListener('click',()=>{if(!modoFerias)abreFerias()});
 $('btnPonto').addEventListener('click',()=>{if(modoFerias)fechaFerias()});
 window.addEventListener('hashchange',()=>{if(location.hash==='#ferias'){if(!modoFerias)abreFerias()}else if(modoFerias)fechaFerias()});
