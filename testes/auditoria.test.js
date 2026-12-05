@@ -17,7 +17,7 @@ function abre(hoje,antes){const html=hoje?BASE.replace(`let todayISO='${HOJE}';`
     if(antes)antes(win)}});const w=dom.window;JANELAS.push(()=>{observadores.forEach(o=>o.disconnect());w.close()});
   const d=w.document;const T=id=>(d.getElementById(id)||{textContent:''}).textContent.replace(/\s+/g,' ').trim();
   const api={w,d,erros,T,
-    importa(txt){d.getElementById('txt').value=txt;d.getElementById('btnTxt').click()},
+    importa(txt){w.cartinhasTeste.importaTexto(txt)},
     est(){return JSON.parse(w.localStorage.getItem('cartinhas.v4')||'{}')},
     mes(ym){const s=d.getElementById('mesSel');s.value=ym;s.dispatchEvent(new w.Event('change'))},
     linha(dd){return [...d.querySelectorAll('#tb tr')].find(tr=>tr.querySelector('td')&&tr.querySelector('td').textContent.startsWith(dd))},
@@ -1455,6 +1455,10 @@ caso('Ajuda','Perguntar pela versão ("qual versão estou usando") leva à respo
   return {ok:r.titulos[0]===alvo&&s.titulos.includes(alvo),obs:`"qual versão estou usando": ${r.tipo}, ${r.titulos.join(' | ')} · "saber se atualizou": ${s.titulos.join(' | ')}`}});
 
 // ---------- AJUSTES DE 04/12/2026: relatórios do ciclo e períodos menores que o saldo ----------
+caso('Importar','A importação é só pelo PDF: não há caixa para colar texto nem botão "Ler texto colado"; "Apagar tudo" continua',()=>{const p=abre();
+  const caixa=!!p.d.querySelector('#importar ~ .imp textarea'),botao=[...p.d.querySelectorAll('button')].some(b=>/Ler texto colado/.test(b.textContent));
+  const pdf=!!p.d.getElementById('drop')&&!!p.d.getElementById('file'),apagar=!!p.d.getElementById('btnClear');
+  return {ok:!caixa&&!botao&&pdf&&apagar,obs:`caixa de texto: ${caixa} · botão de texto: ${botao} · caixa do PDF: ${pdf} · Apagar tudo: ${apagar}`}});
 const mesesRel=p=>[...p.d.querySelectorAll('[data-fimporta]')].map(b=>b.dataset.fimporta);
 const pedidosNoSel=p=>[...p.d.getElementById('mesSel').options].filter(o=>/falta o relatório/.test(o.text)).map(o=>o.value);
 caso('Férias — relatórios','Logo depois da admissão, pede os relatórios do SRP do mês seguinte ao da admissão até o mês passado (admissão em julho, hoje em dezembro: agosto a novembro), e os meses aparecem na caixa "Mês"',()=>{const p=abre('2026-12-04');comPlano(p,'2019-07-10');
