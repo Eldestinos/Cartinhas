@@ -21,7 +21,7 @@ própria.
 
 A VERSÃO
 No fim, ele mostra a versão que ficou instalada, por exemplo "Versao instalada
-agora: 2.3.2". O número também aparece no rodapé do Cartinhas e na Ajuda.
+agora: 2.4.0". O número também aparece no rodapé do Cartinhas e na Ajuda.
 Versões anteriores à 2.1.0 não trazem número.
 
 ANTES DE TROCAR, ELE CONFERE

@@ -1,7 +1,7 @@
 # Versões do Cartinhas
 
 A versão em uso aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo
-`Cartinhas 2.3.2 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
+`Cartinhas 2.4.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
 
 ## Como o número funciona
 
@@ -17,6 +17,20 @@ A versão do programa não é a versão do arquivo de dados. O `cartinhas-dados.
 formato próprio, que só muda quando o arquivo passa a guardar algo novo.
 
 ## Histórico
+
+### 2.4.0 — 07/12/2026
+
+- Ajuda nova: o campo **O que você quer fazer ou entender?** e duas entradas, **Como usar o Cartinhas** (tarefas de
+  Ponto, Férias, Dados e Instalação) e **Normas dos Correios**.
+- Fichas de tarefa com o cuidado que protege os dados, os passos com os nomes da tela e o resultado esperado.
+  Atalhos só levam à tela ou ao campo; nada é gravado pela Ajuda.
+- Pergunta com dois sentidos pede a escolha ("posso tirar 5 dias?": como marcar ou o que a regra permite).
+  "Os dias estão marcados, como tiro?" mostra os números do ciclo e separa direito, dias livres e períodos com datas.
+- Normas com fonte, item e vigência (CLT, Constituição, Lei 4.749/1965 e Lei 15.371/2026, que só vale a partir de
+  01/01/2027). Regra interna dos Correios sem item conferido aparece como "a confirmar".
+- Férias: marcar digitando o **Primeiro dia** e a **Quantidade de dias** (1 a 30). O Cartinhas mostra o último dia,
+  destaca os dias no calendário e marca pelas mesmas regras do clique.
+- Manual com 71 fichas (as 56 anteriores, 5 novas de uso e 10 normas).
 
 ### 2.3.2 — 07/12/2026
 
