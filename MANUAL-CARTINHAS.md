@@ -100,11 +100,11 @@ Guarde uma cópia de `cartinhas-dados.json` e, se já usar férias, salve també
 
 **Passos**
 1. Role a página até o fim.
-2. Leia o número no rodapé, no formato `Cartinhas 2.5.2 · 07/12/2026`.
+2. Leia o número no rodapé, no formato `Cartinhas 2.6.0 · 07/12/2026`.
 
 **Resultado esperado** — Você vê a versão e a data da edição aberta. O mesmo número aparece no fim da Ajuda.
 
-O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.5.2 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
+O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.6.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
 
 <a id="falta-botao"></a>
 
@@ -449,21 +449,21 @@ Depois de conectar e gravar os dados, copie `cartinhas-dados.json` pelo Explorad
 
 **Passos**
 1. Clique em **Férias** no cabeçalho.
-2. Informe a **Data de admissão** e clique em **Calcular os ciclos**.
-3. Em **Planejar**, escolha o **Ciclo de férias** no topo.
+2. Informe a **Data de admissão** e clique em **Calcular os períodos**.
+3. Em **Planejar**, escolha o **Período concessivo** no topo.
 4. Clique em **Marcar período** para ir ao calendário.
 
-**Resultado esperado** — O cartão do ciclo mostra **Direito**, **Planejado** e **Livre para planejar**, e o calendário fica pronto para marcar.
+**Resultado esperado** — O cartão do período aquisitivo mostra **Direito**, **Planejado** e **Livre para planejar**, e o calendário fica pronto para marcar.
 
-Clique em **Férias** no cabeçalho. Para começar, informe a **Data de admissão** e clique em **Calcular os ciclos**. Em **Planejar**, escolha o **Ciclo de férias** no topo e clique em **Marcar período** para ir ao calendário. Em **Histórico**, confirme os períodos que vieram do SRP, acrescente férias já tiradas ou lance na tabela períodos aprovados. Em **Configurações e cópia**, confira **Sua jornada e o seu calendário**, incluindo repouso semanal, UF e feriados da lotação. Nessa mesma aba ficam os dados do Populis e a cópia do plano. Clique em **Ponto** para voltar ao banco de horas.
+Clique em **Férias** no cabeçalho. Para começar, informe a **Data de admissão** e clique em **Calcular os períodos**. Em **Planejar**, escolha o **Período concessivo** no topo e clique em **Marcar período** para ir ao calendário. Em **Histórico**, confirme os períodos que vieram do SRP, acrescente férias já tiradas ou lance na tabela períodos aprovados. Em **Configurações e cópia**, confira **Sua jornada e o seu calendário**, incluindo repouso semanal, UF e feriados da lotação. Nessa mesma aba ficam os dados do Populis e a cópia do plano. Clique em **Ponto** para voltar ao banco de horas.
 
 <a id="numeros-ciclo"></a>
 
-### O que significam os números no cartão do ciclo de férias?
+### O que significam os números no cartão das férias?
 
 **Termos de busca** — direito, usufruído, vendido, aprovado, planejado, livre para planejar, zero dias, saldo do ciclo, quantos dias de férias ainda tenho, quantos dias me restam de férias, entender o quadro ao lado do calendário, o que é cada linha do cartão, quantos dias já gastei do ciclo, sobraram quantos dias de descanso, disponível para escolher novas datas, diz que não tenho mais dias, conta dos dias do ciclo, dias já tirados onde aparecem, não sobrou dia nenhum para escolher, resumo dos dias do ciclo, total de dias que posso tirar, quanto já usei das férias.
 
-Em **Planejar**, veja o cartão do ciclo, abaixo do calendário. **Direito** é o total de dias do ciclo, calculado pelas faltas de dia inteiro nos relatórios do SRP (CLT, art. 130). **Usufruído** são os dias já tirados e registrados. **Vendido (abono)** são os dias informados como vendidos. **Aprovado** são os dias que você confirmou no Populis e registrou como aprovados. **Planejado** são os dias marcados no Cartinhas que ainda estão no plano. **Livre para planejar** indica quantos dias sobraram para escolher novas datas. Se estiver em zero, confira a lista **Períodos do ciclo** antes de procurar mais datas.
+Em **Planejar**, veja o cartão do período aquisitivo, abaixo do calendário. **Direito** é o total de dias do período aquisitivo, calculado pelas faltas de dia inteiro nos relatórios do SRP (CLT, art. 130). **Usufruído** são os dias já tirados e registrados. **Vendido (abono)** são os dias informados como vendidos. **Aprovado** são os dias que você confirmou no Populis e registrou como aprovados. **Planejado** são os dias marcados no Cartinhas que ainda estão no plano. **Livre para planejar** indica quantos dias sobraram para escolher novas datas. Se estiver em zero, confira a lista **Períodos de férias** antes de procurar mais datas.
 
 <a id="ciclos"></a>
 
@@ -471,7 +471,7 @@ Em **Planejar**, veja o cartão do ciclo, abaixo do calendário. **Direito** é 
 
 **Termos de busca** — ciclo, ganhei férias, vence quando, período para tirar, aquisitivo no Populis, quando passo a ter férias, até quando posso gozar as férias, as datas do ciclo estão erradas, corrigir a data de admissão, coloquei a admissão errada, o populis mostra outro início, de quando a quando vale meu ciclo, tempo de casa para ter férias, janela para usar os dias, um ano trabalhado gera férias, confira com o populis onde fica, o cartinhas estimou meu período errado, acertar o começo do aquisitivo, digitei a contratação errada como mudo.
 
-**Aquisitivo** é o período em que você ganha o direito aos dias. **Concessivo** é a janela em que você deve tirar essas férias. O Cartinhas estima os ciclos a partir da admissão. Se o Populis informar outro início, vá a **Configurações e cópia** e abra **Confira com o Populis**. Se a data de admissão estiver errada, clique em **Corrigir a admissão** nessa mesma seção. Leia o comparativo na janela de confirmação quando já houver períodos registrados.
+**Aquisitivo** é o período em que você ganha o direito aos dias. **Concessivo** é a janela em que você deve tirar essas férias. O Cartinhas estima os períodos aquisitivos a partir da admissão. Se o Populis informar outro início, vá a **Configurações e cópia** e abra **Confira com o Populis**. Se a data de admissão estiver errada, clique em **Corrigir a admissão** nessa mesma seção. Leia o comparativo na janela de confirmação quando já houver períodos registrados.
 
 <a id="saldo-provisorio"></a>
 
@@ -480,7 +480,7 @@ Em **Planejar**, veja o cartão do ciclo, abaixo do calendário. **Direito** é 
 **Termos de busca** — saldo provisório, direito presumido, 30 dias, abono não informado, não viável, saldo das férias ainda não é definitivo, falta confirmar meu direito de férias, por que aparece provisório nas férias, o que falta informar no ciclo, tirar o provisório do saldo de férias, não informei quantos dias vendi, o cartinhas supôs meus dias de direito, saldo de férias não confirmado, confirmar que já conferi os períodos, número de dias de férias incerto, dá para simular sem confirmar tudo, saldo de férias pode estar errado, como deixar o saldo de férias definitivo, meu direito não é de trinta dias.
 
 **Passos**
-1. Em **Férias → Planejar**, abra **Saldo provisório** no cartão do ciclo.
+1. Em **Férias → Planejar**, abra **Saldo provisório** no cartão do período aquisitivo.
 2. Leia o que falta e confira **Dias vendidos (abono)** em **Direito, abono e fracionamento**.
 3. Em **Histórico**, confira **Férias achadas no histórico**.
 
@@ -495,11 +495,11 @@ Em **Planejar**, abra **Saldo provisório** para ver o que falta. Confira **Dias
 **Passos**
 1. Em **Férias**, abra **Histórico**.
 2. Clique em **Acrescentar férias já tiradas**.
-3. Informe o primeiro dia, o último e o ciclo, e clique em **Acrescentar**.
+3. Informe o primeiro dia, o último e o período aquisitivo, e clique em **Acrescentar**.
 
-**Resultado esperado** — O período aparece no ciclo como usufruído e o **Livre para planejar** diminui.
+**Resultado esperado** — O período aparece no período aquisitivo como usufruído e o **Livre para planejar** diminui.
 
-Em **Histórico**, encontre o cartão **Férias achadas no histórico**. Escolha **De qual ciclo são?** e confirme. A sugestão pela data pode divergir do ciclo real. Se já houver o mesmo período no plano, a tela pode oferecer **Marcar esse período como usufruído**. Se as datas coincidirem só em parte, confira as alternativas. Para registrar um período manualmente, clique em **Acrescentar férias já tiradas**, informe o primeiro dia, o último e o ciclo e confirme com **Acrescentar**.
+Em **Histórico**, encontre o cartão **Férias achadas no histórico**. Escolha **De qual período aquisitivo são?** e confirme. A sugestão pela data pode divergir do período aquisitivo real. Se já houver o mesmo período no plano, a tela pode oferecer **Marcar esse período como usufruído**. Se as datas coincidirem só em parte, confira as alternativas. Para registrar um período manualmente, clique em **Acrescentar férias já tiradas**, informe o primeiro dia, o último e o período aquisitivo e confirme com **Acrescentar**.
 
 <a id="periodos-sobrepostos"></a>
 
@@ -507,7 +507,7 @@ Em **Histórico**, encontre o cartão **Férias achadas no histórico**. Escolha
 
 **Termos de busca** — férias duplicadas, período repetido, dias em comum, duas vezes, sobreposição, saldo provisório, mesmas datas em dois ciclos, férias registradas em dobro, datas de férias se cruzam, período encavalado com outro, cadastrei as mesmas férias de novo, dias contados em dobro nas férias, dois registros com as mesmas datas, férias aparecem repetidas no histórico, apagar registro de férias repetido, desfazer a confirmação de um período, um período está por cima do outro, registro de férias em duplicidade, datas coincidem entre dois ciclos, qual registro de férias vale.
 
-Abra **Histórico** e localize os ciclos e as datas citados no aviso. Dentro de um mesmo ciclo, os dias em comum contam uma vez. Se dois ciclos tiverem registros sobrepostos, os mesmos dias podem entrar nas duas contas e os saldos ficam provisórios. Confira no Populis qual registro vale. Na linha que precisar corrigir, use **Apagar** ou **Desfazer a confirmação**, conforme as opções que aparecem. Confira o aviso antes de confirmar.
+Abra **Histórico** e localize os períodos aquisitivos e as datas citados no aviso. Dentro de um mesmo período aquisitivo, os dias em comum contam uma vez. Se dois períodos aquisitivos tiverem registros sobrepostos, os mesmos dias podem entrar nas duas contas e os saldos ficam provisórios. Confira no Populis qual registro vale. Na linha que precisar corrigir, use **Apagar** ou **Desfazer a confirmação**, conforme as opções que aparecem. Confira o aviso antes de confirmar.
 
 <a id="calendario"></a>
 
@@ -516,14 +516,14 @@ Abra **Histórico** e localize os ciclos e as datas citados no aviso. Dentro de 
 **Termos de busca** — primeiro dia, último dia, dezembro janeiro, marcar no mês, cancelar, como marco cinco dias no cartinhas, marcar só cinco dias, digitar a quantidade de dias, onde escrevo quantos dias quero, não tem onde escrever os dias, campo quantidade de dias, informar o número de dias das férias, marcar 10 dias no calendário, como lanço minhas férias no calendário, onde escolho as datas das férias, marcar período, como escolher as datas das férias, selecionar os dias no calendário, férias começando num mês e terminando noutro, setas para passar o mês, cliquei no dia errado do calendário, recomeçar a seleção das datas, férias que viram o ano, sábado e domingo contam nas férias, feriado no meio das férias conta, onde clico para marcar período, não consigo marcar a data final, escolhi o início e não sei terminar, marcar férias de um mês para outro, as férias contam em dias corridos.
 
 **Passos**
-1. Em **Férias → Planejar**, escolha o **Ciclo de férias** no topo.
-2. Em **Escolha as datas**, informe o **Primeiro dia**. Clicar num dia do calendário também preenche esse campo.
-3. Em **Quantidade de dias**, digite o número, como `5`, `10` ou `15`, e confira o **Último dia** calculado e destacado no calendário.
-4. Clique em **Marcar estes dias** ou aperte **Enter**.
+1. Em **Férias → Planejar**, escolha o **Período concessivo** no topo.
+2. Em **Escolha as datas**, digite em **Quantidade de dias** quantos dias quer tirar, como `5`, `10` ou `15`.
+3. Clique em **Marcar** numa das melhores datas da lista, ou clique num dia do calendário para estudar outro início.
+4. Com o início escolhido no calendário, confira os dias destacados e clique em **Marcar estes dias**.
 
-**Resultado esperado** — O período aparece em **Períodos do ciclo** como **Planejado** e o **Livre para planejar** diminui. Se as datas forem recusadas, a tela mostra o motivo e, quando couber, **Concordo em dividir** ou **Vou vender N dias**.
+**Resultado esperado** — O período aparece em **Períodos de férias** como **Planejado** e o **Livre para planejar** diminui. Se as datas forem recusadas, a tela mostra o motivo e, quando couber, **Concordo em dividir** ou **Vou vender N dias**.
 
-O calendário mostra dois meses lado a lado, o mês e o seguinte; as setas ‹ › andam um mês. A quantidade vai de 1 a 30 dias corridos: fins de semana e feriados dentro do período contam. Se ela passar dos dias livres do ciclo, o Cartinhas avisa quantos você tem e não marca. Sem o primeiro dia, ele mostra as melhores datas de cada mês (veja **Não sei o primeiro dia. Como vejo as melhores datas?**). Também dá para marcar só pelo calendário: clique em **Marcar período**, depois no primeiro dia e no último. Use as setas para mudar de mês sem perder a primeira data. Para recomeçar, use **cancelar** ou **Esc**. Se aparecer um pedido de concordância para dividir as férias, procure **Concordo em dividir as férias deste ciclo** na seção **Direito, abono e fracionamento**. Quando as datas forem aceitas, o período aparece como **Planejado**. Fins de semana e feriados dentro do bloco contam como dias corridos.
+O calendário mostra dois meses lado a lado, o mês e o seguinte; as setas ‹ › andam um mês. A quantidade vai de 1 a 30 dias corridos: fins de semana e feriados dentro do período contam. Se ela passar dos dias livres do período aquisitivo, o Cartinhas avisa quantos você tem e não marca. Sem o primeiro dia, ele mostra as melhores datas de cada mês (veja **Não sei o primeiro dia. Como vejo as melhores datas?**). Também dá para marcar só pelo calendário: clique em **Marcar período**, depois no primeiro dia e no último. Use as setas para mudar de mês sem perder a primeira data. Para recomeçar, use **cancelar** ou **Esc**. Se aparecer um pedido de concordância para dividir as férias, procure **Concordo em dividir as férias deste período aquisitivo** na seção **Direito, abono e fracionamento**. Quando as datas forem aceitas, o período aparece como **Planejado**. Fins de semana e feriados dentro do bloco contam como dias corridos.
 
 <a id="apagar-periodo"></a>
 
@@ -534,29 +534,29 @@ O calendário mostra dois meses lado a lado, o mês e o seguinte; as setas ‹ �
 **Antes** — Período **aprovado** ou **lançado na tabela** tem registro no Populis ou no ponto. Confira lá antes de apagar e, se ele foi lançado, use primeiro **Desfazer o lançamento** em **Histórico**.
 
 **Passos**
-1. Em **Férias → Planejar**, escolha o **Ciclo de férias** no topo.
-2. No cartão do ciclo, em **Períodos do ciclo**, ache a linha com as datas.
+1. Em **Férias → Planejar**, escolha o **Período concessivo** no topo.
+2. No cartão do período aquisitivo, em **Períodos de férias**, ache a linha com as datas.
 3. Clique em **Apagar**.
 4. Clique em **Confirmar: apagar**.
 
-**Resultado esperado** — A linha sai de **Períodos do ciclo** e o **Livre para planejar** aumenta. Logo depois de marcar no calendário, **Desmarcar este período** faz o mesmo.
+**Resultado esperado** — A linha sai de **Períodos de férias** e o **Livre para planejar** aumenta. Logo depois de marcar no calendário, **Desmarcar este período** faz o mesmo.
 
-Só os períodos listados em **Períodos do ciclo** têm datas. Os números do cartão, como **Direito** e **Livre para planejar**, não são marcações e não se apagam por aqui.
+Só os períodos listados em **Períodos de férias** têm datas. Os números do cartão, como **Direito** e **Livre para planejar**, não são marcações e não se apagam por aqui.
 
 <a id="corrigir-direito"></a>
 
-### De onde vem o número do Direito do ciclo?
+### De onde vem o número do Direito do período aquisitivo?
 
 **Termos de busca** — de onde vem o direito, por que aparece 12 dias, direito calculado, direito errado, mudar o direito, corrigir os dias de direito, tenho menos dias de férias, direito de 12 dias, direito de 24 dias, faltas reduziram minhas férias, direito presumido, direito informado, alterar o total de dias do ciclo, o ciclo mostra 30 mas tenho menos, trocar dias de direito, dias de direito no cartão, consertar o total de férias.
 
 **Passos**
-1. Em **Férias → Planejar**, escolha o **Ciclo de férias** no topo.
-2. No cartão do ciclo, abra **Direito, abono e fracionamento**.
+1. Em **Férias → Planejar**, escolha o **Período concessivo** no topo.
+2. No cartão do período aquisitivo, abra **Direito, abono e fracionamento**.
 3. Leia a conta: quantas faltas de dia inteiro entraram e em que dias.
 
 **Resultado esperado** — Você vê o direito calculado e as faltas que o reduziram. Se uma falta estiver errada, corrija o dia na tabela do ponto: importe o relatório do mês de novo ou preencha o **Abono** do dia que foi justificado.
 
-**Direito** é o total de dias do ciclo, e não uma marcação no calendário. O Cartinhas calcula esse número pela CLT (art. 130), com as faltas do período aquisitivo nos relatórios do SRP: até 5 faltas, 30 dias; de 6 a 14, 24; de 15 a 23, 18; de 24 a 32, 12. Só conta como falta o dia útil inteiro, sem nenhuma batida, com falta no relatório e sem abono nem afastamento; atraso e saída antecipada não contam. Não há mais um campo para escolher o direito à mão.
+**Direito** é o total de dias do período aquisitivo, e não uma marcação no calendário. O Cartinhas calcula esse número pela CLT (art. 130), com as faltas do período aquisitivo nos relatórios do SRP: até 5 faltas, 30 dias; de 6 a 14, 24; de 15 a 23, 18; de 24 a 32, 12. Só conta como falta o dia útil inteiro, sem nenhuma batida, com falta no relatório e sem abono nem afastamento; atraso e saída antecipada não contam. Não há mais um campo para escolher o direito à mão.
 
 <a id="tirar-dias-marcados"></a>
 
@@ -566,7 +566,7 @@ Só os períodos listados em **Períodos do ciclo** têm datas. Os números do c
 
 **Escolhas** — Quero conferir meus dias livres → #numeros-ciclo; Quero entender o número do direito → #corrigir-direito; Quero apagar um período que tem datas → #apagar-periodo
 
-Depende de onde os dias aparecem. **Direito** é o total do ciclo e **Livre para planejar** são dias ainda sem datas: nenhum dos dois é uma marcação. Só a lista **Períodos do ciclo** tem períodos com datas, e só eles podem ser apagados. Confira os números do seu ciclo abaixo e escolha o que você quer fazer.
+Depende de onde os dias aparecem. **Direito** é o total do período aquisitivo e **Livre para planejar** são dias ainda sem datas: nenhum dos dois é uma marcação. Só a lista **Períodos de férias** tem períodos com datas, e só eles podem ser apagados. Confira os números das suas férias abaixo e escolha o que você quer fazer.
 
 <a id="cinco-dias"></a>
 
@@ -585,12 +585,12 @@ Você quer saber como marcar os dias no Cartinhas ou o que a regra permite? Esco
 **Termos de busca** — não sei o primeiro dia, melhores datas, quando é melhor tirar férias, sugestão de datas para as férias, qual o melhor mês para tirar férias, quero tirar 10 dias quando, mostrar as melhores datas, o sistema escolhe as datas, datas que rendem mais descanso, melhor período para 15 dias, onde vejo as melhores datas, quero digitar só a quantidade, quantos dias quero tirar e ele mostra, avisa que não tenho dias suficientes, quantidade maior que o saldo.
 
 **Passos**
-1. Em **Férias → Planejar**, escolha o **Ciclo de férias** no topo.
-2. Em **Quantidade de dias**, digite quantos dias quer tirar e deixe o **Primeiro dia** em branco.
-3. Veja a lista com a melhor data de cada mês do ciclo. A marcada como **a melhor** é a que rende mais descanso.
+1. Em **Férias → Planejar**, escolha o **Período concessivo** no topo.
+2. Em **Quantidade de dias**, digite quantos dias quer tirar.
+3. Veja a lista com a melhor data de cada mês do período aquisitivo. A marcada como **a melhor** é a que rende mais descanso.
 4. Clique em **Marcar** na linha escolhida.
 
-**Resultado esperado** — O período aparece em **Períodos do ciclo** como **Planejado**. Você pode marcar só uma parte, como 6 dias, e o resto em outra data. Com menos dias que o saldo, a lista aparece na hora e avisa que marcar divide as férias: o **Marcar** registra a sua concordância em dividir (CLT, art. 134 §1º). Se a quantidade passar dos dias livres, o Cartinhas avisa quantos você tem.
+**Resultado esperado** — O período aparece em **Períodos de férias** como **Planejado**. Você pode marcar só uma parte, como 6 dias, e o resto em outra data. Com menos dias que o saldo, a lista aparece na hora e avisa que marcar divide as férias: o **Marcar** registra a sua concordância em dividir (CLT, art. 134 §1º). Se a quantidade passar dos dias livres, o Cartinhas avisa quantos você tem.
 
 A lista usa a mesma conta das **Dicas mês a mês**: para cada mês, o período que começa nele e deixa mais dias seguidos fora, contando fins de semana e feriados colados. Em **O que pesa mais**, nas dicas, dá para trocar para mais dias úteis poupados. Com a quantidade digitada, clicar num dia do calendário mostra os dias a partir dele e diz se podem ser marcados; clique em outros dias para comparar. Ver a lista e clicar nos dias não grava nada nem apaga a quantidade; só o **Marcar** grava.
 
@@ -613,7 +613,7 @@ Pela CLT (art. 134 §3º) e pelo MANPES 19/1/8 (item 3.3.3.1), as férias não p
 2. Em **O que pesa mais**, escolha o critério.
 3. Revise a proposta antes de clicar em **Marcar estas**.
 
-Em **Planejar**, abra **Dicas mês a mês e melhor combinação**, abaixo do calendário. As dicas comparam opções para o ciclo e a duração escolhidos. Em **O que pesa mais**, escolha entre **mais dias seguidos fora** e **mais dias úteis poupados por dia de férias**. Descanso seguido inclui folgas e feriados grudados nas bordas. Dias úteis poupados são os que seriam de trabalho dentro do período. **Melhor combinação do ciclo** tenta distribuir os dias restantes. Revise a proposta antes de clicar em **Marcar estas**.
+Em **Planejar**, abra **Dicas mês a mês e melhor combinação**, abaixo do calendário. As dicas comparam opções para o período aquisitivo e a duração escolhidos. Em **O que pesa mais**, escolha entre **mais dias seguidos fora** e **mais dias úteis poupados por dia de férias**. Descanso seguido inclui folgas e feriados grudados nas bordas. Dias úteis poupados são os que seriam de trabalho dentro do período. **Melhor combinação** tenta distribuir os dias restantes. Revise a proposta antes de clicar em **Marcar estas**.
 
 <a id="fracionar"></a>
 
@@ -622,14 +622,14 @@ Em **Planejar**, abra **Dicas mês a mês e melhor combinação**, abaixo do cal
 **Termos de busca** — fracionar, fracionamento, 14 5, 12 dias, saldo restante, não cabe, posso partir as férias em pedaços, tirar férias em duas etapas, quebrar as férias em três partes, mínimo de dias de cada parte, intervalo entre um período e outro, quanto tempo esperar entre as férias, tirar quinze dias agora e quinze depois, o cartinhas recusou minha divisão, quantos pedaços posso tirar, vendi dias e quero dois períodos, tirar os trinta dias de uma vez, menor período de férias permitido, separar as férias em blocos, vinte dias entre os blocos.
 
 **Passos**
-1. Em **Férias → Planejar**, escolha o ciclo.
-2. Abra **Direito, abono e fracionamento** no cartão do ciclo.
-3. Marque **Concordo em dividir as férias deste ciclo**.
-4. Marque cada bloco com **Primeiro dia** e **Quantidade de dias**, ou com dois cliques no calendário.
+1. Em **Férias → Planejar**, escolha o período aquisitivo.
+2. Abra **Direito, abono e fracionamento** no cartão do período aquisitivo.
+3. Marque **Concordo em dividir as férias deste período aquisitivo**.
+4. Marque cada bloco pela **Quantidade de dias**, ou com dois cliques no calendário.
 
-**Resultado esperado** — Cada bloco aparece em **Períodos do ciclo**. Uma combinação que não fecha é recusada com o motivo.
+**Resultado esperado** — Cada bloco aparece em **Períodos de férias**. Uma combinação que não fecha é recusada com o motivo.
 
-Em **Planejar**, escolha o ciclo, abra **Direito, abono e fracionamento** e marque **Concordo em dividir as férias deste ciclo**. Na validação do Cartinhas, a divisão usa até três blocos, com um de pelo menos 14 dias, os demais de pelo menos 5 e **20 dias inteiros entre os blocos** (se um acaba em 13/01, o próximo pode começar a partir de 03/02). Com venda de dias confirmada em **Dias vendidos (abono)**, o máximo cai para **dois blocos**. Essas duas regras internas vêm do MANPES pelo cotejo do Copilot dos Correios e aparecem na tela como “a confirmar”. O restante tem de caber nas datas disponíveis. Para tirar todo o saldo de uma vez, escolha um único bloco, inclusive quando o seu direito é menor. Confira o motivo mostrado se uma opção for recusada.
+Em **Planejar**, escolha o período aquisitivo, abra **Direito, abono e fracionamento** e marque **Concordo em dividir as férias deste período aquisitivo**. Na validação do Cartinhas, a divisão usa até três blocos, com um de pelo menos 14 dias, os demais de pelo menos 5 e **20 dias inteiros entre os blocos** (se um acaba em 13/01, o próximo pode começar a partir de 03/02). Com venda de dias confirmada em **Dias vendidos (abono)**, o máximo cai para **dois blocos**. Essas duas regras internas vêm do MANPES pelo cotejo do Copilot dos Correios e aparecem na tela como “a confirmar”. O restante tem de caber nas datas disponíveis. Para tirar todo o saldo de uma vez, escolha um único bloco, inclusive quando o seu direito é menor. Confira o motivo mostrado se uma opção for recusada.
 
 <a id="aprovar"></a>
 
@@ -638,13 +638,13 @@ Em **Planejar**, escolha o ciclo, abra **Direito, abono e fracionamento** e marq
 **Termos de busca** — aprovado, confirmar férias, planejado, gestor, aprovação, soltar escala, meu chefe autorizou as férias, chefe liberou minhas férias e agora, botão aprovado no populis faz o quê, férias deferidas pela chefia, minhas férias foram homologadas, já saiu a autorização das férias, o período foi parar no histórico, informar que as datas foram aceitas, registrar que a chefia aprovou, supervisor confirmou as datas, férias liberadas o que faço agora, oficializar as datas no cartinhas, o populis aceitou meu período, passar o período para aprovado.
 
 **Passos**
-1. Em **Férias → Planejar**, escolha o ciclo.
-2. Em **Períodos do ciclo**, ache a linha do período.
+1. Em **Férias → Planejar**, escolha o período aquisitivo.
+2. Em **Períodos de férias**, ache a linha do período.
 3. Depois de conferir a aprovação no Populis, clique em **Aprovado no Populis**.
 
 **Resultado esperado** — O período vai para **Histórico** como aprovado. O banco de horas só muda quando você usar **Lançar na tabela**.
 
-Em **Planejar**, abra o ciclo correto e encontre a linha em **Períodos do ciclo**. Depois de conferir a aprovação das datas pelo gestor, clique em **Aprovado no Populis**. O registro vai para **Histórico** como aprovado. Para aplicar as férias ao banco de horas, use a ação separada **Lançar na tabela** em **Histórico**.
+Em **Planejar**, abra o período aquisitivo correto e encontre a linha em **Períodos de férias**. Depois de conferir a aprovação das datas pelo gestor, clique em **Aprovado no Populis**. O registro vai para **Histórico** como aprovado. Para aplicar as férias ao banco de horas, use a ação separada **Lançar na tabela** em **Histórico**.
 
 <a id="avisos-basicos"></a>
 
@@ -652,7 +652,7 @@ Em **Planejar**, abra o ciclo correto e encontre a linha em **Períodos do ciclo
 
 **Termos de busca** — agendar férias, 40 dias, aviso de férias, prazo correndo, vencimento, excepcional, com quanta antecedência peço férias, antecedência mínima para pedir férias, pedi férias em cima da hora, quarenta dias antes do início, férias daqui a um mês dá tempo, alerta de prazo no cartão do ciclo, não tenho tempo suficiente de antecedência, férias muito próximas o que fazer, quantos dias antes devo solicitar, marquei férias para semana que vem, falar com gestão de pessoas sobre prazo, período planejado com alerta de antecedência, férias marcadas com pouca antecedência, tarde demais para pedir férias.
 
-Na aba de férias, a faixa fixa no topo mostra a contagem do ciclo, e os cartões do ciclo e a lista de períodos mostram os avisos de prazo do aquisitivo ou concessivo e de antecedência para períodos planejados ou aprovados. O Cartinhas usa a referência administrativa de 40 dias como aviso, não como aprovação. Sem tempo suficiente, confira com o gestor ou Gestão de Pessoas. O aviso de férias de 30 dias e a contagem para o Populis são assuntos separados.
+Na aba de férias, a faixa fixa no topo mostra a contagem do período aquisitivo, e os cartões do período aquisitivo e a lista de períodos mostram os avisos de prazo do aquisitivo ou concessivo e de antecedência para períodos planejados ou aprovados. O Cartinhas usa a referência administrativa de 40 dias como aviso, não como aprovação. Sem tempo suficiente, confira com o gestor ou Gestão de Pessoas. O aviso de férias de 30 dias e a contagem para o Populis são assuntos separados.
 
 <a id="lancar"></a>
 
@@ -709,7 +709,7 @@ Em **Configurações e cópia**, use **Salvar cópia do plano** para gerar `cart
 
 **Termos de busca** — abono, abono pecuniário, vender férias, vender dez dias, dinheiro de férias, 1/3 dos dias, trocar dias de descanso por pagamento, receber em vez de descansar, converter férias em grana, quantos dias posso vender, vendi dias e sobraram quantos, onde informo os dias vendidos, abrir mão de dez dias de descanso, ficar com vinte dias e receber dez, pecúnia das férias, anotar que pretendo vender dias, prazo para pedir a venda de dias, os dois abonos são a mesma coisa, empresa paga dias que eu não tirar, receber dez dias em dinheiro.
 
-É converter parte dos dias de descanso em pagamento. Exemplo: com 30 dias de direito, converter 10 deixa 20 dias para descansar. Na aba, **Dias vendidos (abono)** informa os dias ao cálculo do ciclo, e o painel **Opções e direitos** do ciclo anota se você pretende vender e quantos dias. Confira no canal oficial se pode solicitar e até quando. O abono pecuniário é diferente do abono de horas no ponto e do adicional constitucional de um terço.
+É converter parte dos dias de descanso em pagamento. Exemplo: com 30 dias de direito, converter 10 deixa 20 dias para descansar. Na aba, **Dias vendidos (abono)** informa os dias ao cálculo do período aquisitivo, e o painel **Opções e direitos** do período aquisitivo anota se você pretende vender. A venda é de um terço do direito (10 dias para quem tem 30); vender menos depende de confirmação com a Gestão de Pessoas, e o Cartinhas não oferece. Confira no canal oficial se pode solicitar e até quando. O abono pecuniário é diferente do abono de horas no ponto e do adicional constitucional de um terço.
 
 <a id="contagem"></a>
 
@@ -717,7 +717,7 @@ Em **Configurações e cópia**, use **Salvar cópia do plano** para gerar `cart
 
 **Termos de busca** — contagem permanente, aviso mensal, cinco dias, 10 dias, Populis marca sozinho, falta quanto, quanto tempo tenho para escolher as férias, faixa no topo das férias, lembrete para marcar as férias, o aviso aparece todo dia, de onde vem esse prazo estimado, pelo cenário estimado o que é, informar a data limite do populis, programação automática está chegando, vão escolher as férias por mim, o lembrete das férias parou de aparecer, cartão de urgência nas férias, entenda o prazo deste ciclo, passou o prazo de escolher as férias, contador de dias das férias.
 
-É a faixa fixa no topo de **Programação de Férias**. Ela conta pelo **Prazo para escolher as férias** que você informa em **Configurações e cópia**, em **Datas do Populis, se você souber**. Sem essa data, mostra uma estimativa pelo prazo ordinário, com a frase “Pelo cenário estimado”. Abra **Entenda o prazo deste ciclo** para ver os detalhes. Os lembretes aparecem dentro do Cartinhas uma vez por mês e, nos últimos 30 dias, a cada 5 dias. Eles se atualizam na virada do dia e aparecem uma vez ao dia. Os cartões de urgência ficam abaixo da faixa e avisam quando o prazo passou, quando o saldo corre o risco de vencer ou quando a **Programação automática prevista** está chegando. Os avisos somem quando as férias do ciclo estão aprovadas, usufruídas ou vendidas.
+É a faixa fixa no topo de **Programação de Férias**. Ela conta pelo **Prazo para escolher as férias** que você informa em **Configurações e cópia**, em **Datas do Populis, se você souber**. Sem essa data, mostra uma estimativa pelo prazo ordinário, com a frase “Pelo cenário estimado”. Abra **Entenda o prazo destas férias** para ver os detalhes. Os lembretes aparecem dentro do Cartinhas uma vez por mês e, nos últimos 30 dias, a cada 5 dias. Eles se atualizam na virada do dia e aparecem uma vez ao dia. Os cartões de urgência ficam abaixo da faixa e avisam quando o prazo passou, quando o saldo corre o risco de vencer ou quando a **Programação automática prevista** está chegando. Os avisos somem quando as férias do período aquisitivo estão aprovadas, usufruídas ou vendidas.
 
 <a id="email-chefe"></a>
 
@@ -741,7 +741,7 @@ Clique em **Preparar e-mail para o chefe** abaixo da faixa. Em **Planejar**, voc
 
 **Termos de busca** — 13 salário, décimo terceiro, 50%, primeira parcela, antecipação, acerto, receber metade do décimo nas férias, pegar o 13º quando sair de férias, gratificação natalina nas férias, dinheiro do natal nas férias, quero o décimo junto das férias, o 13º vem menor em dezembro, posso pedir o 13º em dois períodos, cancelar o pedido do 13º, quanto vem do 13º nas férias, o cartinhas confirma meu pedido de 13º, metade do 13º antes de dezembro, marcar que quero o 13º, treze nas férias como funciona, até quando pedir o 13º.
 
-É pedir para receber durante as férias uma parte do 13º que será considerada no acerto do ano. As condições específicas para os Correios, incluindo datas, percentual e cancelamento, estão a confirmar no instrumento aplicável. O painel **Opções e direitos** do ciclo e o e-mail para o chefe anotam a preferência e o período; o Cartinhas aceita o 13º nas férias em um só período por ano. O Cartinhas não consulta a folha nem confirma um pedido.
+É pedir para receber durante as férias uma parte do 13º que será considerada no acerto do ano. As condições específicas para os Correios, incluindo datas, percentual e cancelamento, estão a confirmar no instrumento aplicável. O painel **Opções e direitos** do período aquisitivo e o e-mail para o chefe anotam a preferência e o período; o Cartinhas aceita o 13º nas férias em um só período por ano. O Cartinhas não consulta a folha nem confirma um pedido.
 
 <a id="adiantar"></a>
 
@@ -783,7 +783,7 @@ Regras em linguagem simples, com a fonte, o item e a vigência. Regra interna do
 
 **Vigência** — Em vigor. Texto conferido no Planalto em 07/12/2026.
 
-Depois de cada 12 meses de contrato, o direito é de 30 dias corridos com até 5 faltas, 24 dias com 6 a 14 faltas, 18 dias com 15 a 23 faltas e 12 dias com 24 a 32 faltas. As ausências que a lei considera justificadas (art. 131) não contam como falta. O Cartinhas calcula esse número sozinho: veja **De onde vem o número do Direito do ciclo?**.
+Depois de cada 12 meses de contrato, o direito é de 30 dias corridos com até 5 faltas, 24 dias com 6 a 14 faltas, 18 dias com 15 a 23 faltas e 12 dias com 24 a 32 faltas. As ausências que a lei considera justificadas (art. 131) não contam como falta. O Cartinhas calcula esse número sozinho: veja **De onde vem o número do Direito do período aquisitivo?**.
 
 <a id="norma-concessivo"></a>
 
@@ -797,7 +797,7 @@ Depois de cada 12 meses de contrato, o direito é de 30 dias corridos com até 5
 
 **Vigência** — Em vigor. Texto conferido no Planalto em 07/12/2026.
 
-As férias são concedidas por ato do empregador nos 12 meses seguintes à data em que o direito foi adquirido (o período concessivo). Se forem concedidas depois desse prazo, a remuneração correspondente é paga em dobro. O Cartinhas mostra esse prazo no cartão do ciclo; o registro oficial é o do Populis.
+As férias são concedidas por ato do empregador nos 12 meses seguintes à data em que o direito foi adquirido (o período concessivo). Se forem concedidas depois desse prazo, a remuneração correspondente é paga em dobro. O Cartinhas mostra esse prazo no cartão do período aquisitivo; o registro oficial é o do Populis.
 
 <a id="norma-fracionar"></a>
 
@@ -905,7 +905,7 @@ O adiantamento da primeira parcela do 13º é pago junto com as férias quando o
 
 **Vigência** — Ainda não está em vigor: a lei vale a partir de 01/01/2027 (art. 14). Texto conferido no Planalto em 07/12/2026.
 
-A partir de 01/01/2027, o empregado poderá gozar as férias logo depois do fim da licença-paternidade, se manifestar essa intenção pelo menos 30 dias antes da data esperada do parto ou da guarda judicial. Em parto antecipado, essa antecedência é dispensada. Até lá, vale a regra geral de concessão.
+A partir de 01/01/2027, o empregado poderá tirar as férias logo depois do fim da licença-paternidade, se manifestar essa intenção pelo menos 30 dias antes da data esperada do parto ou da guarda judicial. Em parto antecipado, essa antecedência é dispensada. Até lá, vale a regra geral de concessão.
 
 ## Normas do ponto
 

@@ -1,7 +1,7 @@
 # Versões do Cartinhas
 
 A versão em uso aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo
-`Cartinhas 2.5.2 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
+`Cartinhas 2.6.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
 
 ## Como o número funciona
 
@@ -18,8 +18,20 @@ formato próprio, que só muda quando o arquivo passa a guardar algo novo.
 
 ## Histórico
 
-### 2.5.2 — 07/12/2026
+### 2.6.0 — 07/12/2026
 
+- Termos da CLT e do MANPES: a tela, a Ajuda e o manual deixam de falar em "ciclo" e passam a usar **período
+  aquisitivo** e **período concessivo**. A lista de datas marcadas chama-se **Períodos de férias**.
+- O seletor do topo vira **Período concessivo**, com as datas e o aquisitivo a que se refere. Período já quitado sai da
+  escolha. O cartão diz o período concessivo, o aquisitivo e os dias de direito.
+- O calendário, as setas e as dicas ficam só nos meses do período concessivo escolhido. Depois de marcar, a tela
+  continua nesse período.
+- Venda de dias: o Cartinhas oferece só um terço do direito (CLT, art. 143). Vender menos depende de confirmação com a
+  Gestão de Pessoas.
+- O campo "Primeiro dia" saiu: digita-se só a quantidade, e o início vem da lista de melhores datas ou de um clique
+  no calendário. Clicar nos dias para estudar não apaga a quantidade nem marca nada.
+- Conserto: o e-mail para o chefe abre para o período que está na tela, com as escolhas de **Opções e direitos**.
+  Antes podia abrir para um período já quitado, com tudo em "a decidir".
 - Conserto: com a quantidade digitada, clicar nos dias do calendário para estudar as datas não apaga mais a quantidade
   nem marca um período pelo intervalo clicado. Cada clique troca o início, destaca os dias e diz se podem ser marcados.
 
