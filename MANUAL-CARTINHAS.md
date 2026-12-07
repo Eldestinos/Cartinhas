@@ -100,11 +100,11 @@ Guarde uma cópia de `cartinhas-dados.json` e, se já usar férias, salve també
 
 **Passos**
 1. Role a página até o fim.
-2. Leia o número no rodapé, no formato `Cartinhas 2.6.0 · 07/12/2026`.
+2. Leia o número no rodapé, no formato `Cartinhas 2.6.1 · 07/12/2026`.
 
 **Resultado esperado** — Você vê a versão e a data da edição aberta. O mesmo número aparece no fim da Ajuda.
 
-O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.6.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
+O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.6.1 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
 
 <a id="falta-botao"></a>
 
@@ -733,7 +733,7 @@ Em **Configurações e cópia**, use **Salvar cópia do plano** para gerar `cart
 
 **Resultado esperado** — O Cartinhas monta o assunto e o texto. Ele não envia nada.
 
-Clique em **Preparar e-mail para o chefe** abaixo da faixa. Em **Planejar**, você também pode usar **Preparar e-mail** na linha de um período para abrir a janela com aquele período já marcado. Na janela **Como você quer marcar suas férias?**, tique as opções e leia a explicação ao lado de cada uma. Se ainda estiver escolhendo as datas, gere um pedido de orientação sem selecionar períodos. **Gerar rascunho** monta o assunto e o texto, que você pode editar. Use **Copiar e-mail**, cole no seu e-mail, troque [Nome] pela sua assinatura, preencha o endereço do gestor e revise antes de enviar. Se mudar uma escolha depois de gerar, clique em **Gerar de novo** para atualizar o texto ou em **Manter o meu texto** se já fez o ajuste à mão. A aprovação das datas e o lançamento no ponto continuam em seus próprios passos.
+Clique em **Preparar e-mail para o chefe** abaixo da faixa. Em **Planejar**, você também pode usar **Preparar e-mail** na linha de um período para abrir a janela com aquele período já marcado. Na janela **Como você quer marcar suas férias?**, tique as opções e leia a explicação ao lado de cada uma. Se ainda estiver escolhendo as datas, gere um pedido de orientação sem selecionar períodos. **Gerar rascunho** monta o assunto e o texto em três blocos numerados (o período, o que você está pedindo, com SIM, NÃO ou A DECIDIR em cada item, e o que pede para confirmar), que você pode editar. Use **Copiar e-mail**, cole no seu e-mail, troque [Nome] pela sua assinatura, preencha o endereço do gestor e revise antes de enviar. Se mudar uma escolha depois de gerar, clique em **Gerar de novo** para atualizar o texto ou em **Manter o meu texto** se já fez o ajuste à mão. A aprovação das datas e o lançamento no ponto continuam em seus próprios passos.
 
 <a id="decimo"></a>
 

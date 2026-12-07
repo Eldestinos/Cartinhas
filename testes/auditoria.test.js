@@ -956,7 +956,7 @@ caso('Férias — e-mail','"Não solicitar antecipações" desliga o 13º e o ad
   campoCiclo(p,'2025-03-15','data-fc','abono','10');marca(p,'2027-01-04','2027-01-23');clica(p,'#fFaixaDet [data-fx="email"]');
   radioEm(p,'decimo','sim');radioEm(p,'adiant','sim');selEm(p,'parcelas','4');clica(p,'[data-fx="nao-antecipa-email"]');clica(p,'[data-fx="gerar"]');const c=corpo(p);
   const ok=/não solicito a antecipação da primeira parcela do 13º nas férias nem o adiantamento de férias/.test(c)&&/conversão de 10 dias em abono/.test(c)&&!/parcelas/.test(c)
-    &&/Gostaria de solicitar a programação de férias para 04\/01\/2027 a 23\/01\/2027, com 20 dias corridos de descanso/.test(c);
+    &&/- 04\/01\/2027 a 23\/01\/2027 \(20 dias corridos\)/.test(c)&&/1\. PERÍODO DE FÉRIAS/.test(c);
   return {ok,obs:c.replace(/\n+/g,' ⏎ ').slice(0,300)}});
 
 caso('Férias — e-mail','O que está "a decidir" não vira pedido: vira pedido de orientação, ou some do texto',()=>{const p=abre();comPlano(p);marca(p,'2027-01-04','2027-02-02');
@@ -1876,6 +1876,15 @@ caso('Férias — calendário','O título do calendário mostra só o mês da es
   const p=abre('2026-12-07');comPlano(p);const tit=()=>p.d.querySelector('#fMesCard .fmesnav b').textContent;const a=tit();clica(p,'#fMesProx');const b=tit();
   const css=/.fmesnav b{[^}]*width:190px;flex:none[^}]*white-space:nowrap/.test(BASE);
   return {ok:a==='Dezembro de 2026'&&b==='Janeiro de 2027'&&css,obs:`título: ${a} → ${b} · largura fixa no estilo: ${css}`}});
+
+caso('Férias — e-mail','O e-mail sai em blocos numerados, como a tela: 1. período (com aquisitivo e concessivo), 2. o que estou pedindo (um item por linha, com SIM, NÃO ou A DECIDIR), 3. o que peço confirmar',()=>{
+  const p=abre('2026-12-07');comPlano(p);concorda(p);marca(p,'2027-01-11','2027-01-18');clica(p,'#fFaixaDet [data-fx="email"]');
+  radioEm(p,'abono','sim');radioEm(p,'decimo','nao');radioEm(p,'adiant','sim');selEm(p,'parcelas','1');clica(p,'[data-fx="gerar"]');const c=corpo(p),L=c.split('\n');
+  const i1=L.indexOf('1. PERÍODO DE FÉRIAS'),i2=L.indexOf('2. O QUE ESTOU PEDINDO'),i3=L.indexOf('3. O QUE PEÇO CONFIRMAR');
+  const ok=L[0]==='Olá,'&&i1>0&&i2>i1&&i3>i2&&L[i1+1]==='- 11/01/2027 a 18/01/2027 (8 dias corridos)'&&/^Período aquisitivo: 15\/03\/2025 a 14\/03\/2026\. Período concessivo: 15\/03\/2026 a 14\/03\/2027\.$/.test(L[i2-2])
+    &&/^- Abono pecuniário \(venda de dias\): SIM\. Solicito a conversão de 10 dias/.test(L[i2+1])&&/^- 13º nas férias: NÃO\./.test(L[i2+2])&&/^- Adiantamento de férias: SIM, com devolução em 1 parcela, conforme a regra aplicável\.$/.test(L[i2+3])
+    &&/^- A disponibilidade das datas/.test(L[i3+1])&&L[L.length-1]==='[Nome]'&&!/\bciclo\b/i.test(c);
+  return {ok,obs:`blocos nas linhas ${i1}, ${i2}, ${i3} · período: ${L[i1+1]} · pedidos: ${L.slice(i2+1,i2+4).map(x=>x.slice(0,34)).join(' / ')}`}});
 
 // ---------- SAÍDA ----------
 (async()=>{
