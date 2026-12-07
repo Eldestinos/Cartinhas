@@ -1322,7 +1322,7 @@ caso('Férias — interface','O prazo fica visível nas três visões e os contr
 caso('Férias — interface','Preparar e-mail na linha marca só aquele período e fechar devolve o foco',()=>{const p=abre();comPlano(p);const k='2025-03-15';
   poePeriodo(p,k,{id:'pedido-a',ini:'2027-01-04',fim:'2027-01-17',estado:'planejado'});
   poePeriodo(p,k,{id:'pedido-b',ini:'2027-02-08',fim:'2027-02-23',estado:'planejado'});
-  const ciclo=p.d.getElementById('fFoco');ciclo.value=k;ciclo.dispatchEvent(new p.w.Event('change',{bubbles:true}));
+  const ciclo=p.d.getElementById('fFoco');ciclo.value=k;ciclo.dispatchEvent(new p.w.Event('change',{bubbles:true}));clica(p,'#fAba-historico');
   const sel='[data-pid="pedido-b"] [data-fx="email-periodo"]',botao=p.d.querySelector(sel);
   botao.focus();botao.click();const d=p.d.getElementById('fDialogo');
   const marcado=[...d.querySelectorAll('[data-fe="sel"]:checked')].map(x=>x.value).join(',');
@@ -1371,7 +1371,7 @@ caso('Férias — lançar','Lançar num mês que ainda não existe faz o mês ap
   const vals=[...p.d.getElementById('mesSel').options].map(o=>o.value),lancados=diaP(p,'2027-01-05').tipo==='ferias';
   return {ok:lancados&&vals.includes('2027-01')&&!vals.includes('+2027-01'),obs:`05/01/2027 lançado como férias: ${lancados} · opções da caixa Mês: ${vals.join(', ')}`}});
 caso('Férias — interface','Marcação recusada por falta da concordância: o aviso diz onde está o campo e a seção "Direito, abono e fracionamento" abre sozinha',()=>{const p=abre('2026-12-04');comPlano(p);
-  const det=()=>p.d.querySelector('#fPainel-planejar [data-ciclo]:not([hidden]) details[data-fdet^="direito-"]');
+  const det=()=>p.d.querySelector('#fPainel-historico .f-ciclos [data-ciclo]:not([hidden]) details[data-fdet^="direito-"]');
   const antes=det().open;marca(p,'2027-01-11','2027-01-30');const t=p.T('fMesCard');
   const aviso=/Marque a concordância em "Direito, abono e fracionamento"/.test(t),abriu=det().open,campo=!!det().querySelector('[data-fc="concorda"]');
   const fechaNaMao=(det().open=false,V(p).render(),!det().open);
@@ -1590,26 +1590,26 @@ caso('Férias — melhores datas','Digitar a quantidade e ver as melhores datas 
   for(const n of ['30','12','5','40','']){entDig(p,'fDigDias',n)}p.w.localStorage.setItem=ls;const igual=retratoDados(p)===antes;
   return {ok:igual&&gravou===0,obs:`dados iguais: ${igual} · gravações: ${gravou}`}});
 
-caso('Férias — calendário','O calendário mostra dois meses lado a lado, o mês e o seguinte, e o cartão do período aquisitivo vem depois dele; as setas andam um mês',()=>{
+caso('Férias — calendário','O calendário mostra dois meses lado a lado, o mês e o seguinte, e o cartão do período aquisitivo fica na aba Meus períodos, fora de Planejar; as setas andam um mês',()=>{
   const p=abre('2026-12-07');comPlano(p);const ms=()=>[...p.d.querySelectorAll('#fMesCard .f-mes h4')].map(h=>h.textContent).join(' | ');
-  const a=ms(),cal=p.d.getElementById('fMesCard'),ciclo=p.d.querySelector('#fPainel-planejar .f-ciclos [data-ciclo]');
-  const depois=!!ciclo&&!!(cal.compareDocumentPosition(ciclo)&p.w.Node.DOCUMENT_POSITION_FOLLOWING)&&!cal.contains(ciclo);
+  const a=ms(),cal=p.d.getElementById('fMesCard'),ciclo=p.d.querySelector('#fPainel-historico .f-ciclos [data-ciclo]');
+  const depois=!!ciclo&&!p.d.querySelector('#fPainel-planejar [data-ciclo]')&&!cal.contains(ciclo);
   clica(p,'#fMesProx');const b=ms();
   return {ok:a==='Dezembro de 2026 | Janeiro de 2027'&&b==='Janeiro de 2027 | Fevereiro de 2027'&&depois,obs:`ao abrir: ${a} · depois da seta: ${b} · período aquisitivo abaixo do calendário: ${depois}`}});
 
 caso('Férias — direito','O direito é calculado pelas faltas de dia inteiro no período aquisitivo (CLT, art. 130): 0 → 30, 6 → 24, 15 → 18, 24 → 12; não há mais seletor; o "informado" antigo gravado no plano não vale',()=>{
-  const dir=n=>{const p=abre('2026-12-07');if(n)p.importa(faltasSRP(n));comPlano(p);const c=p.d.querySelector('#fPainel-planejar [data-ciclo="2025-03-15"]');
+  const dir=n=>{const p=abre('2026-12-07');if(n)p.importa(faltasSRP(n));comPlano(p);const c=p.d.querySelector('#fPainel-historico .f-ciclos [data-ciclo="2025-03-15"]');
     return {d:(c&&c.querySelector('.fnums b')||{textContent:''}).textContent,sel:!!p.d.querySelector('[data-fc="direito"]'),txt:(c&&c.querySelector('.fdireito')||{textContent:''}).textContent,p}};
   const a=dir(0),b=dir(6),c=dir(15),d=dir(24);
   const x=dir(0);const f=x.p.w.cartinhasTeste.fer.estado();f.ciclos['2025-03-15']={direito:12,direitoInformado:true,abono:0,abonoInformado:false,periodos:[]};V(x.p).render();
-  const antigo=(x.p.d.querySelector('#fPainel-planejar [data-ciclo="2025-03-15"] .fnums b')||{textContent:''}).textContent;
+  const antigo=(x.p.d.querySelector('#fPainel-historico .f-ciclos [data-ciclo="2025-03-15"] .fnums b')||{textContent:''}).textContent;
   const ok=a.d==='30'&&b.d==='24'&&c.d==='18'&&d.d==='12'&&!a.sel&&/Nenhuma falta de dia inteiro/.test(a.txt)&&/6 faltas de dia inteiro/.test(b.txt)&&antigo==='30';
   return {ok,obs:`sem faltas: ${a.d} · 6: ${b.d} · 15: ${c.d} · 24: ${d.d} · seletor na tela: ${a.sel} · plano antigo com 12 "informado": ${antigo}`}});
 caso('Férias — direito','Só conta falta de dia inteiro sem justificativa: dia com batidas, abono do SRP, abono digitado e dia fora do período aquisitivo não reduzem o direito',()=>{
   const p=abre('2026-12-07');const linhas=faltasSRP(5).split('\n');
   linhas.push(L(19,1,'08:00 12:00','08:00','Falta 04:00;'),L(20,1,'','08:00','Lançamento: ABONO CHEFIA; Falta 08:00; Total 08:00;'),L(21,1,'','08:00','Falta 08:00;'),L(10,3,'','08:00','Falta 08:00;',2025),L(22,1,'','08:00','Falta 08:00;'));
   p.importa(linhas.join('\n'));p.mes('2026-01');p.edita('22/01','abono','8:00');comPlano(p);
-  const s=p.w.cartinhasTeste.fer.estado()&&(p.d.querySelector('#fPainel-planejar [data-ciclo="2025-03-15"] .fdireito')||{textContent:''}).textContent;
+  const s=p.w.cartinhasTeste.fer.estado()&&(p.d.querySelector('#fPainel-historico .f-ciclos [data-ciclo="2025-03-15"] .fdireito')||{textContent:''}).textContent;
   return {ok:/6 faltas de dia inteiro/.test(s)&&/Direito: 24 dias/.test(s),obs:s.slice(0,160)}});
 
 caso('Férias — melhores datas','Com 6 digitado, a "Dica para o mês" embaixo do calendário também é para 6 dias (não fica nos 30 do saldo inteiro) e muda a cada tecla; Marcar da dica grava os 6 dias e a concordância; limpando, volta aos 30',()=>{
@@ -1643,7 +1643,7 @@ caso('Férias — período concessivo','O seletor mostra o período concessivo c
   const p=abre('2026-12-07');comPlano(p,'2013-07-31');const f=p.w.cartinhasTeste.fer.estado();
   f.ciclos['2025-07-31']={direito:30,direitoInformado:false,abono:0,abonoInformado:false,concordaFracionar:false,historicoConfirmado:true,periodos:[{id:'x1',ini:'2026-09-21',fim:'2026-10-20',estado:'usufruido',origem:'digitado',confirmado:true}]};V(p).render();
   const ops=[...p.d.querySelectorAll('#fFoco option')].map(o=>o.textContent),rot=p.d.querySelector('label.fcampo:has(#fFoco)').firstChild.textContent;
-  const card=p.d.querySelector('#fPainel-planejar [data-ciclo]:not([hidden])'),h3=card.querySelector('h3').textContent,sub=card.querySelector('p.msg').textContent;
+  const card=p.d.querySelector('#fPainel-historico .f-ciclos [data-ciclo]:not([hidden])'),h3=card.querySelector('h3').textContent,sub=card.querySelector('p.msg').textContent;
   const meses=()=>[...p.d.querySelectorAll('#fMesCard .f-mes h4')].map(h=>h.textContent).join(' | ');const ini=meses(),voltar=p.d.getElementById('fMesAnt').disabled;
   let fim='';for(let i=0;i<20&&!p.d.getElementById('fMesProx').disabled;i++){clica(p,'#fMesProx');fim=meses()}
   entDig(p,'fDigDias','7');const lista=[...p.d.querySelectorAll('#fDigSug tr[data-mes]')].map(r=>r.dataset.mes),texto=p.T('ferias');
@@ -1656,7 +1656,7 @@ caso('Férias — período concessivo','Depois de marcar todos os dias, a tela c
   const depois=p.d.getElementById('fFoco').value,dia=!!p.d.querySelector('#fMesCard [data-d="2027-02-10"].p-planejado');
   return {ok:antes===depois&&dia,obs:`período aberto antes: ${antes} · depois de marcar 30 dias: ${depois} · dia marcado visível: ${dia}`}});
 caso('Férias — abono','Venda de dias só de um terço do direito: o seletor oferece nenhum ou 10 dias; marcar 20 oferece vender 10; marcar 25 não oferece vender 5',()=>{
-  const p=abre('2026-12-07');comPlano(p);const ops=[...p.d.querySelectorAll('#fPainel-planejar [data-ciclo]:not([hidden]) select[data-fc="abono"] option')].map(o=>o.textContent).join(' | ');
+  const p=abre('2026-12-07');comPlano(p);const ops=[...p.d.querySelectorAll('#fPainel-historico .f-ciclos [data-ciclo]:not([hidden]) select[data-fc="abono"] option')].map(o=>o.textContent).join(' | ');
   marca(p,'2027-01-11','2027-01-30');const b20=[...p.d.querySelectorAll('[data-fajuste]')].map(b=>b.textContent);
   const q=abre('2026-12-07');comPlano(q);marca(q,'2027-01-11','2027-02-04');const b25=[...q.d.querySelectorAll('[data-fajuste]')].map(b=>b.textContent);
   const ok=ops==='não informado | nenhum | 10 dias (um terço do direito)'&&b20.some(t=>/vender 10/.test(t))&&!b25.some(t=>/vender/.test(t))&&b25.some(t=>/dividir/.test(t));
@@ -1665,7 +1665,7 @@ caso('Férias — abono','Venda de dias só de um terço do direito: o seletor o
 caso('Férias — e-mail','O e-mail para o chefe abre para o período que está na tela e já traz as escolhas de Opções e direitos (vender, 13º nas férias, adiantamento), mesmo com outro período já quitado',()=>{
   const p=abre('2026-12-07');comPlano(p,'2013-07-31');const f=p.w.cartinhasTeste.fer.estado();
   f.ciclos['2025-07-31']={direito:30,abono:0,abonoInformado:false,concordaFracionar:false,historicoConfirmado:true,periodos:[{id:'x1',ini:'2026-09-21',fim:'2026-10-20',estado:'usufruido',origem:'digitado',confirmado:true}]};V(p).render();
-  const k=p.d.querySelector('#fPainel-planejar [data-ciclo]:not([hidden])').dataset.ciclo;
+  const k=p.d.querySelector('#fPainel-historico .f-ciclos [data-ciclo]:not([hidden])').dataset.ciclo;
   campoCiclo(p,k,'data-fo','abono.estado','pretendo');campoCiclo(p,k,'data-fo','decimo.escolha','ferias');campoCiclo(p,k,'data-fo','adiantamento.escolha','sim');
   const b=[...p.d.querySelectorAll('#ferias button')].find(x=>/Preparar e-mail para o chefe/.test(x.textContent));b.click();
   const E=p.w.cartinhasTeste.fer.email?p.w.cartinhasTeste.fer.email():null,marc=n=>{const r=[...p.d.querySelectorAll(`#fDialogoCorpo input[data-fe="${n}"]`)].find(x=>x.checked);return r?r.value:''};
@@ -1751,6 +1751,21 @@ caso('Ajuda guardada','A Ajuda foi recortada da página: não há botão, janela
   const pasta=require('path').join(require('path').dirname(require('path').resolve(ARQ)),'guardado','ajuda');let guard='sem a pasta guardado/ajuda ao lado',tem=true;
   if(fs.existsSync(require('path').join(require('path').dirname(require('path').resolve(ARQ)),'VERSOES.md'))){const faltam=['LEIA-ME.md','ajuda.js','ajuda.html','ajuda.css','ajuda-catalogo.json','ajuda.test.js','montar-ajuda.cjs'].filter(f=>!fs.existsSync(require('path').join(pasta,f)));tem=!faltam.length;guard=tem?'7 arquivos em guardado/ajuda':'faltam: '+faltam.join(', ')}
   return {ok:!naTela.length&&noCodigo===0&&!ponte&&tem,obs:`na tela: ${naTela.join(', ')||'nada'} · sobras do código da Ajuda na página: ${noCodigo} · recorte: ${guard}`}});
+
+caso('Férias — layout','Topo fixo e quatro abas na ordem da prévia aprovada; Configurações e cópia é botão no topo; cada bloco antigo continua na tela, no lugar novo',()=>{
+  const p=abre('2026-12-07');comPlano(p);const vis=id=>{const e=p.d.getElementById(id);return !!e&&!e.closest('[hidden]')},em=(sel,aba)=>{const e=p.d.querySelector(sel);return !!e&&!!e.closest('#fPainel-'+aba)};
+  const abas=[...p.d.querySelectorAll('.f-abas button')].map(b=>b.textContent.replace(/\s*\d+$/,'').trim()),cfg=p.d.querySelector('.f-topo #fAba-config'),resumo=p.T('fResumo');
+  const lugares={'Escolha as datas':em('#fMarcar','planejar'),'quantidade':em('#fDigDias','planejar'),'calendário':em('#fMesCard','planejar'),'Dica de Ouro':em('#fOuro','comparar'),'dicas mês a mês':em('#fDicas','comparar'),'melhor combinação':em('#fMelhor','comparar'),
+    'cartão do período':em('.f-ciclos [data-ciclo]','historico'),'venda e divisão':em('.f-ciclos select[data-fc="abono"]','historico')&&em('.f-ciclos input[data-fc="concorda"]','historico'),'histórico':em('#fUsAbrir','historico'),
+    'opções e direitos':em('[data-opc]','pedido')&&p.d.querySelector('#fPainel-pedido [data-opc]').open,'e-mail':!!p.d.querySelector('#fPainel-pedido [data-fx="email"]'),'cópia':em('#fCopia','config'),'prazo no topo, antes das abas':!!p.d.getElementById('fFaixa')&&!p.d.getElementById('fFaixa').closest('.f-painel')&&!!(p.d.getElementById('fFaixa').compareDocumentPosition(p.d.querySelector('.f-abas'))&p.w.Node.DOCUMENT_POSITION_FOLLOWING)};
+  const faltam=Object.entries(lugares).filter(([,v])=>!v).map(([k])=>k);
+  clica(p,'.f-resumo [data-faba="historico"]');const saldo=vis('fUsAbrir')&&!vis('fMesCard');clica(p,'#fAba-comparar');const comp=vis('fOuro')&&!vis('fMesCard');clica(p,'#fAba-pedido');const ped=vis('fPainel-pedido')&&!vis('fOuro');
+  const ok=abas.join('|')==='Planejar|Comparar datas|Meus períodos|Pedido à chefia'&&!!cfg&&/\d+ dias? livres?/.test(resumo)&&/planejados/.test(resumo)&&!faltam.length&&saldo&&comp&&ped;
+  return {ok,obs:`abas: ${abas.join(' | ')} · configurações no topo: ${!!cfg} · resumo: ${resumo.slice(0,70)} · fora do lugar: ${faltam.join(', ')||'nada'} · Ver saldo completo abre Meus períodos: ${saldo} · Comparar: ${comp} · Pedido: ${ped}`}});
+caso('Férias — layout','Marcar pela Dica de Ouro em Comparar datas volta a Planejar, com o calendário e a confirmação à vista',()=>{
+  const p=abre('2026-12-07');comPlano(p);clica(p,'#fAba-comparar');respOuro(p,'','tanto');clica(p,'#fOuroCalc');clica(p,'#fOuro [data-ouro="0"]');
+  const vis=id=>{const e=p.d.getElementById(id);return !!e&&!e.closest('[hidden]')},conf=p.d.querySelector('#fPainel-planejar .fnat-ok');
+  return {ok:vis('fMesCard')&&!vis('fOuro')&&!!conf&&planoDig(p).length>0,obs:`calendário à vista: ${vis('fMesCard')} · confirmação: ${conf?conf.textContent.replace(/\s+/g,' ').slice(0,60):'nenhuma'} · períodos marcados: ${planoDig(p).length}`}});
 
 // ---------- SAÍDA ----------
 (async()=>{

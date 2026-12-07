@@ -1,7 +1,7 @@
 # Versões do Cartinhas
 
 A versão em uso aparece no rodapé da página, por exemplo
-`Cartinhas 2.8.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
+`Cartinhas 3.0.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
 
 ## Como o número funciona
 
@@ -17,6 +17,16 @@ A versão do programa não é a versão do arquivo de dados. O `cartinhas-dados.
 formato próprio, que só muda quando o arquivo passa a guardar algo novo.
 
 ## Histórico
+
+### 3.0.0 — 07/12/2026
+
+- **Aba Férias reorganizada**, no layout aprovado: no topo, sempre à vista, o **Período concessivo**, o resumo do saldo
+  (dias livres, planejados, aprovados e já tirados, com **Ver saldo completo**) e a faixa do prazo. Abaixo, quatro abas:
+  **Planejar** (escolher as datas, quantidade de dias e calendário), **Comparar datas** (Dica de Ouro, dicas mês a mês e
+  melhor combinação), **Meus períodos** (o cartão completo do período e o histórico de férias) e **Pedido à chefia**
+  (opções e direitos e o e-mail para o chefe). **Configurações e cópia** virou um botão no topo.
+- Nada saiu: os cálculos, as regras e cada botão da tela antiga continuam, só mudaram de lugar. Marcar pela Dica de
+  Ouro ou pela melhor combinação volta a tela para **Planejar**, com o calendário e a confirmação.
 
 ### 2.8.0 — 07/12/2026
 
