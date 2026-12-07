@@ -100,11 +100,11 @@ Guarde uma cópia de `cartinhas-dados.json` e, se já usar férias, salve també
 
 **Passos**
 1. Role a página até o fim.
-2. Leia o número no rodapé, no formato `Cartinhas 2.6.2 · 07/12/2026`.
+2. Leia o número no rodapé, no formato `Cartinhas 2.7.0 · 07/12/2026`.
 
 **Resultado esperado** — Você vê a versão e a data da edição aberta. O mesmo número aparece no fim da Ajuda.
 
-O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.6.2 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
+O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.7.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
 
 <a id="falta-botao"></a>
 
@@ -593,6 +593,22 @@ Você quer saber como marcar os dias no Cartinhas ou o que a regra permite? Esco
 **Resultado esperado** — O período aparece em **Períodos de férias** como **Planejado**. Você pode marcar só uma parte, como 6 dias, e o resto em outra data. Com menos dias que o saldo, a lista aparece na hora e avisa que marcar divide as férias: o **Marcar** registra a sua concordância em dividir (CLT, art. 134 §1º). Se a quantidade passar dos dias livres, o Cartinhas avisa quantos você tem.
 
 A lista usa a mesma conta das **Dicas mês a mês**: para cada mês, o período que começa nele e deixa mais dias seguidos fora, contando fins de semana e feriados colados. Em **O que pesa mais**, nas dicas, dá para trocar para mais dias úteis poupados. Com a quantidade digitada, clicar num dia do calendário mostra os dias a partir dele e diz se podem ser marcados; clique em outros dias para comparar. Ver a lista e clicar nos dias não grava nada nem apaga a quantidade; só o **Marcar** grava.
+
+<a id="dica-de-ouro"></a>
+
+### O que é a Dica de Ouro?
+
+**Termos de busca** — dica de ouro, melhor combinação de férias, como aproveitar melhor as férias, ficar mais dias fora, emendar feriado com férias, vale a pena vender dez dias, dividir em dois ou três períodos qual rende mais, comparar vender ou não vender, quantos dias fico fora, melhor jeito de tirar 30 dias, combinação que rende mais, motor de combinações, todas as possibilidades de férias, usar menos dias e descansar mais.
+
+**Passos**
+1. Em **Férias → Planejar**, escolha o **Período concessivo** no topo.
+2. No card **Dica de Ouro**, clique em **Calcular a Dica de Ouro**.
+3. Leia o destaque e compare os cenários na tabela.
+4. Se quiser, clique em **Marcar estas datas** ou em **Marcar** na linha de outro cenário.
+
+**Resultado esperado** — O card mostra o cenário que rende mais dias fora por dia de férias, com as datas de cada período, e a tabela com todos os cenários. Calcular não grava nada. Marcar cria os períodos como **Planejado**, registra a concordância em dividir quando há mais de um período e, no cenário de venda, os dias vendidos.
+
+O Cartinhas testa todas as combinações dos dias que você tem a tirar: de uma vez, em dois ou em três períodos, sem vender dias e vendendo um terço do direito. Para cada cenário, acha as datas que deixam você mais tempo fora, respeitando o dia de início, o mínimo de 14 e de 5 dias e o intervalo entre os períodos. "Dias fora" soma os dias de férias com os fins de semana e feriados colados antes e depois; o que fica entre dois períodos conta uma vez só. A dica de ouro é o cenário com mais dias fora para cada dia de férias. Com venda de dias, o máximo é de dois períodos, e o cenário só aparece se o prazo do pedido ainda não passou. Vender dias troca descanso por dinheiro: a comparação é só de tempo fora.
 
 <a id="iniciar-ferias-dia"></a>
 

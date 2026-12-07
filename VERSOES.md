@@ -1,7 +1,7 @@
 # Versões do Cartinhas
 
 A versão em uso aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo
-`Cartinhas 2.6.2 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
+`Cartinhas 2.7.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
 
 ## Como o número funciona
 
@@ -17,6 +17,13 @@ A versão do programa não é a versão do arquivo de dados. O `cartinhas-dados.
 formato próprio, que só muda quando o arquivo passa a guardar algo novo.
 
 ## Histórico
+
+### 2.7.0 — 07/12/2026
+
+- **Dica de Ouro**, card novo na aba Planejar: testa todas as combinações dos dias a tirar (de uma vez, em dois ou em três
+  períodos, sem vender dias e vendendo um terço) e destaca a que rende mais dias fora por dia de férias, com a tabela de
+  todos os cenários e um botão para marcar as datas. Calcular não grava nada.
+- Manual: ficha nova **O que é a Dica de Ouro?** (73 fichas).
 
 ### 2.6.2 — 07/12/2026
 
