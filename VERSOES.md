@@ -1,7 +1,7 @@
 # Versões do Cartinhas
 
 A versão em uso aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo
-`Cartinhas 2.5.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
+`Cartinhas 2.5.1 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
 
 ## Como o número funciona
 
@@ -17,6 +17,14 @@ A versão do programa não é a versão do arquivo de dados. O `cartinhas-dados.
 formato próprio, que só muda quando o arquivo passa a guardar algo novo.
 
 ## Histórico
+
+### 2.5.1 — 07/12/2026
+
+- Conserto nas melhores datas: digitar menos dias que o saldo (por exemplo, 6) mostra a lista na hora. Antes ela
+  exigia concordar em dividir primeiro e parecia travada em 30. O **Marcar** registra a concordância junto, e o resto
+  dos dias fica livre para marcar depois.
+- A **Dica para o mês**, embaixo do calendário, e a tabela **Dicas mês a mês** passam a usar a quantidade digitada.
+  Antes ficavam nos 30 dias do saldo inteiro.
 
 ### 2.5.0 — 07/12/2026
 

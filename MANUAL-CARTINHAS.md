@@ -100,11 +100,11 @@ Guarde uma cópia de `cartinhas-dados.json` e, se já usar férias, salve també
 
 **Passos**
 1. Role a página até o fim.
-2. Leia o número no rodapé, no formato `Cartinhas 2.5.0 · 07/12/2026`.
+2. Leia o número no rodapé, no formato `Cartinhas 2.5.1 · 07/12/2026`.
 
 **Resultado esperado** — Você vê a versão e a data da edição aberta. O mesmo número aparece no fim da Ajuda.
 
-O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.5.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
+O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.5.1 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
 
 <a id="falta-botao"></a>
 
@@ -590,7 +590,7 @@ Você quer saber como marcar os dias no Cartinhas ou o que a regra permite? Esco
 3. Veja a lista com a melhor data de cada mês do ciclo. A marcada como **a melhor** é a que rende mais descanso.
 4. Clique em **Marcar** na linha escolhida.
 
-**Resultado esperado** — O período aparece em **Períodos do ciclo** como **Planejado**. Se a quantidade for menor que o saldo e faltar a concordância para dividir, a lista mostra o botão **Concordo em dividir as férias deste ciclo**. Se ela passar dos dias livres, o Cartinhas avisa quantos você tem.
+**Resultado esperado** — O período aparece em **Períodos do ciclo** como **Planejado**. Você pode marcar só uma parte, como 6 dias, e o resto em outra data. Com menos dias que o saldo, a lista aparece na hora e avisa que marcar divide as férias: o **Marcar** registra a sua concordância em dividir (CLT, art. 134 §1º). Se a quantidade passar dos dias livres, o Cartinhas avisa quantos você tem.
 
 A lista usa a mesma conta das **Dicas mês a mês**: para cada mês, o período que começa nele e deixa mais dias seguidos fora, contando fins de semana e feriados colados. Em **O que pesa mais**, nas dicas, dá para trocar para mais dias úteis poupados. Ver a lista não grava nada; só o **Marcar** grava.
 

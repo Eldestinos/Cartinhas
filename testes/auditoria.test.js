@@ -1760,20 +1760,22 @@ caso('Férias — marcação','Marcar digitando: os dias digitados ficam destaca
   return {ok:dig==='11,12,13,14,15'&&sug===0&&volta===antes,obs:`dica antes: ${antes} dias · digitados: ${dig} · dica com os dígitos: ${sug} · dica depois de limpar: ${volta}`}});
 
 // ---------- MELHORES DATAS PELA QUANTIDADE (07/12/2026): sem primeiro dia, o Cartinhas procura as datas ----------
+const fDiasT=x=>Math.round((new Date(x.fim+'T12:00')-new Date(x.ini+'T12:00'))/864e5)+1;
 const entDig=(p,id,v)=>{const i=p.d.getElementById(id);i.value=v;i.dispatchEvent(new p.w.Event('input',{bubbles:true}))};
 const planoDig=p=>Object.values(p.w.cartinhasTeste.fer.estado().ciclos).flatMap(c=>c.periodos||[]).map(x=>x.ini+'..'+x.fim+':'+x.estado);
 caso('Férias — melhores datas','Só a quantidade (30), sem primeiro dia: aparece a melhor data de cada mês do ciclo, uma marcada como "a melhor"; Marcar grava aquele período pelas regras de sempre e limpa os campos',()=>{
   const p=abre('2026-12-07');comPlano(p);entDig(p,'fDigDias','30');
   const linhas=[...p.d.querySelectorAll('#fDigSug tr[data-mes]')],melhor=linhas.filter(r=>/a melhor/.test(r.textContent));
-  const txt=p.T('fDigFim'),b=melhor[0]&&melhor[0].querySelector('[data-marcadig]'),alvo=b&&b.dataset.marcadig.replace('|','..');b&&b.click();
+  const txt=p.T('fDigFim'),b=melhor[0]&&melhor[0].querySelector('[data-marcadig]'),alvo=b&&b.dataset.marcadig.split('|').slice(0,2).join('..');b&&b.click();
   const marcou=!!alvo&&planoDig(p).includes(alvo+':planejado'),limpo=p.d.getElementById('fDigDias').value==='';
   return {ok:/Não sabe o primeiro dia\?/.test(txt)&&linhas.length>=3&&melhor.length===1&&marcou&&limpo,obs:`${linhas.length} meses com data · a melhor: ${alvo} · marcou: ${marcou} · campos limpos: ${limpo}`}});
-caso('Férias — melhores datas','Quantidade menor que o saldo sem a concordância: nenhum mês serve e o aviso oferece concordar em dividir; concordando, a lista aparece e Marcar grava os 5 dias',()=>{
-  const p=abre('2026-12-07');comPlano(p);entDig(p,'fDigDias','5');const aviso=p.T('fDigSug'),bt=p.d.querySelector('#fDigSug [data-fdividir]');
-  bt&&bt.click();entDig(p,'fDigDias','5');const linhas=[...p.d.querySelectorAll('#fDigSug tr[data-mes]')];
-  const b=linhas[0]&&linhas[0].querySelector('[data-marcadig]'),alvo=b&&b.dataset.marcadig.replace('|','..');b&&b.click();
-  const ok=/Nenhum mês serve para 5 dias/.test(aviso)&&/Para tirar 5 dos 30 dias livres, é preciso dividir/.test(aviso)&&!!bt&&linhas.length>=3&&!!alvo&&planoDig(p).includes(alvo+':planejado');
-  return {ok,obs:`aviso: ${aviso.slice(0,90)}… · botão de concordar: ${!!bt} · depois: ${linhas.length} meses · marcou ${alvo}`}});
+caso('Férias — melhores datas','Quantidade menor que o saldo (6), sem concordância: a lista aparece direto, avisando que marcar divide as férias; Marcar registra a concordância e grava os 6 dias; nada é gravado antes',()=>{
+  const p=abre('2026-12-07');comPlano(p);const antes=retratoDados(p);entDig(p,'fDigDias','6');const nota=p.T('fDigSug'),linhas=[...p.d.querySelectorAll('#fDigSug tr[data-mes]')];
+  const igual=retratoDados(p)===antes,semConc=!cicloDe(p,'2025-03-15').concordaFracionar;
+  const b=linhas[0]&&linhas[0].querySelector('[data-marcadig]'),alvo=b&&b.dataset.marcadig.split('|').slice(0,2).join('..');b&&b.click();
+  const c=cicloDe(p,'2025-03-15');
+  const ok=/ao clicar em Marcar, você concorda em dividir/.test(nota)&&linhas.length>=3&&igual&&semConc&&!!alvo&&c.concordaFracionar===true&&planoDig(p).includes(alvo+':planejado');
+  return {ok,obs:`${linhas.length} meses na lista · nada gravado antes: ${igual} · marcou ${alvo} · concordância registrada: ${c.concordaFracionar}`}});
 caso('Férias — melhores datas','Quantidade maior que os dias livres avisa quantos há e não deixa marcar, com ou sem primeiro dia; com direito de 12 dias, 20 dias é demais',()=>{
   const p=abre('2026-12-07');comPlano(p);clica(p,'[data-fdividir]')||0;entDig(p,'fDigIni','2027-01-11');entDig(p,'fDigDias','5');clica(p,'#fDigMarcar');
   entDig(p,'fDigIni','');entDig(p,'fDigDias','26');const sem=p.T('fDigFim'),lista=p.d.querySelectorAll('#fDigSug tr').length;
@@ -1807,6 +1809,19 @@ caso('Férias — direito','Só conta falta de dia inteiro sem justificativa: di
   p.importa(linhas.join('\n'));p.mes('2026-01');p.edita('22/01','abono','8:00');comPlano(p);
   const s=p.w.cartinhasTeste.fer.estado()&&(p.d.querySelector('#fPainel-planejar [data-ciclo="2025-03-15"] .fdireito')||{textContent:''}).textContent;
   return {ok:/6 faltas de dia inteiro/.test(s)&&/Direito: 24 dias/.test(s),obs:s.slice(0,160)}});
+
+caso('Férias — melhores datas','Com 6 digitado, a "Dica para o mês" embaixo do calendário também é para 6 dias (não fica nos 30 do saldo inteiro) e muda a cada tecla; Marcar da dica grava os 6 dias e a concordância; limpando, volta aos 30',()=>{
+  const p=abre('2026-12-07');comPlano(p);const tit=()=>(p.d.querySelector('#fDicaMesBox h4')||{textContent:''}).textContent,ops=()=>[...p.d.querySelectorAll('#fDicaMesBox .fop')].map(o=>o.textContent.replace(/\s+/g,' '));
+  const antes=tit();entDig(p,'fDigDias','6');const seis=tit(),o6=ops();entDig(p,'fDigDias','14');const quatorze=tit();entDig(p,'fDigDias','');const volta=tit();
+  entDig(p,'fDigDias','6');const b=p.d.querySelector('#fDicaMesBox [data-marcasug="0"]');b&&b.click();const c=cicloDe(p,'2025-03-15'),per=(c.periodos||[])[0];
+  const ok=/30 dias/.test(antes)&&/— 6 dias/.test(seis)&&o6.length>=1&&o6.every(x=>/· 6 dias ·/.test(x))&&/— 14 dias/.test(quatorze)&&/30 dias/.test(volta)&&!!per&&fDiasT(per)===6&&c.concordaFracionar===true;
+  return {ok,obs:`antes: ${antes} · com 6: ${seis} (${o6.length} opções) · com 14: ${quatorze} · limpo: ${volta} · marcou: ${per&&per.ini+' a '+per.fim} · concordância: ${c.concordaFracionar}`}});
+
+caso('Férias — melhores datas','Com 6 digitado, a tabela "Dicas mês a mês" também usa 6 dias, mesmo sem a concordância, e avisa de onde veio o número; limpando o campo, volta ao saldo inteiro',()=>{
+  const p=abre('2026-12-07');comPlano(p);const per=()=>[...p.d.querySelectorAll('#fDicas tr[data-ini]')].map(r=>{const m=/(\d{2})\/(\d{2})\/(\d{4}) a (\d{2})\/(\d{2})\/(\d{4})/.exec(r.textContent);return fDiasT({ini:m[3]+'-'+m[2]+'-'+m[1],fim:m[6]+'-'+m[5]+'-'+m[4]})});
+  const antes=per();entDig(p,'fDigDias','6');const seis=per(),nota=p.T('fDicas'),sel=p.d.getElementById('fDicaDur').value;entDig(p,'fDigDias','');const volta=per();
+  const ok=antes.length>=1&&antes.every(x=>x===30)&&seis.length>=3&&seis.every(x=>x===6)&&/Usando os 6 dias que você digitou/.test(nota)&&sel==='6'&&volta.every(x=>x===30);
+  return {ok,obs:`antes: ${antes.join(',')} dias · com 6: ${seis.join(',')} · seletor: ${sel} · limpo: ${volta.join(',')}`}});
 
 // ---------- SAÍDA ----------
 (async()=>{
