@@ -1740,6 +1740,12 @@ caso('Ponto','Tab ou Enter depois da Saída vai para o Abono, sem parar no botã
   const ab=p.linha('04/11').querySelector('input.ab'),cs=[...p.d.querySelectorAll('#tb input,#tb select,#tb button')],antes=cs[cs.indexOf(ab)-1];
   return {ok:noAbono&&temVoltar&&!!antes&&antes.matches('button[data-undo]')&&p.campos('04/11').join('|')==='08:00|12:00|13:00|17:35',obs:`foco depois do Tab: ${a&&(a.getAttribute('aria-label')||a.textContent)} · botão voltar na linha: ${temVoltar} · antes do Abono vem: ${antes&&antes.textContent}`}});
 
+caso('Férias — marcação','Marcar digitando: os dias digitados ficam destacados e a dica do mês sai de cena enquanto eles valem; limpando a quantidade, a dica volta',()=>{
+  const p=abre('2026-12-07');comPlano(p);digita(p,'fDigIni','2027-01-11');const antes=p.d.querySelectorAll('#fMesCard .fsug').length;
+  digita(p,'fDigDias','5');const dig=[...p.d.querySelectorAll('#fMesCard .fdig')].map(b=>b.dataset.d.slice(8)).join(','),sug=p.d.querySelectorAll('#fMesCard .fsug').length;
+  digita(p,'fDigDias','');const volta=p.d.querySelectorAll('#fMesCard .fsug').length;
+  return {ok:dig==='11,12,13,14,15'&&sug===0&&volta===antes,obs:`dica antes: ${antes} dias · digitados: ${dig} · dica com os dígitos: ${sug} · dica depois de limpar: ${volta}`}});
+
 // ---------- SAÍDA ----------
 (async()=>{
 for(const {id,grupo,nome,fn} of CASOS){
