@@ -100,11 +100,11 @@ Guarde uma cópia de `cartinhas-dados.json` e, se já usar férias, salve també
 
 **Passos**
 1. Role a página até o fim.
-2. Leia o número no rodapé, no formato `Cartinhas 2.6.1 · 07/12/2026`.
+2. Leia o número no rodapé, no formato `Cartinhas 2.6.2 · 07/12/2026`.
 
 **Resultado esperado** — Você vê a versão e a data da edição aberta. O mesmo número aparece no fim da Ajuda.
 
-O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.6.1 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
+O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.6.2 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
 
 <a id="falta-botao"></a>
 
@@ -536,10 +536,10 @@ O calendário mostra dois meses lado a lado, o mês e o seguinte; as setas ‹ �
 **Passos**
 1. Em **Férias → Planejar**, escolha o **Período concessivo** no topo.
 2. No cartão do período aquisitivo, em **Períodos de férias**, ache a linha com as datas.
-3. Clique em **Apagar**.
-4. Clique em **Confirmar: apagar**.
+3. Clique em **Apagar**. Uma programação (planejado) sai na hora.
+4. Se o período for aprovado ou usufruído, clique também em **Confirmar: apagar**.
 
-**Resultado esperado** — A linha sai de **Períodos de férias** e o **Livre para planejar** aumenta. Logo depois de marcar no calendário, **Desmarcar este período** faz o mesmo.
+**Resultado esperado** — A linha sai de **Períodos de férias** e o **Livre para planejar** aumenta. Logo depois de marcar no calendário, **Desmarcar este período** faz o mesmo. Em **Histórico**, as programações também aparecem, com **Apagar** em cada uma e **Limpar as programações**, que apaga de uma vez só o que está planejado.
 
 Só os períodos listados em **Períodos de férias** têm datas. Os números do cartão, como **Direito** e **Livre para planejar**, não são marcações e não se apagam por aqui.
 

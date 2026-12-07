@@ -1886,6 +1886,21 @@ caso('Férias — e-mail','O e-mail sai em blocos numerados, como a tela: 1. per
     &&/^- A disponibilidade das datas/.test(L[i3+1])&&L[L.length-1]==='[Nome]'&&!/\bciclo\b/i.test(c);
   return {ok,obs:`blocos nas linhas ${i1}, ${i2}, ${i3} · período: ${L[i1+1]} · pedidos: ${L.slice(i2+1,i2+4).map(x=>x.slice(0,34)).join(' / ')}`}});
 
+caso('Férias — histórico','O Histórico mostra também as programações (planejado), com Apagar em cada uma; apagar por lá tira o período do plano',()=>{
+  const p=abre('2026-12-07');comPlano(p);concorda(p);marca(p,'2027-01-11','2027-01-18');marca(p,'2027-02-08','2027-02-21');
+  const linhas=()=>[...p.d.querySelectorAll('#fPainel-historico tr[data-pid]')].map(r=>r.textContent.replace(/\s+/g,' ').slice(0,40));const antes=linhas();
+  const r=p.d.querySelector('#fPainel-historico tr[data-pid]');r.querySelector('[data-pa="apagar"]').click();
+  const depois=linhas(),plano=planoDig(p);
+  return {ok:antes.length===2&&antes.every(x=>/planejado/.test(x))&&depois.length===1&&plano.length===1&&plano[0].startsWith('2027-02-08'),obs:`antes: ${antes.join(' | ')} · depois de apagar a primeira: ${depois.join(' | ')}`}});
+caso('Férias — histórico','"Limpar as programações" pede confirmação e apaga só os planejados: o período aprovado fica; Cancelar não apaga nada',()=>{
+  const p=abre('2026-12-07');comPlano(p);concorda(p);marca(p,'2027-01-11','2027-01-18');marca(p,'2027-02-08','2027-02-21');
+  poePeriodo(p,'2025-03-15',{ini:'2026-12-14',fim:'2026-12-18',estado:'aprovado'});V(p).render();
+  const bt=()=>p.d.querySelector('#fPainel-historico [data-flimpa]');bt().click();const pede=bt().textContent,n1=planoDig(p).length;
+  p.d.querySelector('#fPainel-historico [data-flimpa-nao]').click();const n2=planoDig(p).length,voltou=bt().textContent;
+  bt().click();bt().click();const fim=planoDig(p),some=!p.d.querySelector('#fPainel-historico [data-flimpa]');
+  const ok=/Confirmar: apagar 2 programações/.test(pede)&&n1===3&&n2===3&&voltou==='Limpar as programações'&&fim.length===1&&/aprovado/.test(fim[0])&&some;
+  return {ok,obs:`pedido de confirmação: ${pede} · depois de cancelar: ${n2} períodos · depois de limpar: ${fim.join(', ')} · botão some sem programações: ${some}`}});
+
 // ---------- SAÍDA ----------
 (async()=>{
 for(const {id,grupo,nome,fn} of CASOS){
