@@ -236,7 +236,7 @@ Em **Ponto**, clique na barra ou no número do dia em **Saldo por dia**. As barr
 
 **Resultado esperado** — O crédito ou o débito do dia e o saldo do mês são recalculados. A linha mostra **SRP** com as batidas originais e o botão **voltar**.
 
-Na tabela com o nome do mês, localize o dia e edite os campos de **Marcações**. Você pode chegar à linha pelo gráfico com **Ver na tabela**. Por exemplo, `932` vira `09:32`, `0032` vira `00:32` e `8` vira `08:00`. Se você só marcou entrada e saída, deixe os campos do almoço vazios. Saia do campo para gravar a edição. Em uma linha alterada, **SRP** mostra as batidas originais e **voltar** as recupera localmente.
+Na tabela com o nome do mês, localize o dia e edite os campos de **Marcações**. Você pode chegar à linha pelo gráfico com **Ver na tabela**. Por exemplo, `932` vira `09:32`, `0032` vira `00:32` e `8` vira `08:00`. Cada hora fica no campo em que você digitou: a saída para o almoço fica em **Saída para o almoço**, mesmo antes da volta. Num dia de 6 horas corridas, as duas batidas ficam nos dois primeiros campos, entrada e saída. Saia do campo para gravar a edição. Em uma linha alterada, **SRP** mostra as batidas originais e **voltar** as recupera localmente.
 
 <a id="batida-faltando"></a>
 
