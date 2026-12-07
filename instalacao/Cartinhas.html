@@ -213,13 +213,15 @@ button.fcol:hover{border-color:var(--b)}button.fcol[disabled]{cursor:default}
 .femail textarea{min-height:280px;font:15px/1.55 Inter,system-ui,sans-serif}.femail #fEmAssunto{width:100%}
 #secFerias{padding-top:17px}
 .f-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
-.f-abas{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:10px 0 14px}
+.f-abas{display:flex;gap:6px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px;margin:12px 0 14px}
+.f-ok{flex-basis:100%;margin:0;color:light-dark(#0a7a3d,#7fd3a0);font-size:14px}.f-ok .fcic{color:var(--mut);font-weight:400}
 .f-resumo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 22px;background:var(--card);border-radius:12px;padding:12px 16px;margin:10px 0}
 .f-resumo small{display:block;color:var(--mut);font-size:12px;margin-top:4px}.f-resumo .fcampo{margin:0}
 .f-resumo-n{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}.f-resumo-n>b{font-size:26px;color:var(--b)}.f-resumo-n span{color:var(--mut);font-size:14px}
 .f-ir-comparar{margin:12px 0 0}.f-painel>.f-ciclos+.fcard,.f-painel>.fcard+.f-pedido,.f-painel>.msg+.fcard{margin-top:12px}.f-pedido .fopcoes{margin-top:12px}
-.f-abas button{border:0;border-radius:0;border-bottom:3px solid transparent;color:var(--mut);background:transparent;padding:0 12px;font-size:14px}
-.f-abas button[aria-pressed=true]{border-color:var(--b);color:var(--b)}
+.f-abas button{flex:1 1 auto;border:0;border-radius:9px;color:var(--ink);background:transparent;padding:0 16px;min-height:44px;font-size:15px;font-weight:600}
+.f-abas button:hover{background:light-dark(#0000000d,#ffffff14)}
+.f-abas button[aria-pressed=true]{background:var(--bb);color:#fff;box-shadow:0 2px 6px #0003}
 .f-colunas{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;gap:14px}
 .f-painel .fcard{margin:0;background:var(--bg);border:1px solid var(--line);padding:14px;border-radius:12px}
 .f-painel>.fcard+.fcard,.f-painel>.fcard+.f-colunas,.f-painel .f-colunas .fcard+.fcard,.f-painel>details{margin-top:12px}
@@ -241,7 +243,7 @@ button.fcol:hover{border-color:var(--b)}button.fcol[disabled]{cursor:default}
 .fbars button.fcol.util.p-usufruido{background:color-mix(in oklab,var(--fr) 70%,#7a2150)}
 .f-marcacao{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap}
 .f-marcacao p{margin:4px 0 0}
-.f-contagem{border-radius:20px;background:var(--card);border:1px solid var(--line);padding:1px 5px;font-size:11px}
+.f-contagem{border-radius:20px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:1px 5px;font-size:11px}
 .f-periodos{list-style:none;margin:0;padding:0}
 .f-periodos li{padding:8px 0;border-top:1px solid var(--line)}
 .f-periodos .row{margin-top:5px}
@@ -255,7 +257,7 @@ button.fcol:hover{border-color:var(--b)}button.fcol[disabled]{cursor:default}
 .f-dialogo-topo h3{margin:0}.f-dialogo-topo button{padding:0 12px}
 .f-lista-ciclos{display:grid;gap:10px}.f-painel .fac{white-space:normal}
 @media(max-width:760px){.f-colunas{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:460px){.f-abas button{padding:0 6px;font-size:13px}.f-painel .fcard{padding:10px}.f-topo .fcampo,.f-resumo>div{width:100%}.fmesnav b{width:150px;font-size:16px}}
+@media(max-width:460px){.f-abas button{padding:0 8px;font-size:14px}.f-painel .fcard{padding:10px}.f-topo .fcampo,.f-resumo>div{width:100%}.fmesnav b{width:150px;font-size:16px}}
 @media(pointer:coarse){.fbars button.fcol{min-height:44px}}
 @media(prefers-reduced-motion:no-preference){.col i{transition:height .35s ease}}
 </style>
@@ -1072,7 +1074,7 @@ const FERIAS_REGRAS={FERIAS_PARAM,FERIAS_DIREITOS,fSoma,fDias,fDur,fAniv,fCiclo,
    ===================================================================================== */
 /* versão do programa: muda a cada publicação e está descrita em VERSOES.md. Aparece no rodapé; o
    atualizar.bat lê o número desta linha. Não confundir com VERSAO_ARQ, que é o formato do arquivo de dados. */
-const VERSAO='3.0.0',VERSAO_DATA='2026-12-07';
+const VERSAO='3.0.1',VERSAO_DATA='2026-12-07';
 {const t='Cartinhas '+VERSAO+' · '+VERSAO_DATA.split('-').reverse().join('/');$('versaoTxt').textContent=t+' · ferramenta de apoio, não oficial'}
 /* aberto em janela própria (atalho com --app), o Cartinhas ocupa a tela toda. O navegador ignora o pedido de abrir
    maximizado quando já está aberto, então a página pede o tamanho, uma vez por janela. Numa aba comum nada acontece. */
@@ -1971,7 +1973,7 @@ function htmlFaixa(cs,ctx){
   const cand=[...cs.emConcessivo];if(cs.emAquisitivo&&!cand.includes(cs.emAquisitivo))cand.push(cs.emAquisitivo);
   /* ciclos que já terminaram, mas em que a pessoa registrou algo e ainda há dias pendentes */
   for(const c of cs.lista)if(c.coFim<todayISO&&ferias.ciclos[c.chave]&&pendenteCiclo(c,ferias.ciclos[c.chave])>0&&!cand.includes(c))cand.unshift(c);
-  const fxs=cand.map(c=>fFaixa(c,ctx));if(!fxs.length)return ['',''];
+  const fxs=cand.map(c=>fFaixa(c,ctx));if(!fxs.length)return ['','',''];
   const urg=x=>x.tipo==='vencido'?0:x.tipo==='risco'?1:x.tipo==='passou'?2:x.tipo==='conta'?3:9;
   const ordem=fxs.slice().sort((a,b)=>urg(a)-urg(b)||((a.ref||'9')<(b.ref||'9')?-1:1));
   const correndo=ordem.filter(x=>x.c.coIni<=todayISO);
@@ -1984,9 +1986,11 @@ function htmlFaixa(cs,ctx){
   const lim=fx.provisorio&&fx.tipo!=='ok'?`<p class="msg">O saldo ainda é provisório (${esc(fx.motivos.join('; '))}): confirme o saldo e as datas do período aquisitivo para o prazo valer.</p>`:'';
   const nivel=fx.tipo==='ok'?'fx-ok':fx.tipo==='conta'&&fx.n>10?'':'fx-urg';
   /* fixo no topo só o essencial; o resto rola, para a faixa não cobrir a tela de quem usa celular ou janela estreita */
-  return [`<div class="ffaixa ${nivel}" id="fFaixa" role="status" aria-live="polite"><span class="fcic">${esc(nomeCiclo(fx.c))}</span> <b class="fn">${esc(textoFaixa(fx))}</b></div>`,`<div class="ffaixa-det f-acao-aviso" id="fFaixaDet">${det||lim?`<details class="f-divulgacao" data-fdet="prazo"><summary>Entenda o prazo destas férias</summary>${det?`<p>${det}</p>`:''}${lim}</details>`:''}
+  /* tudo em dia: sem faixa colorida; o aviso vira uma linha no resumo do topo */
+  const ok=fx.tipo==='ok'?`<p class="f-ok" id="fFaixa" role="status" aria-live="polite">✓ <span class="fcic">${esc(nomeCiclo(fx.c))}:</span> <b class="fn">${esc(textoFaixa(fx))}</b></p>`:'';
+  return [ok?'':`<div class="ffaixa ${nivel}" id="fFaixa" role="status" aria-live="polite"><span class="fcic">${esc(nomeCiclo(fx.c))}</span> <b class="fn">${esc(textoFaixa(fx))}</b></div>`,`<div class="ffaixa-det f-acao-aviso" id="fFaixaDet">${det||lim?`<details class="f-divulgacao" data-fdet="prazo"><summary>Entenda o prazo destas férias</summary>${det?`<p>${det}</p>`:''}${lim}</details>`:''}
 <div class="row"><button type="button" data-fx="email">✉️ Preparar e-mail para o chefe</button></div></div>
-${cardsFaixa(fx,outro).map(k=>`<div class="fcardx fx-${k.nivel}" role="${k.nivel==='urgente'?'alert':'status'}"><b>${ICONE[k.nivel]} ${k.nivel==='urgente'?'Urgente: ':''}${esc(k.titulo)}</b><p>${k.texto}</p>${k.acao?`<button type="button" data-fx="${k.acao}">${esc(k.rotulo)}</button>`:''}</div>`).join('')}`]}
+${cardsFaixa(fx,outro).map(k=>`<div class="fcardx fx-${k.nivel}" role="${k.nivel==='urgente'?'alert':'status'}"><b>${ICONE[k.nivel]} ${k.nivel==='urgente'?'Urgente: ':''}${esc(k.titulo)}</b><p>${k.texto}</p>${k.acao?`<button type="button" data-fx="${k.acao}">${esc(k.rotulo)}</button>`:''}</div>`).join('')}`,ok]}
 
 /* ---- datas do Populis: só quando a pessoa sabe e informa, com a origem ---- */
 function htmlDatasPopulis(c,d){return `<details class="fopcoes" data-fdet="populis-${c.chave}"${d.dataEscolha||d.dataAutomatica?' open':''}><summary>Datas do Populis, se você souber</summary>
@@ -2396,9 +2400,9 @@ function renderFerias(){
     const sF=focoCiclo?fSaldo(focoCiclo,dadosCiclo(focoCiclo,false),pendencias(focoCiclo),todayISO):null;
     h+=`<button type="button" id="fAba-config" class="f-btn-config" data-faba="config" aria-controls="fPainel-config" aria-pressed="${fAba==='config'}">Configurações e cópia</button></div>`;
     /* resumo fixo, o mesmo em todas as abas: qual período concessivo está aberto, quando dá para tirar e o saldo */
+    const [faixa,avisosFaixa,faixaOk]=htmlFaixa(cs,ctx);
     h+=`<div class="f-resumo">${ativos.length?`<div><label class="fcampo">Período concessivo<select id="fFoco">${opcoesSel(escolha.map(c=>[c.chave,br(c.coIni)+' a '+br(c.coFim)+' · aquisitivo '+c.aqIni.slice(0,4)+'/'+(+c.aqIni.slice(0,4)+1)]),focoCiclo?.chave)}</select></label>${focoCiclo?`<small>Referente ao período aquisitivo de ${br(focoCiclo.aqIni)} a ${br(focoCiclo.aqFim)}</small>`:''}</div>`:''}
-${sF?`<div class="f-resumo-n" id="fResumo"><b>${sF.livre}</b> ${sF.livre===1?'dia livre':'dias livres'}${sF.provisorio?' <span class="tag p">provisório</span>':''}<span>${sF.planejado} planejados · ${sF.aprovado} aprovados · ${sF.usufruido} já tirados${sF.abono?` · ${sF.abono} vendidos`:''}</span></div><button type="button" class="lnk" data-faba="historico">Ver saldo completo</button>`:''}</div>`;
-    const [faixa,avisosFaixa]=htmlFaixa(cs,ctx);
+${sF?`<div class="f-resumo-n" id="fResumo"><b>${sF.livre}</b> ${sF.livre===1?'dia livre':'dias livres'}${sF.provisorio?' <span class="tag p">provisório</span>':''}<span>${sF.planejado} planejados · ${sF.aprovado} aprovados · ${sF.usufruido} já tirados${sF.abono?` · ${sF.abono} vendidos`:''}</span></div><button type="button" class="lnk" data-faba="historico">Ver saldo completo</button>`:''}${faixaOk}</div>`;
     h+=`${faixa}
 <nav class="f-abas" aria-label="Seções de Programação de Férias">${fAbas.filter(([id])=>id!=='config').map(([id,nome])=>`<button id="fAba-${id}" type="button" data-faba="${id}" aria-controls="fPainel-${id}" aria-pressed="${id===fAba}">${nome}${id==='historico'&&pendentes?` <span class="f-contagem" aria-label="${pendentes} para conferir">${pendentes}</span>`:''}</button>`).join('')}</nav>
 ${htmlPedeRelatorios(cs)}${avisosFaixa}${modal?'':aviso}${ofertaFerias?htmlOferta():''}

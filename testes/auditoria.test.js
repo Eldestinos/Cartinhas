@@ -1767,6 +1767,13 @@ caso('Férias — layout','Marcar pela Dica de Ouro em Comparar datas volta a Pl
   const vis=id=>{const e=p.d.getElementById(id);return !!e&&!e.closest('[hidden]')},conf=p.d.querySelector('#fPainel-planejar .fnat-ok');
   return {ok:vis('fMesCard')&&!vis('fOuro')&&!!conf&&planoDig(p).length>0,obs:`calendário à vista: ${vis('fMesCard')} · confirmação: ${conf?conf.textContent.replace(/\s+/g,' ').slice(0,60):'nenhuma'} · períodos marcados: ${planoDig(p).length}`}});
 
+caso('Férias — layout','Com as férias do período programadas, sai a faixa verde: o aviso vira uma linha no resumo; as abas ficam em destaque',()=>{const p=abre();comPlano(p);const K='2025-03-15';
+  const antes=!!p.d.querySelector('#ferias .ffaixa');
+  poePeriodo(p,K,{ini:'2026-04-01',fim:'2026-04-30',estado:'aprovado'});const {q}=reabre(p);V(q).abre();
+  const f=q.d.getElementById('fFaixa'),semFaixa=!q.d.querySelector('#ferias .ffaixa'),linha=!!f&&!!f.closest('.f-resumo')&&/estão programadas/.test(f.textContent);
+  const css=[...q.d.querySelectorAll('style')].map(x=>x.textContent).join('');const abas=css.includes(".f-abas button[aria-pressed=true]{background:var(--bb);color:#fff");
+  return {ok:antes&&semFaixa&&linha&&abas,obs:`faixa com dias a marcar: ${antes} · sem faixa com tudo programado: ${semFaixa} · linha no resumo: ${linha} (${f?f.textContent.trim().slice(0,70):'—'}) · aba ativa destacada: ${abas}`}});
+
 // ---------- SAÍDA ----------
 (async()=>{
 for(const {id,grupo,nome,fn} of CASOS){

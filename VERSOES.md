@@ -1,7 +1,7 @@
 # Versões do Cartinhas
 
 A versão em uso aparece no rodapé da página, por exemplo
-`Cartinhas 3.0.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
+`Cartinhas 3.0.1 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
 
 ## Como o número funciona
 
@@ -17,6 +17,13 @@ A versão do programa não é a versão do arquivo de dados. O `cartinhas-dados.
 formato próprio, que só muda quando o arquivo passa a guardar algo novo.
 
 ## Histórico
+
+### 3.0.1 — 07/12/2026
+
+- Férias: quando as férias do período aquisitivo estão programadas, sai a faixa verde do topo. O aviso continua, numa
+  linha discreta no resumo, com o nome do período aquisitivo. As faixas de prazo (azul e vermelha) seguem como antes.
+- As abas **Planejar**, **Comparar datas**, **Meus períodos** e **Pedido à chefia** ficaram mais destacadas: botões maiores
+  numa barra, e a aba aberta em azul.
 
 ### 3.0.0 — 07/12/2026
 

@@ -67,11 +67,11 @@ Guarde uma cópia de `cartinhas-dados.json` e, se já usar férias, salve també
 
 **Passos**
 1. Role a página até o fim.
-2. Leia o número no rodapé, no formato `Cartinhas 3.0.0 · 07/12/2026`.
+2. Leia o número no rodapé, no formato `Cartinhas 3.0.1 · 07/12/2026`.
 
 **Resultado esperado** — Você vê a versão e a data da edição aberta.
 
-O número aparece no rodapé da página, por exemplo `Cartinhas 3.0.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
+O número aparece no rodapé da página, por exemplo `Cartinhas 3.0.1 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
 
 <a id="falta-botao"></a>
 
@@ -702,7 +702,7 @@ Em **Configurações e cópia**, use **Salvar cópia do plano** para gerar `cart
 
 **Termos de busca** — contagem permanente, aviso mensal, cinco dias, 10 dias, Populis marca sozinho, falta quanto, quanto tempo tenho para escolher as férias, faixa no topo das férias, lembrete para marcar as férias, o aviso aparece todo dia, de onde vem esse prazo estimado, pelo cenário estimado o que é, informar a data limite do populis, programação automática está chegando, vão escolher as férias por mim, o lembrete das férias parou de aparecer, cartão de urgência nas férias, entenda o prazo deste ciclo, passou o prazo de escolher as férias, contador de dias das férias.
 
-É a faixa fixa no topo de **Programação de Férias**. Ela conta pelo **Prazo para escolher as férias** que você informa em **Configurações e cópia**, em **Datas do Populis, se você souber**. Sem essa data, mostra uma estimativa pelo prazo ordinário, com a frase “Pelo cenário estimado”. Abra **Entenda o prazo destas férias** para ver os detalhes. Os lembretes aparecem dentro do Cartinhas uma vez por mês e, nos últimos 30 dias, a cada 5 dias. Eles se atualizam na virada do dia e aparecem uma vez ao dia. Os cartões de urgência ficam abaixo da faixa e avisam quando o prazo passou, quando o saldo corre o risco de vencer ou quando a **Programação automática prevista** está chegando. Os avisos somem quando as férias do período aquisitivo estão aprovadas, usufruídas ou vendidas.
+É a faixa fixa no topo de **Programação de Férias**. Ela conta pelo **Prazo para escolher as férias** que você informa em **Configurações e cópia**, em **Datas do Populis, se você souber**. Sem essa data, mostra uma estimativa pelo prazo ordinário, com a frase “Pelo cenário estimado”. Abra **Entenda o prazo destas férias** para ver os detalhes. Os lembretes aparecem dentro do Cartinhas uma vez por mês e, nos últimos 30 dias, a cada 5 dias. Eles se atualizam na virada do dia e aparecem uma vez ao dia. Os cartões de urgência ficam abaixo da faixa e avisam quando o prazo passou, quando o saldo corre o risco de vencer ou quando a **Programação automática prevista** está chegando. Os avisos somem quando as férias do período aquisitivo estão aprovadas, usufruídas ou vendidas. Aí a faixa também sai: no resumo do topo fica só uma linha verde, “Suas férias deste período aquisitivo estão programadas”.
 
 <a id="email-chefe"></a>
 
