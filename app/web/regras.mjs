@@ -57,57 +57,56 @@ const ROTM=['Entrada','Saída para o almoço','Volta do almoço','Saída'];
 
 /* index.html:424 */
 const emCampos=s=>{const t=String(s||'').trim().split(/\s+/).filter(Boolean);
-  if(t.length===2)return [t[0],'','',t[1]];
   return Array.from({length:Math.max(4,t.length)},(_,k)=>t[k]||'')};
 
-/* index.html:427 */
+/* index.html:426 */
 const normM=s=>parseList(s).map(m=>hm(m)).join(' ');
 
-/* index.html:428 */
+/* index.html:434 */
 const fmt=(m,sign)=>{const s=m<0?'−':(sign&&m>0?'+':'');m=Math.abs(Math.round(m));return s+Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')};
 
-/* index.html:429 */
+/* index.html:435 */
 const hm=m=>{m=Math.abs(m);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 
-/* index.html:430 */
+/* index.html:436 */
 const clock=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 
-/* index.html:431 */
+/* index.html:437 */
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 
-/* index.html:433 */
+/* index.html:439 */
 const br=s=>s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4);
 
-/* index.html:434 */
+/* index.html:440 */
 const wd=s=>new Date(s+'T12:00').getDay();
 
-/* index.html:436 */
+/* index.html:442 */
 /* feriados nacionais de data fixa + 30/11 (Dia do Evangélico, DF); confira no seu espelho */
 const FER=new Set(['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','11-30','12-25']);
 
-/* index.html:437 */
+/* index.html:443 */
 function pascoa(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da,12)}
 
-/* index.html:438 */
+/* index.html:444 */
 function sextaSanta(y){const p=pascoa(y);p.setDate(p.getDate()-2);return iso(p)}
 
-/* index.html:441 */
+/* index.html:447 */
 const ehFeriado=d=>!!DISP[d]||FER.has(d.slice(5))||d===sextaSanta(+d.slice(0,4));
 
-/* index.html:442 */
+/* index.html:448 */
 const mk=(d,tipo,marcas)=>({d,tipo,marcas,srpMarcas:marcas,obs:''});
 
-/* index.html:447 */
+/* index.html:453 */
 const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
 
-/* index.html:448 */
+/* index.html:454 */
 const nomeMes=ym=>new Date(ym+'-15T12:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
 
-/* index.html:473 */
+/* index.html:479 */
 /* turno que passa da meia-noite: cada batida menor que a anterior é do dia seguinte */
 const seguidas=ms=>{const o=[];let add=0;ms.forEach((m,i)=>{if(i&&m+add<o[i-1])add+=1440;o.push(m+add)});return o};
 
-/* index.html:474 */
+/* index.html:480 */
 function calcDay(x,marcas){
   const marks=seguidas(parseList(marcas??x.marcas));
   const J=x.carga||480;
@@ -126,14 +125,14 @@ function calcDay(x,marcas){
   return r;
 }
 
-/* index.html:491 */
+/* index.html:497 */
 function totals(useExc,srp,arr){
   let cred=0,deb=0,irr=0,naut=0;
   for(const x of (arr||days)){const r=calcDay(x,srp?x.srpMarcas:undefined);cred+=r.cred;deb+=r.deb;irr+=r.irr;naut+=r.naut}
   return {cred,deb,irr,naut,saldo:(useExc?cred:0)-deb};
 }
 
-/* index.html:649 */
+/* index.html:655 */
 function parseMeta(text){
   const g=re=>{const m=re.exec(text);return m?m[1]:null};
   const i=text.search(/\bGeral\b/);const s=i<0?'':text.slice(i);
@@ -142,7 +141,7 @@ function parseMeta(text){
     atraso:h(/Atraso\s+(\d+:\d{2})/),falta:h(/Falta\s+(\d+:\d{2})/),he:h(/HE N[ãa]o Autorizado\s+(\d+:\d{2})/),trab:h(/Trabalhada\s+(\d+:\d{2})/),carga:h(/Carga hor[áa]ria\s+(\d+:\d{2})/)};
 }
 
-/* index.html:656 */
+/* index.html:662 */
 function parseReport(text){
   const out=[];const L=text.split(/\r?\n/);
   const gi=L.findIndex(l=>/^\s*Geral\b/.test(l));const body=gi<0?L:L.slice(0,gi);
@@ -194,7 +193,7 @@ function parseReport(text){
   return out.sort((a,b)=>a.d<b.d?-1:1);
 }
 
-/* index.html:711 */
+/* index.html:717 */
 function uneDias(antigos,novos,ym){
   const old=new Map(antigos.map(x=>[x.d,x]));
   const doMes=novos.filter(n=>n.d.slice(0,7)===ym);
@@ -202,6 +201,7 @@ function uneDias(antigos,novos,ym){
   const trocados=doMes.map(n=>{const o=old.get(n.d);if(!o)return n;
     const keep=normM(o.marcas)!==normM(o.srpMarcas)&&normM(o.srpMarcas)===normM(n.srpMarcas);
     const r={...n,marcas:keep?o.marcas:n.marcas,obs:o.obs||n.obs||'',abono:o.abono,tipo:o.tipoManual?o.tipo:n.tipo,tipoManual:o.tipoManual};
+    if(keep&&o.campos)r.campos=o.campos;
     if(o.tipoManual){if(o.fac)r.fac=true;else delete r.fac}
     return r});
   return {days:trocados.concat(antigos.filter(x=>!vindos.has(x.d))).sort((a,b)=>a.d<b.d?-1:1),vindos,old};

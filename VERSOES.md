@@ -1,7 +1,7 @@
 # Versões do Cartinhas
 
 A versão em uso aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo
-`Cartinhas 2.3.1 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
+`Cartinhas 2.3.2 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
 
 ## Como o número funciona
 
@@ -17,6 +17,13 @@ A versão do programa não é a versão do arquivo de dados. O `cartinhas-dados.
 formato próprio, que só muda quando o arquivo passa a guardar algo novo.
 
 ## Histórico
+
+### 2.3.2 — 07/12/2026
+
+- Conserto na tabela do ponto: cada hora fica no campo em que foi digitada. A saída para o almoço (S1) não pula
+  mais para a Saída (S2) quando a volta ainda não foi digitada.
+- Dia com duas batidas (6 horas corridas) aparece em Entrada e Saída para o almoço, os dois primeiros campos.
+- A conta das horas não mudou: as batidas continuam sendo somadas em pares, na ordem.
 
 ### 2.3.1 — 07/12/2026
 

@@ -74,7 +74,7 @@ Guarde uma cópia de `cartinhas-dados.json` e, se já usar férias, salve també
 
 **Termos de busca** — versão, qual versão, número da versão, versão instalada, versão atual, minha versão é a mais nova, estou atualizado, saber se atualizou, rodapé, 2.1.0, histórico de versões, o que mudou, novidades.
 
-O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.3.1 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
+O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.3.2 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
 
 <a id="falta-botao"></a>
 
@@ -164,7 +164,7 @@ Em **Ponto**, clique na barra ou no número do dia em **Saldo por dia**. As barr
 
 **Termos de busca** — corrigir ponto, entrada, saída, almoço, editar hora, 932, batida errada, arrumar horário que veio errado, esqueci de bater o ponto, consertar a marcação de um dia, como altero o horário na tabela, digitei a hora errada como ajeito, preencher o ponto à mão, o relógio não registrou minha chegada, voltar ao horário original do sistema, mudei a batida e quero desfazer, colocar o horário que cheguei, preciso digitar os dois pontos, anotar manualmente o que trabalhei, a alteração do horário não gravou, escrevi 8 e virou oito horas.
 
-Na tabela com o nome do mês, localize o dia e edite os campos de **Marcações**. Você pode chegar à linha pelo gráfico com **Ver na tabela**. Por exemplo, `932` vira `09:32`, `0032` vira `00:32` e `8` vira `08:00`. Se você só marcou entrada e saída, deixe os campos do almoço vazios. Saia do campo para gravar a edição. Em uma linha alterada, **SRP** mostra as batidas originais e **voltar** as recupera localmente.
+Na tabela com o nome do mês, localize o dia e edite os campos de **Marcações**. Você pode chegar à linha pelo gráfico com **Ver na tabela**. Por exemplo, `932` vira `09:32`, `0032` vira `00:32` e `8` vira `08:00`. Cada hora fica no campo em que você digitou: a saída para o almoço fica em **Saída para o almoço**, mesmo antes da volta. Num dia de 6 horas corridas, as duas batidas ficam nos dois primeiros campos, entrada e saída. Saia do campo para gravar a edição. Em uma linha alterada, **SRP** mostra as batidas originais e **voltar** as recupera localmente.
 
 <a id="batida-faltando"></a>
 

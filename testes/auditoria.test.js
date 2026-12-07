@@ -25,7 +25,7 @@ function abre(hoje,antes){const html=hoje?BASE.replace(`let todayISO='${HOJE}';`
        é espalhada pelos campos, do mesmo jeito que a tela espalha ao desenhar. */
     marcas(dd,val){const cs=[...api.linha(dd).querySelectorAll('input[data-m]')];
       const t=String(val).trim()?String(val).trim().split(/\s+/):[];
-      const v=t.length===2?[t[0],'','',t[1]]:t;
+      const v=t;
       cs.forEach((c,k)=>{c.value=v[k]||''});
       if(v.length>cs.length)cs[cs.length-1].value=v.slice(cs.length-1).join(' ');
       cs[0].dispatchEvent(new w.Event('change',{bubbles:true}))},
@@ -328,12 +328,12 @@ caso('Hora digitada','Abono "0032" vira 0:32',()=>{const p=comQuatro();
   p.edita('03/11','abono','0032');
   return {ok:p.cel('03/11').abono==='0:32',obs:`campo de abono: ${p.cel('03/11').abono}`}});
 
-caso('Hora digitada','Cada hora em seu campo: duas batidas ficam em entrada e saída',()=>{const p=abre();
+caso('Hora digitada','Cada hora em seu campo: duas batidas (6 h corridas) ficam em entrada e saída para o almoço; digitar a saída do dia em S2 a acrescenta no fim',()=>{const p=abre();
   p.importa(L(25,11,'13:07 17:38'));const v=p.campos('25/11');
-  p.digita('25/11',1,'1400');
+  p.digita('25/11',3,'1900');
   const d=(p.est().months['2026-11'].days.find(x=>x.d==='2026-11-25')||{}).marcas;
-  return {ok:v.join('|')==='13:07|||17:38'&&d==='13:07 14:00 17:38',
-    obs:`campos ao abrir: "${v.join('|')}" · depois de digitar a saída do almoço: "${d}"`}});
+  return {ok:v.join('|')==='13:07|17:38||'&&d==='13:07 17:38 19:00'&&p.campos('25/11').join('|')==='13:07|17:38||19:00',
+    obs:`campos ao abrir: "${v.join('|')}" · depois de digitar a saída em S2: "${d}", campos "${p.campos('25/11').join('|')}"`}});
 
 caso('Hora digitada','Linha inteira colada num campo só se reparte',()=>{const p=abre();
   p.importa(L(3,11,'08:00'));p.digita('03/11',0,'0932135214521700');
@@ -1570,6 +1570,42 @@ caso('Crédito do SRP','Dia digitado à mão e a calculadora não mudam: sem rel
   const p=abre('2026-12-07');p.importa(relComp());p.mes('2026-10');const antes=p.T('big');
   p.marcas('13/10','08:00 12:00 13:00 18:00');const c=p.cel('13/10').cred;
   return {ok:/^0?1:00$/.test(c)&&!semCredTag(p,'13/10')&&p.T('big')==='+1h40',obs:`saldo antes ${antes} · 13/10 digitado: crédito ${c}, sem etiqueta: ${!semCredTag(p,'13/10')} · saldo ${p.T('big')}`}});
+
+// ---------- BATIDA NO CAMPO EM QUE FOI DIGITADA (07/12/2026): a saída para o almoço não pula para a Saída ----------
+caso('Ponto','Digitando campo a campo, cada batida fica onde foi digitada: entrada e depois a saída para o almoço (12:31) não pulam para Saída; com a volta e a saída, o dia fecha como antes (intervalo de 59 min desconta 1 min)',()=>{
+  const p=abre('2026-11-25');p.importa(L(3,11,'08:00 12:00 13:00 17:00')+'\n'+L(4,11,''));
+  p.digita('04/11',0,'08:02');const a=p.campos('04/11').join('|');
+  p.digita('04/11',1,'1231');const b=p.campos('04/11').join('|'),tb=p.cel('04/11').trab;
+  p.digita('04/11',2,'13:30');const c=p.campos('04/11').join('|');
+  p.digita('04/11',3,'17:35');const d=p.campos('04/11').join('|'),fim=p.cel('04/11');
+  const ok=a==='08:02|||'&&b==='08:02|12:31||'&&tb==='04:29'&&c==='08:02|12:31|13:30|'&&d==='08:02|12:31|13:30|17:35'&&fim.trab==='08:33'&&/^0?0:33$/.test(fim.cred);
+  return {ok,obs:`entrada: ${a} · com 12:31: ${b} (trabalhadas ${tb}) · com a volta: ${c} · completo: ${d}, trabalhadas ${fim.trab}, crédito ${fim.cred}`}});
+caso('Ponto','Posição digitada vale para qualquer campo: só entrada e Saída fica em Saída (9 h sem almoço contam 8 h, como antes); saída digitada antes da volta fica em Saída; apagar um campo não faz os outros andarem',()=>{
+  const p=abre('2026-11-25');p.importa(L(4,11,'')+'\n'+L(5,11,'')+'\n'+L(6,11,''));
+  p.digita('04/11',0,'08:00');p.digita('04/11',3,'17:00');const ab=p.campos('04/11').join('|'),tab=p.cel('04/11').trab;
+  p.digita('05/11',0,'08:00');p.digita('05/11',1,'12:00');p.digita('05/11',3,'18:00');const ac=p.campos('05/11').join('|');
+  p.digita('06/11',0,'08:00');p.digita('06/11',1,'12:00');p.digita('06/11',2,'13:00');p.digita('06/11',3,'17:00');p.digita('06/11',1,'');
+  const ad=p.campos('06/11').join('|');
+  const ok=ab==='08:00|||17:00'&&tab==='08:00'&&ac==='08:00|12:00||18:00'&&ad==='08:00||13:00|17:00';
+  return {ok,obs:`entrada e saída: ${ab} (${tab}) · saída antes da volta: ${ac} · apagou a saída do almoço: ${ad}`}});
+caso('Ponto','Dia de 6 horas corridas vindo do relatório, com duas batidas, aparece em Entrada e Saída para o almoço (E1 e S1); dia de quatro batidas ocupa os quatro campos; a conta não muda',()=>{
+  const p=abre('2026-11-25');p.importa(L(3,11,'13:00 19:00')+'\n'+L(4,11,'08:00 12:00 13:00 17:00'));
+  const seis=p.campos('03/11').join('|'),quatro=p.campos('04/11').join('|'),c=p.cel('03/11');
+  return {ok:seis==='13:00|19:00||'&&quatro==='08:00|12:00|13:00|17:00'&&c.trab==='06:00'&&/^0?2:00$/.test(c.deb),obs:`6 h corridas: ${seis} (trabalhadas ${c.trab}, débito ${c.deb}) · quatro batidas: ${quatro}`}});
+caso('Ponto','A posição digitada sobrevive a recarregar a página e a reimportar o mesmo relatório; "voltar" às batidas do SRP volta à arrumação de sempre; dados antigos, sem posição, aparecem como antes',()=>{
+  const rel=L(3,11,'08:00 12:00 13:00 17:00')+'\n'+L(4,11,'08:00 17:00');const p=abre('2026-11-25');p.importa(rel);
+  const antigo=p.campos('04/11').join('|');
+  p.digita('04/11',3,'');p.digita('04/11',1,'12:31');const dig=p.campos('04/11').join('|');
+  const salvo=p.w.localStorage.getItem('cartinhas.v4');const q=abre('2026-11-25',w=>w.localStorage.setItem('cartinhas.v4',salvo));const recarregado=q.campos('04/11').join('|');
+  q.importa(rel);const reimportado=q.campos('04/11').join('|');
+  q.linha('04/11').querySelector('button[data-undo]').click();const voltou=q.campos('04/11').join('|');
+  const ok=antigo==='08:00|17:00||'&&dig==='08:00|12:31||'&&recarregado===dig&&reimportado===dig&&voltou==='08:00|17:00||';
+  return {ok,obs:`do relatório: ${antigo} · digitado: ${dig} · recarregado: ${recarregado} · reimportado: ${reimportado} · voltar ao SRP: ${voltou}`}});
+caso('Ponto','"Usar batidas de hoje" na calculadora põe cada batida no mesmo campo da tabela: entrada e saída para o almoço ficam em entrada e saída almoço',()=>{
+  const p=abre('2026-11-25');p.importa(L(25,11,''));p.digita('25/11',0,'08:00');p.digita('25/11',1,'12:31');
+  p.d.getElementById('cUsa')?.click()||[...p.d.querySelectorAll('button')].find(b=>b.textContent==='Usar batidas de hoje').click();
+  const v=['cE1','cS1','cE2','cS2'].map(id=>p.d.getElementById(id).value).join('|');
+  return {ok:v==='08:00|12:31||',obs:`calculadora: ${v}`}});
 
 // ---------- SAÍDA ----------
 (async()=>{
