@@ -19,16 +19,16 @@ export function defineDispensas(o) {
 }
 export const TIPOS = ['util', 'folga', 'feriado', 'ferias'];
 
-/* index.html:402 */
+/* index.html:404 */
 const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 
-/* index.html:411 */
+/* index.html:413 */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* index.html:412 */
+/* index.html:414 */
 const toM=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(String(t).trim());return m&&+m[1]<24&&+m[2]<60?+m[1]*60+ +m[2]:null};
 
-/* index.html:415 */
+/* index.html:417 */
 const dur=t=>{t=String(t||'').trim().toLowerCase().replace(/\s/g,'').replace(/^[+]/,'');if(!t)return null;let m;
   if(m=/^(\d{1,3}):(\d{2})$/.exec(t))return +m[1]*60+ +m[2];
   if(m=/^(\d{1,2})h(\d{1,2})?(?:m|min)?$/.exec(t))return +m[1]*60+(+m[2]||0);
@@ -38,75 +38,75 @@ const dur=t=>{t=String(t||'').trim().toLowerCase().replace(/\s/g,'').replace(/^[
   if(m=/^(\d{1,3})$/.exec(t))return +m[1]<=12?+m[1]*60:+m[1];
   return null};
 
-/* index.html:427 */
+/* index.html:429 */
 const comDoisPontos=s=>String(s??'').replace(/(?<![:\d])\d+(?![:\d])/g,d=>
   d.length<=2?d.padStart(2,'0')+':00':
   d.length===3?'0'+d[0]+':'+d.slice(1):
   d.length%4?d:
   d.match(/\d{4}/g).map(p=>p.slice(0,2)+':'+p.slice(2)).join(' '));
 
-/* index.html:433 */
+/* index.html:435 */
 /* marcação digitada com algo inválido (25:00, 10:3o, 07:0, letras) */
 const marcInvalida=s=>{s=comDoisPontos(s);const tok=s.match(/\d{1,2}:\d{2}/g)||[];return tok.some(x=>toM(x)==null)||/[^\s*]/.test(s.replace(/\d{1,2}:\d{2}/g,''))};
 
-/* index.html:434 */
+/* index.html:436 */
 const parseList=s=>(comDoisPontos(s).match(/\d{1,2}:\d{2}/g)||[]).map(toM).filter(v=>v!=null);
 
-/* index.html:437 */
+/* index.html:439 */
 const ROTM=['Entrada','Saída para o almoço','Volta do almoço','Saída'];
 
-/* index.html:438 */
+/* index.html:440 */
 const emCampos=s=>{const t=String(s||'').trim().split(/\s+/).filter(Boolean);
   return Array.from({length:Math.max(4,t.length)},(_,k)=>t[k]||'')};
 
-/* index.html:440 */
+/* index.html:442 */
 const normM=s=>parseList(s).map(m=>hm(m)).join(' ');
 
-/* index.html:448 */
+/* index.html:450 */
 const fmt=(m,sign)=>{const s=m<0?'−':(sign&&m>0?'+':'');m=Math.abs(Math.round(m));return s+Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')};
 
-/* index.html:449 */
+/* index.html:451 */
 const hm=m=>{m=Math.abs(m);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 
-/* index.html:450 */
+/* index.html:452 */
 const clock=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 
-/* index.html:451 */
+/* index.html:453 */
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 
-/* index.html:453 */
+/* index.html:455 */
 const br=s=>s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4);
 
-/* index.html:454 */
+/* index.html:456 */
 const wd=s=>new Date(s+'T12:00').getDay();
 
-/* index.html:456 */
+/* index.html:458 */
 /* feriados nacionais de data fixa + 30/11 (Dia do Evangélico, DF); confira no seu espelho */
 const FER=new Set(['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','11-30','12-25']);
 
-/* index.html:457 */
+/* index.html:459 */
 function pascoa(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da,12)}
 
-/* index.html:458 */
+/* index.html:460 */
 function sextaSanta(y){const p=pascoa(y);p.setDate(p.getDate()-2);return iso(p)}
 
-/* index.html:461 */
+/* index.html:463 */
 const ehFeriado=d=>!!DISP[d]||FER.has(d.slice(5))||d===sextaSanta(+d.slice(0,4));
 
-/* index.html:462 */
+/* index.html:464 */
 const mk=(d,tipo,marcas)=>({d,tipo,marcas,srpMarcas:marcas,obs:''});
 
-/* index.html:467 */
+/* index.html:469 */
 const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
 
-/* index.html:468 */
+/* index.html:470 */
 const nomeMes=ym=>new Date(ym+'-15T12:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
 
-/* index.html:493 */
+/* index.html:495 */
 /* turno que passa da meia-noite: cada batida menor que a anterior é do dia seguinte */
 const seguidas=ms=>{const o=[];let add=0;ms.forEach((m,i)=>{if(i&&m+add<o[i-1])add+=1440;o.push(m+add)});return o};
 
-/* index.html:494 */
+/* index.html:496 */
 function calcDay(x,marcas){
   const marks=seguidas(parseList(marcas??x.marcas));
   const J=x.carga||480;
@@ -125,14 +125,14 @@ function calcDay(x,marcas){
   return r;
 }
 
-/* index.html:511 */
+/* index.html:513 */
 function totals(useExc,srp,arr){
   let cred=0,deb=0,irr=0,naut=0;
   for(const x of (arr||days)){const r=calcDay(x,srp?x.srpMarcas:undefined);cred+=r.cred;deb+=r.deb;irr+=r.irr;naut+=r.naut}
   return {cred,deb,irr,naut,saldo:(useExc?cred:0)-deb};
 }
 
-/* index.html:669 */
+/* index.html:671 */
 function parseMeta(text){
   const g=re=>{const m=re.exec(text);return m?m[1]:null};
   const i=text.search(/\bGeral\b/);const s=i<0?'':text.slice(i);
@@ -141,7 +141,7 @@ function parseMeta(text){
     atraso:h(/Atraso\s+(\d+:\d{2})/),falta:h(/Falta\s+(\d+:\d{2})/),he:h(/HE N[ãa]o Autorizado\s+(\d+:\d{2})/),trab:h(/Trabalhada\s+(\d+:\d{2})/),carga:h(/Carga hor[áa]ria\s+(\d+:\d{2})/)};
 }
 
-/* index.html:676 */
+/* index.html:678 */
 function parseReport(text){
   const out=[];const L=text.split(/\r?\n/);
   const gi=L.findIndex(l=>/^\s*Geral\b/.test(l));const body=gi<0?L:L.slice(0,gi);
@@ -193,7 +193,7 @@ function parseReport(text){
   return out.sort((a,b)=>a.d<b.d?-1:1);
 }
 
-/* index.html:731 */
+/* index.html:733 */
 function uneDias(antigos,novos,ym){
   const old=new Map(antigos.map(x=>[x.d,x]));
   const doMes=novos.filter(n=>n.d.slice(0,7)===ym);

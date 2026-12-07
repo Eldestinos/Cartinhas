@@ -1,7 +1,7 @@
 # Versões do Cartinhas
 
 A versão em uso aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo
-`Cartinhas 2.4.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
+`Cartinhas 2.5.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
 
 ## Como o número funciona
 
@@ -17,6 +17,15 @@ A versão do programa não é a versão do arquivo de dados. O `cartinhas-dados.
 formato próprio, que só muda quando o arquivo passa a guardar algo novo.
 
 ## Histórico
+
+### 2.5.0 — 07/12/2026
+
+- Férias: digitando só a **Quantidade de dias**, sem o primeiro dia, o Cartinhas mostra a melhor data de cada mês do
+  ciclo, com **a melhor** destacada e um **Marcar** em cada linha. Mesma conta das dicas mês a mês.
+- Quantidade maior que os dias livres do ciclo: o Cartinhas avisa quantos há e não marca.
+- Calendário com dois meses lado a lado (o mês e o seguinte); o cartão do ciclo desce para baixo dele.
+- Depois de marcar, a mensagem do calendário (marcado, recusado ou pedido de concordância) vem para a vista.
+- Manual: ficha nova **Não sei o primeiro dia. Como vejo as melhores datas?** (72 fichas).
 
 ### 2.4.0 — 07/12/2026
 

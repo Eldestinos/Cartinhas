@@ -100,11 +100,11 @@ Guarde uma cópia de `cartinhas-dados.json` e, se já usar férias, salve també
 
 **Passos**
 1. Role a página até o fim.
-2. Leia o número no rodapé, no formato `Cartinhas 2.4.0 · 07/12/2026`.
+2. Leia o número no rodapé, no formato `Cartinhas 2.5.0 · 07/12/2026`.
 
 **Resultado esperado** — Você vê a versão e a data da edição aberta. O mesmo número aparece no fim da Ajuda.
 
-O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.4.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
+O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.5.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
 
 <a id="falta-botao"></a>
 
@@ -523,7 +523,7 @@ Abra **Histórico** e localize os ciclos e as datas citados no aviso. Dentro de 
 
 **Resultado esperado** — O período aparece em **Períodos do ciclo** como **Planejado** e o **Livre para planejar** diminui. Se as datas forem recusadas, a tela mostra o motivo e, quando couber, **Concordo em dividir** ou **Vou vender N dias**.
 
-A quantidade vai de 1 a 30 dias corridos: fins de semana e feriados dentro do período contam. Também dá para marcar só pelo calendário: clique em **Marcar período**, depois no primeiro dia e no último. Use as setas para mudar de mês sem perder a primeira data. Para recomeçar, use **cancelar** ou **Esc**. Se aparecer um pedido de concordância para dividir as férias, procure **Concordo em dividir as férias deste ciclo** na seção **Direito, abono e fracionamento**. Quando as datas forem aceitas, o período aparece como **Planejado**. Fins de semana e feriados dentro do bloco contam como dias corridos.
+O calendário mostra dois meses lado a lado, o mês e o seguinte; as setas ‹ › andam um mês. A quantidade vai de 1 a 30 dias corridos: fins de semana e feriados dentro do período contam. Se ela passar dos dias livres do ciclo, o Cartinhas avisa quantos você tem e não marca. Sem o primeiro dia, ele mostra as melhores datas de cada mês (veja **Não sei o primeiro dia. Como vejo as melhores datas?**). Também dá para marcar só pelo calendário: clique em **Marcar período**, depois no primeiro dia e no último. Use as setas para mudar de mês sem perder a primeira data. Para recomeçar, use **cancelar** ou **Esc**. Se aparecer um pedido de concordância para dividir as férias, procure **Concordo em dividir as férias deste ciclo** na seção **Direito, abono e fracionamento**. Quando as datas forem aceitas, o período aparece como **Planejado**. Fins de semana e feriados dentro do bloco contam como dias corridos.
 
 <a id="apagar-periodo"></a>
 
@@ -577,6 +577,22 @@ Depende de onde os dias aparecem. **Direito** é o total do ciclo e **Livre para
 **Escolhas** — Como marcar no calendário → #calendario; O que a regra permite → #norma-fracionar
 
 Você quer saber como marcar os dias no Cartinhas ou o que a regra permite? Escolha uma das opções.
+
+<a id="melhores-datas"></a>
+
+### Não sei o primeiro dia. Como vejo as melhores datas?
+
+**Termos de busca** — não sei o primeiro dia, melhores datas, quando é melhor tirar férias, sugestão de datas para as férias, qual o melhor mês para tirar férias, quero tirar 10 dias quando, mostrar as melhores datas, o sistema escolhe as datas, datas que rendem mais descanso, melhor período para 15 dias, onde vejo as melhores datas, quero digitar só a quantidade, quantos dias quero tirar e ele mostra, avisa que não tenho dias suficientes, quantidade maior que o saldo.
+
+**Passos**
+1. Em **Férias → Planejar**, escolha o **Ciclo de férias** no topo.
+2. Em **Quantidade de dias**, digite quantos dias quer tirar e deixe o **Primeiro dia** em branco.
+3. Veja a lista com a melhor data de cada mês do ciclo. A marcada como **a melhor** é a que rende mais descanso.
+4. Clique em **Marcar** na linha escolhida.
+
+**Resultado esperado** — O período aparece em **Períodos do ciclo** como **Planejado**. Se a quantidade for menor que o saldo e faltar a concordância para dividir, a lista mostra o botão **Concordo em dividir as férias deste ciclo**. Se ela passar dos dias livres, o Cartinhas avisa quantos você tem.
+
+A lista usa a mesma conta das **Dicas mês a mês**: para cada mês, o período que começa nele e deixa mais dias seguidos fora, contando fins de semana e feriados colados. Em **O que pesa mais**, nas dicas, dá para trocar para mais dias úteis poupados. Ver a lista não grava nada; só o **Marcar** grava.
 
 <a id="iniciar-ferias-dia"></a>
 

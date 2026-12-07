@@ -629,7 +629,7 @@ caso('Férias — saldo','Meses sem relatório deixam o saldo provisório, até 
   return {ok:antes&&!/faltam os relatórios/.test(card),obs:`antes: ${antes?'faltam relatórios':'—'} · depois de conferir: ${/faltam os relatórios/.test(card)?'AINDA FALTA':'pendência resolvida'}`}});
 
 // ---------- PROGRAMAÇÃO DE FÉRIAS — fases 5 e 6: marcar no mês e validar (PLANO-FERIAS.md) ----------
-function vaiMes(p,ym){for(let i=0;i<30&&!p.d.querySelector(`#fMesCard [data-d="${ym}-01"]`);i++){const at=p.d.querySelector('#fMesCard [data-d]').dataset.d.slice(0,7);clica(p,at<ym?'#fMesProx':'#fMesAnt')}}
+function vaiMes(p,ym){const at=()=>p.d.querySelector('#fMesCard .f-mes [data-d]').dataset.d.slice(0,7);for(let i=0;i<30&&at()!==ym;i++){const b=p.d.getElementById(at()<ym?'fMesProx':'fMesAnt');if(!b||b.disabled)break;b.click()}}
 function marca(p,a,b){vaiMes(p,a.slice(0,7));clica(p,`#fMesCard [data-d="${a}"]`);vaiMes(p,b.slice(0,7));clica(p,`#fMesCard [data-d="${b}"]`)}
 const painel=p=>{const e=p.d.querySelector('#fMesCard .fnat');return e?{cls:e.className,txt:e.textContent.replace(/\s+/g,' ').trim()}:{cls:'',txt:''}};
 const V=p=>p.w.cartinhasTeste.fer;
@@ -1674,10 +1674,10 @@ caso('Férias — marcação','Marcar digitando: quantidade 0, 31 ou não numér
   const ok=zero[0]&&/de 1 a 30/.test(zero[1])&&mais[0]&&/de 1 a 30/.test(mais[1])&&letra[0]&&passou[0]&&/já passou/.test(passou[1])&&vazio[0]&&!valido[0]&&/Último dia/.test(valido[1])&&igual;
   return {ok,obs:`0: ${zero[1]} · 31: ${mais[1]} · "cinco": desligado ${letra[0]} · dia passado: ${passou[1]} · vazio: desligado ${vazio[0]} · 10 dias: ligado ${!valido[0]} · nada gravado ao digitar: ${igual}`}});
 caso('Férias — marcação','Marcar digitando: enquanto a data é digitada (ano parcial como 0002), a tela não se redesenha nem perde o campo; o calendário só muda de mês na saída do campo',()=>{
-  const p=abre('2026-12-07');comPlano(p);const i0=p.d.getElementById('fDigIni');i0.value='0002-01-11';i0.dispatchEvent(new p.w.Event('input',{bubbles:true}));
-  const mesmo=p.d.getElementById('fDigIni')===i0;i0.value='2027-01-11';i0.dispatchEvent(new p.w.Event('input',{bubbles:true}));const ainda=p.d.getElementById('fDigIni')===i0&&!p.d.querySelector('#fMesCard [data-d="2027-01-11"]');
-  i0.dispatchEvent(new p.w.FocusEvent('focusout',{bubbles:true,relatedTarget:p.d.getElementById('fDigDias')}));const foi=!!p.d.querySelector('#fMesCard [data-d="2027-01-11"]'),foco=p.d.activeElement&&p.d.activeElement.id;
-  return {ok:mesmo&&ainda&&foi&&foco==='fDigDias'&&p.d.getElementById('fDigIni').value==='2027-01-11',obs:`campo mantido durante o ano parcial: ${mesmo} · ainda sem trocar de mês: ${ainda} · na saída foi a janeiro: ${foi} · foco seguiu para: ${foco}`}});
+  const p=abre('2026-12-07');comPlano(p);const i0=p.d.getElementById('fDigIni');i0.value='0002-02-15';i0.dispatchEvent(new p.w.Event('input',{bubbles:true}));
+  const mesmo=p.d.getElementById('fDigIni')===i0;i0.value='2027-02-15';i0.dispatchEvent(new p.w.Event('input',{bubbles:true}));const ainda=p.d.getElementById('fDigIni')===i0&&!p.d.querySelector('#fMesCard [data-d="2027-02-15"]');
+  i0.dispatchEvent(new p.w.FocusEvent('focusout',{bubbles:true,relatedTarget:p.d.getElementById('fDigDias')}));const foi=!!p.d.querySelector('#fMesCard [data-d="2027-02-15"]'),foco=p.d.activeElement&&p.d.activeElement.id;
+  return {ok:mesmo&&ainda&&foi&&foco==='fDigDias'&&p.d.getElementById('fDigIni').value==='2027-02-15',obs:`campo mantido durante o ano parcial: ${mesmo} · ainda sem trocar de mês: ${ainda} · na saída foi a fevereiro: ${foi} · foco seguiu para: ${foco}`}});
 caso('Férias — marcação','Marcar digitando pelo teclado e pelo calendário: o clique no primeiro dia preenche "Primeiro dia"; Enter na quantidade marca; os rótulos dos campos existem',()=>{
   const p=abre('2026-12-07');comPlano(p);vaiMes(p,'2027-02');clica(p,'#fMesCard [data-d="2027-02-01"]');const pre=p.d.getElementById('fDigIni').value;
   digita(p,'fDigDias','30');p.d.getElementById('fDigDias').dispatchEvent(new p.w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
@@ -1745,6 +1745,40 @@ caso('Férias — marcação','Marcar digitando: os dias digitados ficam destaca
   digita(p,'fDigDias','5');const dig=[...p.d.querySelectorAll('#fMesCard .fdig')].map(b=>b.dataset.d.slice(8)).join(','),sug=p.d.querySelectorAll('#fMesCard .fsug').length;
   digita(p,'fDigDias','');const volta=p.d.querySelectorAll('#fMesCard .fsug').length;
   return {ok:dig==='11,12,13,14,15'&&sug===0&&volta===antes,obs:`dica antes: ${antes} dias · digitados: ${dig} · dica com os dígitos: ${sug} · dica depois de limpar: ${volta}`}});
+
+// ---------- MELHORES DATAS PELA QUANTIDADE (07/12/2026): sem primeiro dia, o Cartinhas procura as datas ----------
+const entDig=(p,id,v)=>{const i=p.d.getElementById(id);i.value=v;i.dispatchEvent(new p.w.Event('input',{bubbles:true}))};
+const planoDig=p=>Object.values(p.w.cartinhasTeste.fer.estado().ciclos).flatMap(c=>c.periodos||[]).map(x=>x.ini+'..'+x.fim+':'+x.estado);
+caso('Férias — melhores datas','Só a quantidade (30), sem primeiro dia: aparece a melhor data de cada mês do ciclo, uma marcada como "a melhor"; Marcar grava aquele período pelas regras de sempre e limpa os campos',()=>{
+  const p=abre('2026-12-07');comPlano(p);entDig(p,'fDigDias','30');
+  const linhas=[...p.d.querySelectorAll('#fDigSug tr[data-mes]')],melhor=linhas.filter(r=>/a melhor/.test(r.textContent));
+  const txt=p.T('fDigFim'),b=melhor[0]&&melhor[0].querySelector('[data-marcadig]'),alvo=b&&b.dataset.marcadig.replace('|','..');b&&b.click();
+  const marcou=!!alvo&&planoDig(p).includes(alvo+':planejado'),limpo=p.d.getElementById('fDigDias').value==='';
+  return {ok:/Não sabe o primeiro dia\?/.test(txt)&&linhas.length>=3&&melhor.length===1&&marcou&&limpo,obs:`${linhas.length} meses com data · a melhor: ${alvo} · marcou: ${marcou} · campos limpos: ${limpo}`}});
+caso('Férias — melhores datas','Quantidade menor que o saldo sem a concordância: nenhum mês serve e o aviso oferece concordar em dividir; concordando, a lista aparece e Marcar grava os 5 dias',()=>{
+  const p=abre('2026-12-07');comPlano(p);entDig(p,'fDigDias','5');const aviso=p.T('fDigSug'),bt=p.d.querySelector('#fDigSug [data-fdividir]');
+  bt&&bt.click();entDig(p,'fDigDias','5');const linhas=[...p.d.querySelectorAll('#fDigSug tr[data-mes]')];
+  const b=linhas[0]&&linhas[0].querySelector('[data-marcadig]'),alvo=b&&b.dataset.marcadig.replace('|','..');b&&b.click();
+  const ok=/Nenhum mês serve para 5 dias/.test(aviso)&&/Para tirar 5 dos 30 dias livres, é preciso dividir/.test(aviso)&&!!bt&&linhas.length>=3&&!!alvo&&planoDig(p).includes(alvo+':planejado');
+  return {ok,obs:`aviso: ${aviso.slice(0,90)}… · botão de concordar: ${!!bt} · depois: ${linhas.length} meses · marcou ${alvo}`}});
+caso('Férias — melhores datas','Quantidade maior que os dias livres avisa quantos há e não deixa marcar, com ou sem primeiro dia; com direito de 12 dias, 20 dias é demais',()=>{
+  const p=abre('2026-12-07');comPlano(p);clica(p,'[data-fdividir]')||0;entDig(p,'fDigIni','2027-01-11');entDig(p,'fDigDias','5');clica(p,'#fDigMarcar');
+  entDig(p,'fDigIni','');entDig(p,'fDigDias','26');const sem=p.T('fDigFim'),lista=p.d.querySelectorAll('#fDigSug tr').length;
+  entDig(p,'fDigIni','2027-03-01');const com=p.T('fDigFim'),desl=p.d.getElementById('fDigMarcar').disabled;
+  const q=abre('2026-12-07');comPlano(q);muda(q,'2025-03-15','direito','12');entDig(q,'fDigDias','20');const doze=q.T('fDigFim');
+  const ok=/você tem 25 dias livres para planejar: 26 é mais do que isso/.test(sem)&&lista===0&&/25 dias livres/.test(com)&&desl&&/você tem 12 dias livres para planejar: 20 é mais/.test(doze);
+  return {ok,obs:`sem primeiro dia: ${sem} · com primeiro dia: botão desligado ${desl} · direito 12: ${doze}`}});
+caso('Férias — melhores datas','Digitar a quantidade e ver as melhores datas não grava nada: o navegador, os meses e o plano ficam iguais até clicar em Marcar',()=>{
+  const p=abre('2026-12-07');comPlano(p);const antes=retratoDados(p);let gravou=0;const ls=p.w.localStorage.setItem.bind(p.w.localStorage);p.w.localStorage.setItem=(k,v)=>{gravou++;return ls(k,v)};
+  for(const n of ['30','12','5','40','']){entDig(p,'fDigDias',n)}p.w.localStorage.setItem=ls;const igual=retratoDados(p)===antes;
+  return {ok:igual&&gravou===0,obs:`dados iguais: ${igual} · gravações: ${gravou}`}});
+
+caso('Férias — calendário','O calendário mostra dois meses lado a lado, o mês e o seguinte, e o cartão do ciclo vem depois dele; as setas andam um mês',()=>{
+  const p=abre('2026-12-07');comPlano(p);const ms=()=>[...p.d.querySelectorAll('#fMesCard .f-mes h4')].map(h=>h.textContent).join(' | ');
+  const a=ms(),cal=p.d.getElementById('fMesCard'),ciclo=p.d.querySelector('#fPainel-planejar .f-ciclos [data-ciclo]');
+  const depois=!!ciclo&&!!(cal.compareDocumentPosition(ciclo)&p.w.Node.DOCUMENT_POSITION_FOLLOWING)&&!cal.contains(ciclo);
+  clica(p,'#fMesProx');const b=ms();
+  return {ok:a==='Dezembro de 2026 | Janeiro de 2027'&&b==='Janeiro de 2027 | Fevereiro de 2027'&&depois,obs:`ao abrir: ${a} · depois da seta: ${b} · ciclo abaixo do calendário: ${depois}`}});
 
 // ---------- SAÍDA ----------
 (async()=>{
