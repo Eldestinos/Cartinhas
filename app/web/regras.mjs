@@ -114,25 +114,26 @@ function calcDay(x,marcas){
   let worked=0,inter=0;for(let i=0;i+1<marks.length;i+=2){worked+=Math.max(0,marks[i+1]-marks[i]);if(i>0)inter+=Math.max(0,marks[i]-marks[i-1])}
   let desc=0;if(worked>J&&inter<60){desc=Math.min(60-inter,worked-J);worked-=desc}
   const odd=marks.length%2===1,carga=x.tipo==='util'?J:0;
-  const r={marks,worked,inter,desc,odd,carga,cred:0,irr:0,deb:0,extra:0,tol:0,fora:false};
+  const r={marks,worked,inter,desc,odd,carga,cred:0,irr:0,naut:0,deb:0,extra:0,tol:0,fora:false};
   if(x.d>todayISO||(x.d===todayISO&&(odd||!marks.length))||(x.futuro&&!marks.length)){r.fora=true;return r}
   if(x.tipo!=='util'){r.extra=worked;return r}  /* trabalho em folga/feriado/férias = hora extra paga, fora do banco */
   let diff=worked-carga;
   const he=x.srp&&x.srp.extra||0;if(he&&diff>0){r.extra=Math.min(he,diff);diff-=r.extra}  /* HE autorizada é paga: fica fora do banco */
   if(marks.length&&Math.abs(diff)<=10){r.tol=diff;diff=0}  /* tolerância de até 10 min por dia */
+  if(diff>0&&x.srp&&x.srp.semCred){r.naut=diff;diff=0}  /* o SRP não creditou este dia: a hora a mais fica fora do banco */
   if(diff>0){r.cred=Math.min(diff,120);r.irr=diff-r.cred}else r.deb=-diff;
   let ab=(x.abono!=null&&x.abono!=='')?(dur(x.abono)||0):(x.srp&&x.srp.abono||0);if(ab<0)ab=carga;if(ab&&r.deb){r.abono=Math.min(ab,r.deb);r.deb-=r.abono}
   return r;
 }
 
-/* index.html:490 */
+/* index.html:491 */
 function totals(useExc,srp,arr){
-  let cred=0,deb=0,irr=0;
-  for(const x of (arr||days)){const r=calcDay(x,srp?x.srpMarcas:undefined);cred+=r.cred;deb+=r.deb;irr+=r.irr}
-  return {cred,deb,irr,saldo:(useExc?cred:0)-deb};
+  let cred=0,deb=0,irr=0,naut=0;
+  for(const x of (arr||days)){const r=calcDay(x,srp?x.srpMarcas:undefined);cred+=r.cred;deb+=r.deb;irr+=r.irr;naut+=r.naut}
+  return {cred,deb,irr,naut,saldo:(useExc?cred:0)-deb};
 }
 
-/* index.html:647 */
+/* index.html:649 */
 function parseMeta(text){
   const g=re=>{const m=re.exec(text);return m?m[1]:null};
   const i=text.search(/\bGeral\b/);const s=i<0?'':text.slice(i);
@@ -141,7 +142,7 @@ function parseMeta(text){
     atraso:h(/Atraso\s+(\d+:\d{2})/),falta:h(/Falta\s+(\d+:\d{2})/),he:h(/HE N[ãa]o Autorizado\s+(\d+:\d{2})/),trab:h(/Trabalhada\s+(\d+:\d{2})/),carga:h(/Carga hor[áa]ria\s+(\d+:\d{2})/)};
 }
 
-/* index.html:654 */
+/* index.html:656 */
 function parseReport(text){
   const out=[];const L=text.split(/\r?\n/);
   const gi=L.findIndex(l=>/^\s*Geral\b/.test(l));const body=gi<0?L:L.slice(0,gi);
@@ -166,6 +167,7 @@ function parseReport(text){
       abono:toM(tm(/Total\s+(\d+:\d{2})/))||(/ABONO|Afastamento|Licen[çc]a|Atestado/i.test(occ)?-1:0),
       extra:/f[ée]rias|feriado|folga/i.test(occ)?0:toM(tm(/Extras\s+(\d+:\d{2})/))||0,
       comp:/COMP\.?\s*MENSAL\s*DEB/i.test(occ)?'deb':/COMP\.?\s*MENSAL\s*CRED/i.test(occ)?'cred':'',
+      credCH:tm(/Cr[ée]d\.\s*CH\s+(\d+:\d{2})/),naoAut:/EXCEDENTE\s+N[AÃ]O\s+AUTORIZADO/i.test(occ),
       lanc:(/Lan[çc]amento:\s*([^;]+)/i.exec(occ)||[])[1]||'',afast:((/Afastamento:\s*([^;]+)/i.exec(occ)||[])[1]||'').trim()};
     let t=head.match(/\d{1,2}:\d{2}/g)||[];
     let tipo='util';
@@ -183,10 +185,16 @@ function parseReport(text){
     else if(srp.comp==='cred')d.obs='Compensação de crédito (COMP. MENSAL CRED)';
     out.push(d);
   }
+  /* Crédito do dia no SRP. Quando a compensação do mês já está lançada no relatório (algum dia traz COMP. MENSAL
+     ou "Créd. CH"), o dia útil que ficou sem a marca de crédito não gera crédito: a hora a mais dele fica fora do
+     banco, como no SRP. O mesmo vale para o dia marcado EXCEDENTE NAO AUTORIZADO. Em relatório ainda sem a
+     compensação (mês em andamento), nada muda: o crédito segue contando até o SRP lançar. */
+  const lancada=out.some(o=>o.srp&&(o.srp.comp||o.srp.credCH));
+  for(const o of out)if(o.srp&&o.tipo==='util'&&(o.srp.naoAut||(lancada&&o.srp.comp!=='cred'&&!o.srp.credCH)))o.srp.semCred=true;
   return out.sort((a,b)=>a.d<b.d?-1:1);
 }
 
-/* index.html:702 */
+/* index.html:711 */
 function uneDias(antigos,novos,ym){
   const old=new Map(antigos.map(x=>[x.d,x]));
   const doMes=novos.filter(n=>n.d.slice(0,7)===ym);

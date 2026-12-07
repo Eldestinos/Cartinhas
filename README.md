@@ -58,6 +58,7 @@ As regras seguem a CLT e as orientações internas conhecidas; a confirmação v
 
 - Carga do dia vem do relatório (8h, 7h15 etc.); fins de semana, feriados e férias sem carga.
 - Crédito máximo de 2h por dia; o excedente é "crédito irregular" e não entra no saldo.
+- Em relatório com a compensação do mês lançada, o dia com hora a mais sem "Créd. CH" nem COMP. MENSAL CRED, ou marcado EXCEDENTE NAO AUTORIZADO, não gera crédito.
 - Passando da jornada, intervalo mínimo de 1h; o que faltar é descontado.
 - Tolerância de até 10 minutos por dia.
 - Turnos que passam da meia-noite são tratados como um dia só.
@@ -80,11 +81,11 @@ lado a lado. Veja [`app/LEIA-ME.md`](app/LEIA-ME.md).
 ## Versões
 
 A versão em uso aparece no rodapé da página e na Ajuda. O número segue `MAIOR.MENOR.CORREÇÃO`, e o histórico
-está em [`VERSOES.md`](VERSOES.md). A versão atual é a **2.3.0**.
+está em [`VERSOES.md`](VERSOES.md). A versão atual é a **2.3.1**.
 
 ## Testes
 
-`testes/auditoria.test.js` roda 232 situações num navegador simulado, incluindo importação do ponto, gravação de dados, Painel mensal, Ajuda e Programação de Férias:
+`testes/auditoria.test.js` roda 236 situações num navegador simulado, incluindo importação do ponto, gravação de dados, Painel mensal, Ajuda e Programação de Férias:
 
 ```
 cd testes
@@ -94,7 +95,7 @@ node auditoria.test.js ../index.html
 
 Termina com código de erro se algum caso falhar, e grava o detalhe em `testes/resultado.json`.
 
-Para rodar tudo, use o comando abaixo. Ele soma as 232 verificações do computador às 118 das outras suítes, com 350 ao todo.
+Para rodar tudo, use o comando abaixo. Ele soma as 236 verificações do computador às 118 das outras suítes, com 354 ao todo.
 
 ```
 cd app

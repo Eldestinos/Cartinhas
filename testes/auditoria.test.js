@@ -1536,6 +1536,41 @@ caso('Férias — marcação','Marcar 20 dias sem concordância nem venda: em ve
   const c2=cicloDe(q,'2025-03-15'),dividiu=c2.concordaFracionar===true&&c2.periodos.some(x=>x.ini==='2027-01-11'&&x.fim==='2027-01-25');
   return {ok:bts.length===2&&/dividir/.test(bts[0])&&/vender 10/.test(bts[1])&&vendeu&&bq.length===1&&dividiu,obs:`20 dias: ${bts.join(' | ')} · vendeu e marcou: ${vendeu} · 15 dias: ${bq.join(' | ')} · dividiu e marcou: ${dividiu}`}});
 
+// ---------- CRÉDITO QUE O SRP NÃO DEU (07/12/2026): dia sem a marca de crédito em mês com a compensação lançada ----------
+/* outubro fictício, já com a compensação lançada: um dia creditado com "Créd. CH", um débito, um dia com hora a mais
+   sem marca nenhuma, um marcado EXCEDENTE NAO AUTORIZADO e um creditado só com COMP. MENSAL CRED; no fim, a legenda */
+const relComp=()=>[L(5,10,'08:00 12:00 13:00 19:00','08:00','Inter Jornada 13:00; Créd. CH 02:00; COMP. MENSAL CRED; Assinado;'),
+  L(6,10,'12:00 18:00','08:00','Lançamento: COMP. MENSAL DEB; Inter Jornada 17:00; Assinado;'),
+  L(7,10,'08:00 12:00 13:00 18:30','08:00','Inter Jornada 14:00; Assinado;'),
+  L(8,10,'08:00 12:00 13:00 18:00','08:00','Inter Jornada 13:30; Crédito irregular 01:00; EXCEDENTE NAO AUTORIZADO; Assinado;'),
+  L(9,10,'08:00 12:00 13:00 17:40','08:00','Inter Jornada 14:00; COMP. MENSAL CRED; Assinado;'),
+  '500:COMP. MENSAL DEB; 501:COMP. MENSAL CRED; 601:EXCEDENTE NAO AUTORIZADO;','Geral Débito Crédito'].join('\n');
+const linhaAlts=(p,rot)=>{const d=[...p.d.querySelectorAll('#alts div')].find(x=>x.querySelector('span').textContent===rot);return d?d.querySelector('b').textContent:''};
+const semCredTag=(p,dd)=>{const tr=p.linha(dd);return !!tr&&[...tr.querySelectorAll('.tag')].some(t=>t.textContent==='sem crédito')};
+caso('Crédito do SRP','Mês com a compensação lançada: a hora a mais do dia que o SRP deixou sem crédito (sem marca, ou EXCEDENTE NAO AUTORIZADO) fica fora do banco; os dias com "Créd. CH" ou COMP. MENSAL CRED creditam',()=>{
+  const p=abre('2026-12-07');p.importa(relComp());p.mes('2026-10');
+  const c5=p.cel('05/10').cred,c7=p.cel('07/10').cred,c8=p.cel('08/10').cred,c9=p.cel('09/10').cred,d6=p.cel('06/10').deb;
+  const fora=linhaAlts(p,'Hora a mais sem crédito no SRP (não conta)'),cred=linhaAlts(p,'Créditos'),deb=linhaAlts(p,'Débitos'),saldo=p.T('big');
+  const tags=semCredTag(p,'07/10')&&semCredTag(p,'08/10')&&!semCredTag(p,'05/10')&&!semCredTag(p,'09/10');
+  const ok=/^0?2:00$/.test(c5)&&c7===''&&c8===''&&/^0?0:40$/.test(c9)&&/^0?2:00$/.test(d6)&&fora==='2h30'&&cred==='2h40'&&deb==='2h00'&&saldo==='+0h40'&&tags;
+  return {ok,obs:`05/10 crédito ${c5} · 07/10 "${c7}" · 08/10 "${c8}" · 09/10 ${c9} · 06/10 débito ${d6} · fora do banco ${fora} · créditos ${cred} · débitos ${deb} · saldo ${saldo} · etiqueta "sem crédito" só em 07 e 08: ${tags}`}});
+caso('Crédito do SRP','Mês em andamento, ainda sem a compensação no relatório: a hora a mais segue contando como crédito; só o dia marcado EXCEDENTE NAO AUTORIZADO fica de fora',()=>{
+  const p=abre('2026-12-07');p.importa([L(5,10,'08:00 12:00 13:00 19:00','08:00','Inter Jornada 13:00;'),L(6,10,'12:00 18:00','08:00','Inter Jornada 17:00;'),
+    L(7,10,'08:00 12:00 13:00 18:00','08:00','Inter Jornada 14:00; Crédito irregular 01:00; EXCEDENTE NAO AUTORIZADO;')].join('\n'));p.mes('2026-10');
+  const c5=p.cel('05/10').cred,c7=p.cel('07/10').cred,fora=linhaAlts(p,'Hora a mais sem crédito no SRP (não conta)'),saldo=p.T('big');
+  const ok=/^0?2:00$/.test(c5)&&!semCredTag(p,'05/10')&&c7===''&&semCredTag(p,'07/10')&&fora==='1h00'&&saldo==='0h00';
+  return {ok,obs:`05/10 crédito ${c5} (sem etiqueta: ${!semCredTag(p,'05/10')}) · 07/10 "${c7}" com etiqueta: ${semCredTag(p,'07/10')} · fora do banco ${fora} · saldo ${saldo}`}});
+caso('Crédito do SRP','Mês guardado com a leitura antiga é relido sozinho: o crédito que o SRP não deu sai do saldo, e a batida corrigida à mão fica',()=>{
+  const p=abre('2026-12-07');p.importa(relComp());p.mes('2026-10');p.marcas('06/10','12:00 18:30');
+  const m=p.w.cartinhasTeste.estado().months['2026-10'];for(const x of m.days)if(x.srp)delete x.srp.semCred;m.meta.pv=5;
+  p.w.cartinhasTeste.relerMeses();const d7=diaP(p,'2026-10-07'),d6=diaP(p,'2026-10-06');p.mes('2026-10');
+  const ok=!!(d7.srp&&d7.srp.semCred)&&String(d6.marcas).split(' ').filter(Boolean).join(' ')==='12:00 18:30'&&p.cel('07/10').cred===''&&p.T('big')==='+1h10';
+  return {ok,obs:`07/10 sem crédito depois de reler: ${!!(d7.srp&&d7.srp.semCred)} · batida digitada em 06/10: ${d6.marcas} · saldo ${p.T('big')}`}});
+caso('Crédito do SRP','Dia digitado à mão e a calculadora não mudam: sem relatório, a hora a mais conta como crédito até 2 h',()=>{
+  const p=abre('2026-12-07');p.importa(relComp());p.mes('2026-10');const antes=p.T('big');
+  p.marcas('13/10','08:00 12:00 13:00 18:00');const c=p.cel('13/10').cred;
+  return {ok:/^0?1:00$/.test(c)&&!semCredTag(p,'13/10')&&p.T('big')==='+1h40',obs:`saldo antes ${antes} · 13/10 digitado: crédito ${c}, sem etiqueta: ${!semCredTag(p,'13/10')} · saldo ${p.T('big')}`}});
+
 // ---------- SAÍDA ----------
 (async()=>{
 for(const {id,grupo,nome,fn} of CASOS){

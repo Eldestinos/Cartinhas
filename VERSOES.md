@@ -1,7 +1,7 @@
 # Versões do Cartinhas
 
 A versão em uso aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo
-`Cartinhas 2.3.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
+`Cartinhas 2.3.1 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
 
 ## Como o número funciona
 
@@ -17,6 +17,14 @@ A versão do programa não é a versão do arquivo de dados. O `cartinhas-dados.
 formato próprio, que só muda quando o arquivo passa a guardar algo novo.
 
 ## Histórico
+
+### 2.3.1 — 07/12/2026
+
+- Conserto no saldo: em mês com a compensação já lançada no relatório, o dia com hora a mais que o SRP deixou sem
+  crédito (sem **Créd. CH**, ou marcado EXCEDENTE NAO AUTORIZADO) não soma mais no banco. Antes o Cartinhas creditava
+  esses dias, e o saldo ficava maior que o do SRP.
+- Esses dias ganham a etiqueta **sem crédito**, e o total aparece em **Hora a mais sem crédito no SRP (não conta)**.
+- Os meses já importados são relidos sozinhos. O mês em andamento, ainda sem a compensação, não muda.
 
 ### 2.3.0 — 07/12/2026
 

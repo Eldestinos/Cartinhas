@@ -74,7 +74,7 @@ Guarde uma cópia de `cartinhas-dados.json` e, se já usar férias, salve també
 
 **Termos de busca** — versão, qual versão, número da versão, versão instalada, versão atual, minha versão é a mais nova, estou atualizado, saber se atualizou, rodapé, 2.1.0, histórico de versões, o que mudou, novidades.
 
-O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.3.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
+O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.3.1 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
 
 <a id="falta-botao"></a>
 
@@ -220,9 +220,11 @@ O × remove a linha do dia. Na tela de importação, **Apagar tudo**, com confir
 
 ### Por que nem toda hora a mais vira crédito?
 
-**Termos de busca** — crédito irregular, passou de 2h, hora extra autorizada, HE, excedentes, dez minutos, trabalhei três horas a mais, fiquei até mais tarde e não somou, limite de duas horas por dia, hora extra não entrou no banco, por que cortou meu crédito, tolerância de minutos na batida, saí oito minutos depois conta, teto de crédito diário, horas acima do limite não somam, fiz serão e creditou pouco, hora extra paga conta no banco, máximo que posso acumular por dia, apareceu irregular no meu dia, trabalhei a mais e creditou menos.
+**Termos de busca** — crédito irregular, passou de 2h, hora extra autorizada, HE, excedentes, dez minutos, trabalhei três horas a mais, fiquei até mais tarde e não somou, limite de duas horas por dia, hora extra não entrou no banco, por que cortou meu crédito, tolerância de minutos na batida, saí oito minutos depois conta, teto de crédito diário, horas acima do limite não somam, fiz serão e creditou pouco, hora extra paga conta no banco, máximo que posso acumular por dia, apareceu irregular no meu dia, trabalhei a mais e creditou menos, excedente não autorizado, hora a mais sem crédito no SRP, etiqueta sem crédito no dia, o srp não creditou meu dia, he não autorizada, créd ch, meu saldo está maior que o do srp, saldo diferente do relatório.
 
-O Cartinhas desconta a hora extra autorizada identificada no relatório e soma até duas horas de crédito por dia ao saldo do banco. O que passa desse limite aparece como **crédito irregular**. Após os ajustes do dia, diferenças de até dez minutos com batidas podem entrar como tolerância. O SRP é a referência do registro.
+O Cartinhas desconta a hora extra autorizada identificada no relatório e soma até duas horas de crédito por dia ao saldo do banco. O que passa desse limite aparece como **crédito irregular**. Após os ajustes do dia, diferenças de até dez minutos com batidas podem entrar como tolerância.
+
+Quando o relatório já traz a compensação do mês lançada (dias com **Créd. CH** ou **COMP. MENSAL**), o dia com hora a mais que o SRP deixou sem crédito não soma no banco. O mesmo vale para o dia marcado **EXCEDENTE NAO AUTORIZADO**. Esses dias ganham a etiqueta **sem crédito** na tabela, e o total aparece em **Hora a mais sem crédito no SRP (não conta)**. No mês em andamento, enquanto o relatório ainda não traz a compensação, a hora a mais segue contando, e o saldo pode diminuir quando o SRP fechar o mês. O SRP é a referência do registro.
 
 <a id="intervalo"></a>
 
