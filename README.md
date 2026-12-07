@@ -40,15 +40,15 @@ aprovadas na tabela.
 2. Na primeira vez, informe a **data de admissão**. Os ciclos (aquisitivo e concessivo) saem dela.
    Já tinha um plano em outro computador? Use **Restaurar de uma cópia**.
 3. No topo ficam o **Período concessivo**, um resumo do saldo e a faixa do prazo, sempre à vista. Abaixo,
-   quatro abas: **Planejar** (use **Marcar período** e clique no primeiro e no último dia no calendário),
-   **Comparar datas** (**Dica de Ouro**, dicas mês a mês e melhor combinação), **Meus períodos** (o cartão do
-   período, com **Direito, abono e fracionamento**, e o histórico de férias) e **Pedido à chefia** (**Opções e
-   direitos** e o e-mail).
+   quatro abas, na ordem do caminho: **Comparar datas** (**Dica de Ouro**, dicas mês a mês e melhor combinação),
+   **Planejar** (use **Marcar período** e clique no primeiro e no último dia no calendário), **Pedido à chefia**
+   (o e-mail, já com os períodos marcados, e **Opções e direitos**) e **Meus períodos** (o cartão do período, com
+   **Direito, abono e fracionamento**, e o histórico de férias).
    A faixa do prazo só aparece enquanto há dias a programar.
 4. O botão **Configurações e cópia**, no topo, guarda as **Datas do Populis, se você souber**, a jornada, os
    feriados da lotação, a data de admissão e a cópia do plano.
-5. Use **Preparar e-mail para o chefe** em **Pedido à chefia** ou **Preparar e-mail** na linha de um período.
-   Confira as escolhas e selecione **Gerar rascunho** e **Copiar e-mail** para revisar e enviar pelo seu e-mail.
+5. Em **Pedido à chefia**, o e-mail já chega com os períodos marcados; **Preparar e-mail** na linha de um período
+   leva até lá com só aquele período. Confira as escolhas e selecione **Gerar rascunho** e **Copiar e-mail** para revisar e enviar pelo seu e-mail.
 6. Após a confirmação do gestor, use **Aprovado no Populis** no período. Em **Meus períodos**, confira os períodos
    importados do SRP, acrescente férias já tiradas e use **Lançar na tabela** para aplicar um período aprovado ao ponto.
 
@@ -83,11 +83,11 @@ lado a lado. Veja [`app/LEIA-ME.md`](app/LEIA-ME.md).
 ## Versões
 
 A versão em uso aparece no rodapé da página. O número segue `MAIOR.MENOR.CORREÇÃO`, e o histórico
-está em [`VERSOES.md`](VERSOES.md). A versão atual é a **3.0.1**.
+está em [`VERSOES.md`](VERSOES.md). A versão atual é a **3.1.0**.
 
 ## Testes
 
-`testes/auditoria.test.js` roda 261 situações num navegador simulado, incluindo importação do ponto, gravação de dados, Painel mensal e Programação de Férias:
+`testes/auditoria.test.js` roda 262 situações num navegador simulado, incluindo importação do ponto, gravação de dados, Painel mensal e Programação de Férias:
 
 ```
 cd testes
@@ -97,7 +97,7 @@ node auditoria.test.js ../index.html
 
 Termina com código de erro se algum caso falhar, e grava o detalhe em `testes/resultado.json`.
 
-Para rodar tudo, use o comando abaixo. Ele soma as 261 verificações do computador às 118 das outras suítes, com 379 ao todo.
+Para rodar tudo, use o comando abaixo. Ele soma as 262 verificações do computador às 118 das outras suítes, com 380 ao todo.
 
 ```
 cd app

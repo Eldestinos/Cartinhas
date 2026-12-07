@@ -67,11 +67,11 @@ Guarde uma cópia de `cartinhas-dados.json` e, se já usar férias, salve també
 
 **Passos**
 1. Role a página até o fim.
-2. Leia o número no rodapé, no formato `Cartinhas 3.0.1 · 07/12/2026`.
+2. Leia o número no rodapé, no formato `Cartinhas 3.1.0 · 07/12/2026`.
 
 **Resultado esperado** — Você vê a versão e a data da edição aberta.
 
-O número aparece no rodapé da página, por exemplo `Cartinhas 3.0.1 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
+O número aparece no rodapé da página, por exemplo `Cartinhas 3.1.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
 
 <a id="falta-botao"></a>
 
@@ -417,12 +417,12 @@ Depois de conectar e gravar os dados, copie `cartinhas-dados.json` pelo Explorad
 **Passos**
 1. Clique em **Férias** no cabeçalho.
 2. Informe a **Data de admissão** e clique em **Calcular os períodos**.
-3. Escolha o **Período concessivo** no topo. Ele vale para as quatro abas: **Planejar**, **Comparar datas**, **Meus períodos** e **Pedido à chefia**.
+3. Escolha o **Período concessivo** no topo. Ele vale para as quatro abas, que seguem o caminho de quem programa: **Comparar datas** (pensar), **Planejar** (marcar), **Pedido à chefia** (o e-mail) e **Meus períodos** (acompanhar). A aba Férias abre em **Comparar datas**.
 4. Em **Planejar**, clique em **Marcar período** para ir ao calendário.
 
 **Resultado esperado** — O resumo do topo mostra os dias livres, planejados, aprovados e já tirados, e o calendário fica pronto para marcar.
 
-Clique em **Férias** no cabeçalho. Para começar, informe a **Data de admissão** e clique em **Calcular os períodos**. Escolha o **Período concessivo** no topo e, em **Planejar**, clique em **Marcar período** para ir ao calendário. Em **Comparar datas** ficam a **Dica de Ouro** e as dicas mês a mês. Em **Meus períodos**, confirme os períodos que vieram do SRP, acrescente férias já tiradas ou lance na tabela períodos aprovados. Em **Pedido à chefia**, registre venda de dias, 13º e adiantamento e prepare o e-mail. No botão **Configurações e cópia**, no topo, confira **Sua jornada e o seu calendário**, incluindo repouso semanal, UF e feriados da lotação. Nessa mesma aba ficam os dados do Populis e a cópia do plano. Clique em **Ponto** para voltar ao banco de horas.
+Clique em **Férias** no cabeçalho. Para começar, informe a **Data de admissão** e clique em **Calcular os períodos**. Escolha o **Período concessivo** no topo. A aba abre em **Comparar datas**, com a **Dica de Ouro** e as dicas mês a mês. Em **Planejar**, clique em **Marcar período** para ir ao calendário. Em **Pedido à chefia**, o e-mail já vem com os períodos marcados: registre venda de dias, 13º e adiantamento e gere o rascunho. Em **Meus períodos**, confirme os períodos que vieram do SRP, acrescente férias já tiradas ou lance na tabela períodos aprovados. No botão **Configurações e cópia**, no topo, confira **Sua jornada e o seu calendário**, incluindo repouso semanal, UF e feriados da lotação. Nessa mesma aba ficam os dados do Populis e a cópia do plano. Clique em **Ponto** para voltar ao banco de horas.
 
 <a id="numeros-ciclo"></a>
 
@@ -711,14 +711,14 @@ Em **Configurações e cópia**, use **Salvar cópia do plano** para gerar `cart
 **Termos de busca** — email, e-mail, gestor, solicitação, mandar férias, ticar opções, como você quer marcar, escrever mensagem pedindo as férias, modelo de pedido de férias, texto pronto para o gerente, como aviso meu superior das datas, gerar rascunho do pedido, copiar o texto e colar no outlook, o cartinhas envia o pedido sozinho, trocar o nome na assinatura, mudei as datas e o texto desatualizou, gerar de novo ou manter meu texto, pedir orientação antes de escolher datas, carta para o chefe sobre as férias, redigir o pedido de férias, comunicar as férias por escrito.
 
 **Passos**
-1. Em **Férias**, clique em **Preparar e-mail para o chefe**, abaixo da faixa.
-2. Tique as opções em **Como você quer marcar suas férias?**.
+1. Em **Férias**, abra a aba **Pedido à chefia**. O e-mail já está lá, com os períodos que você marcou.
+2. Confira e tique as opções em **Como você quer marcar suas férias?**.
 3. Clique em **Gerar rascunho** e depois em **Copiar e-mail**.
 4. Cole no seu e-mail, troque [Nome] pela sua assinatura e revise antes de enviar.
 
 **Resultado esperado** — O Cartinhas monta o assunto e o texto. Ele não envia nada.
 
-Clique em **Preparar e-mail para o chefe** na aba **Pedido à chefia** ou abaixo da faixa do prazo. Em **Meus períodos**, você também pode usar **Preparar e-mail** na linha de um período para abrir a janela com aquele período já marcado. Na janela **Como você quer marcar suas férias?**, tique as opções e leia a explicação ao lado de cada uma. Se ainda estiver escolhendo as datas, gere um pedido de orientação sem selecionar períodos. **Gerar rascunho** monta o assunto e o texto em três blocos numerados (o período, o que você está pedindo, com SIM, NÃO ou A DECIDIR em cada item, e o que pede para confirmar), que você pode editar. Use **Copiar e-mail**, cole no seu e-mail, troque [Nome] pela sua assinatura, preencha o endereço do gestor e revise antes de enviar. Se mudar uma escolha depois de gerar, clique em **Gerar de novo** para atualizar o texto ou em **Manter o meu texto** se já fez o ajuste à mão. A aprovação das datas e o lançamento no ponto continuam em seus próprios passos.
+O e-mail fica dentro da aba **Pedido à chefia** e já chega preenchido: os períodos planejados e aprovados que ainda não passaram vêm marcados, e venda de dias, 13º e adiantamento vêm do painel **Opções e direitos**. Enquanto você não mexe nele, ele acompanha o plano; depois de mexer, períodos marcados mais tarde entram marcados e as suas escolhas ficam. **Recomeçar com os dados do plano** desfaz as mudanças. Em **Meus períodos**, **Preparar e-mail** na linha de um período leva à aba com só aquele período marcado. Os cartões de prazo urgente também levam até lá. Em **Como você quer marcar suas férias?**, tique as opções e leia a explicação ao lado de cada uma. Se ainda estiver escolhendo as datas, gere um pedido de orientação sem selecionar períodos. **Gerar rascunho** monta o assunto e o texto em três blocos numerados (o período, o que você está pedindo, com SIM, NÃO ou A DECIDIR em cada item, e o que pede para confirmar), que você pode editar. Use **Copiar e-mail**, cole no seu e-mail, troque [Nome] pela sua assinatura, preencha o endereço do gestor e revise antes de enviar. Se mudar uma escolha depois de gerar, clique em **Gerar de novo** para atualizar o texto ou em **Manter o meu texto** se já fez o ajuste à mão. A aprovação das datas e o lançamento no ponto continuam em seus próprios passos.
 
 <a id="decimo"></a>
 

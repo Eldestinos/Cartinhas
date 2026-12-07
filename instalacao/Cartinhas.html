@@ -202,7 +202,7 @@ button.fcol:hover{border-color:var(--b)}button.fcol[disabled]{cursor:default}
 .fsem{color:var(--mut)}tr.fsem td{color:var(--mut);font-style:italic}
 .ffaixa{position:sticky;top:0;z-index:3;background:var(--bb);color:#fff;border-radius:12px;padding:12px 16px;margin:12px 0;box-shadow:0 4px 14px #0003}
 .ffaixa .fn{font:800 clamp(17px,2.4vw,22px)/1.25 "Inter Tight",system-ui,sans-serif}.ffaixa .fcic{display:block;font-size:13px;opacity:.85}
-.ffaixa-det{background:light-dark(#e7f0f8,#1d2c3a);border-radius:12px;padding:10px 14px;margin:-4px 0 12px;font-size:14px}.ffaixa-det p{margin:4px 0}
+.ffaixa-det:empty{display:none}.ffaixa-det{background:light-dark(#e7f0f8,#1d2c3a);border-radius:12px;padding:10px 14px;margin:-4px 0 12px;font-size:14px}.ffaixa-det p{margin:4px 0}
 .ffaixa.fx-ok{background:light-dark(#0a7a3d,#1f5c3b)}.ffaixa.fx-urg{background:light-dark(#b3141a,#7a2c2f)}
 .fcardx{border-radius:12px;padding:12px 14px;margin:10px 0;border-left:5px solid}.fcardx p{margin:6px 0}.fcardx button{min-height:38px}
 .fx-urgente{background:light-dark(#fde2e2,#3d2426);border-color:var(--neg)}.fx-atencao{background:light-dark(#fff1bf,#3a3200);border-color:#c99700}.fx-info{background:light-dark(#e7f0f8,#1d2c3a);border-color:var(--b)}
@@ -1074,7 +1074,7 @@ const FERIAS_REGRAS={FERIAS_PARAM,FERIAS_DIREITOS,fSoma,fDias,fDur,fAniv,fCiclo,
    ===================================================================================== */
 /* versão do programa: muda a cada publicação e está descrita em VERSOES.md. Aparece no rodapé; o
    atualizar.bat lê o número desta linha. Não confundir com VERSAO_ARQ, que é o formato do arquivo de dados. */
-const VERSAO='3.0.1',VERSAO_DATA='2026-12-07';
+const VERSAO='3.1.0',VERSAO_DATA='2026-12-07';
 {const t='Cartinhas '+VERSAO+' · '+VERSAO_DATA.split('-').reverse().join('/');$('versaoTxt').textContent=t+' · ferramenta de apoio, não oficial'}
 /* aberto em janela própria (atalho com --app), o Cartinhas ocupa a tela toda. O navegador ignora o pedido de abrir
    maximizado quando já está aberto, então a página pede o tamanho, uma vez por janela. Numa aba comum nada acontece. */
@@ -1988,8 +1988,7 @@ function htmlFaixa(cs,ctx){
   /* fixo no topo só o essencial; o resto rola, para a faixa não cobrir a tela de quem usa celular ou janela estreita */
   /* tudo em dia: sem faixa colorida; o aviso vira uma linha no resumo do topo */
   const ok=fx.tipo==='ok'?`<p class="f-ok" id="fFaixa" role="status" aria-live="polite">✓ <span class="fcic">${esc(nomeCiclo(fx.c))}:</span> <b class="fn">${esc(textoFaixa(fx))}</b></p>`:'';
-  return [ok?'':`<div class="ffaixa ${nivel}" id="fFaixa" role="status" aria-live="polite"><span class="fcic">${esc(nomeCiclo(fx.c))}</span> <b class="fn">${esc(textoFaixa(fx))}</b></div>`,`<div class="ffaixa-det f-acao-aviso" id="fFaixaDet">${det||lim?`<details class="f-divulgacao" data-fdet="prazo"><summary>Entenda o prazo destas férias</summary>${det?`<p>${det}</p>`:''}${lim}</details>`:''}
-<div class="row"><button type="button" data-fx="email">✉️ Preparar e-mail para o chefe</button></div></div>
+  return [ok?'':`<div class="ffaixa ${nivel}" id="fFaixa" role="status" aria-live="polite"><span class="fcic">${esc(nomeCiclo(fx.c))}</span> <b class="fn">${esc(textoFaixa(fx))}</b></div>`,`<div class="ffaixa-det f-acao-aviso" id="fFaixaDet">${det||lim?`<details class="f-divulgacao" data-fdet="prazo"><summary>Entenda o prazo destas férias</summary>${det?`<p>${det}</p>`:''}${lim}</details>`:''}</div>
 ${cardsFaixa(fx,outro).map(k=>`<div class="fcardx fx-${k.nivel}" role="${k.nivel==='urgente'?'alert':'status'}"><b>${ICONE[k.nivel]} ${k.nivel==='urgente'?'Urgente: ':''}${esc(k.titulo)}</b><p>${k.texto}</p>${k.acao?`<button type="button" data-fx="${k.acao}">${esc(k.rotulo)}</button>`:''}</div>`).join('')}`,ok]}
 
 /* ---- datas do Populis: só quando a pessoa sabe e informa, com a origem ---- */
@@ -2075,13 +2074,23 @@ function fCicloEmail(cs){const cand=[...cs.emConcessivo];if(cs.emAquisitivo&&!ca
   const sel=fFocoSel&&cand.find(c=>c.chave===fFocoSel);if(sel)return sel;
   /* o e-mail é sobre o período que está aberto na tela: é nele que a pessoa marcou as opções e as datas */
   return fCicloFoco(cs)||cand.find(c=>(dadosCiclo(c,false).periodos||[]).some(p=>p.estado!=='usufruido'&&p.fim>=todayISO))||cand[0]||null}
-function abreEmail(ciclo,periodo){const c=ciclo||fCicloEmail(ciclosAgora());if(!c)return;const d=dadosCiclo(c,false),o=d.opcoes||{},s=fSaldo(c,d,null,todayISO);
+function iniciaEmail(c,periodo){const d=dadosCiclo(c,false),o=d.opcoes||{},s=fSaldo(c,d,null,todayISO);
   const ps=(d.periodos||[]).filter(p=>p.estado!=='usufruido'&&p.fim>=todayISO);
   fEmail={chave:c.chave,sel:new Set(ps.filter(p=>!periodo||p.id===periodo).map(p=>p.id)),
     abono:d.abonoInformado&&d.abono>0?'sim':(o.abono&&o.abono.estado==='pretendo'?'sim':'decidir'),abonoDias:d.abono||Math.floor(s.direito*FERIAS_PARAM.abonoFracao+1e-9),
     decimo:o.decimo&&o.decimo.escolha==='ferias'?'sim':o.decimo&&o.decimo.escolha==='fora'?'nao':'decidir',decimoPer:(o.decimo&&o.decimo.periodo)||null,
-    adiant:(o.adiantamento&&o.adiantamento.escolha)||'decidir',parcelas:(o.adiantamento&&o.adiantamento.parcelas)||'',orientar:true,rascunho:null};
-  renderFerias()}
+    adiant:(o.adiantamento&&o.adiantamento.escolha)||'decidir',parcelas:(o.adiantamento&&o.adiantamento.parcelas)||'',orientar:true,rascunho:null,
+    conhecidos:new Set(ps.map(p=>p.id)),mexeu:!!periodo}}
+/* o e-mail mora na aba Pedido à chefia; abrir leva até lá (no período concessivo daquele período aquisitivo) */
+function abreEmail(ciclo,periodo){const cs=ciclosAgora(),c=ciclo||fCicloEmail(cs);if(!c)return;
+  if(c.chave!==fCicloFoco(cs)?.chave)fFocoSel=c.chave;
+  if(periodo||!fEmail||fEmail.chave!==c.chave)iniciaEmail(c,periodo);
+  /* período aquisitivo que não está na escolha do topo (ex.: prazo vencido): o e-mail fica nele até a pessoa trocar o topo */
+  const f=fCicloFoco(cs);if(f&&f.chave!==c.chave)fEmail.fixoEm=f.chave;
+  fAba='pedido';renderFerias();const e=$('fEmail');e?.scrollIntoView?.({block:'start'});e?.querySelector('input,select,button')?.focus({preventScroll:true})}
+/* a cada desenho: sem mexida, o e-mail segue o plano; com mexida, períodos novos entram marcados */
+function sincronizaEmail(c){if(!c)return;const E=fEmail;if(E&&E.fixoEm===c.chave)return;if(!E||E.chave!==c.chave||(!E.mexeu&&!E.rascunho)){iniciaEmail(c);return}
+  for(const p of (dadosCiclo(c,false).periodos||[]))if(p.estado!=='usufruido'&&p.fim>=todayISO&&!E.conhecidos.has(p.id)){E.conhecidos.add(p.id);E.sel.add(p.id)}}
 const juntaE=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
 function textoEmail(c,E,s,fx){const d=dadosCiclo(c,false),ps=(d.periodos||[]).filter(p=>E.sel.has(p.id)).sort((a,b)=>a.ini<b.ini?-1:1);
   const tot=ps.reduce((a,p)=>a+fDur(p),0),L=['Olá,',''];
@@ -2136,7 +2145,7 @@ ${tri('adiant','🏦 Receber um adiantamento de férias',EXPL.adiant,`<label cla
 <label class="fchk"><input type="checkbox" data-fe="orientar"${E.orientar?' checked':''}> Pedir orientação sobre o que está "a decidir"</label>
 <div class="fitem-op"><h4>Resumo</h4><ul class="floc">${resumo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${avisos.map(t=>`<p class="fnat fnat-aviso">${esc(t)}</p>`).join('')}</div>
 <h4>3. Rascunho</h4>${E.erro?`<p class="fnat fnat-aviso" id="fEmErro" role="alert">${esc(E.erro)}</p>`:''}${st.velho?`<p class="fnat fnat-aviso" id="fEmVelho" role="status">${st.editado?'Você mudou as escolhas depois de gerar o rascunho, e o texto abaixo, com a sua edição, ainda segue as escolhas antigas. Gere de novo para o texto acompanhar as escolhas (a sua edição será substituída), ou mantenha o seu texto se você já o ajustou.':'Você mudou as escolhas depois de gerar o rascunho: o texto abaixo ainda segue as escolhas antigas. Gere de novo para atualizar.'}</p>`:''}
-<div class="row"><button type="button" class="pri" data-fx="gerar">${!E.rascunho?'Gerar rascunho':st.velho&&st.editado?'Gerar de novo (substitui a sua edição)':'Gerar de novo'}</button>${st.velho&&st.editado?'<button type="button" data-fx="manter">Manter o meu texto</button>':''}<button type="button" data-fx="email-fecha">Fechar</button></div>
+<div class="row"><button type="button" class="pri" data-fx="gerar">${!E.rascunho?'Gerar rascunho':st.velho&&st.editado?'Gerar de novo (substitui a sua edição)':'Gerar de novo'}</button>${st.velho&&st.editado?'<button type="button" data-fx="manter">Manter o meu texto</button>':''}<button type="button" data-fx="email-fecha">Recomeçar com os dados do plano</button></div>
 ${E.rascunho?`<label class="fcampo">Assunto<input id="fEmAssunto" value="${esc(E.rascunho.assunto)}"></label>
 <label class="fcampo">Texto<textarea id="fEmCorpo" rows="16">${esc(E.rascunho.corpo)}</textarea></label>
 <p class="msg">Confira o texto, troque [Nome] pela sua assinatura e ponha o endereço do seu gestor no seu e-mail.</p>
@@ -2169,8 +2178,8 @@ function acaoFx(t){const a=t.dataset.fx,cs=ciclosAgora();
   if(a==='ver-datas'){abreAbaFerias('comparar');const e=$('fDicas');if(e)e.scrollIntoView?.({block:'start'});return}
   if(a==='email'){abreEmail();return}
   if(a==='email-periodo'){abreEmail(cicloDoCartao(t),t.closest('[data-pid]').dataset.pid);return}
-  if(a==='email-fecha'){fechaDialogoFerias();return}
-  if(a==='ir-calendario'){if(fEmail)fechaDialogoFerias();abreAbaFerias('planejar');mostraCalendario();return}
+  if(a==='email-fecha'){fEmail=null;renderFerias();$('fEmail')?.querySelector('input,select,button')?.focus();return}
+  if(a==='ir-calendario'){abreAbaFerias('planejar');mostraCalendario();return}
   if(a==='nao-antecipa'){const c=cicloDoCartao(t);if(c)naoAntecipa(c);return}
   if(a==='nao-antecipa-email'&&fEmail){fEmail.decimo='nao';fEmail.adiant='nao';fEmail.parcelas='';fEmail.decimoPer=null;renderFerias();return}
   if(a==='gerar'){geraEmail();return}
@@ -2181,7 +2190,7 @@ function campoFx(t){
     if(t.dataset.fd!=='fonteDatas'&&v&&!dataOk(v))return;
     mudaFerias(()=>{const d=dadosCiclo(c,true);d[t.dataset.fd]=v||null});return}
   if(t.dataset.fo){const c=cicloDoCartao(t);if(c)mudaOpcao(c,t.dataset.fo,t.value);return}
-  if(t.dataset.fe&&fEmail){const k=t.dataset.fe,E=fEmail;
+  if(t.dataset.fe&&fEmail){const k=t.dataset.fe,E=fEmail;E.mexeu=true;
     if(k==='sel'){if(t.checked)E.sel.add(t.value);else{E.sel.delete(t.value);if(E.decimoPer===t.value)E.decimoPer=null}}
     else if(k==='orientar')E.orientar=t.checked;
     else if(k==='abonoDias')E.abonoDias=+t.value;
@@ -2236,10 +2245,10 @@ function htmlSobrepostos(c){const quem=p=>`<b>${br(p.ini)} a ${br(p.fim)}</b> ($
       :`${quem(meu)} deste período aquisitivo tem ${nDias(x.dias)} em comum com ${quem(outro)}, registrado no ${oc?esc(nomeCiclo(oc).toLowerCase()):'período aquisitivo iniciado em '+br(outro.chave)}. Os mesmos dias estão contando nos dois períodos aquisitivos.`} Nada foi apagado: confira no Populis ${mesmo?'qual registro vale':'de qual período aquisitivo esses dias são'} e, na lista abaixo, use Apagar ou Desfazer a confirmação no registro que não vale.</p>`}).join('')}
 /* aba Pedido à chefia: o que pedir junto com as férias e o e-mail. As opções são as mesmas do cartão antigo, uma por
    período concessivo, e só a do período aberto aparece. */
-function htmlPedido(ativos,foco){
-  return `<div class="fcard"><h3>Pedido à chefia</h3><p class="msg">Registre o que vai pedir junto com as férias (venda de dias, 13º e adiantamento) e prepare o e-mail. O texto usa os períodos e as escolhas do período concessivo aberto no topo.</p>
-<div class="row"><button type="button" class="pri" data-fx="email">✉️ Preparar e-mail para o chefe</button></div></div>
-${ativos.map(c=>{const d=dadosCiclo(c,false),s=fSaldo(c,d,pendencias(c),todayISO);return `<div class="f-pedido" data-ciclo="${c.chave}"${c===foco?'':' hidden'}>${htmlOpcoes(c,d,s,true)}</div>`}).join('')}`}
+function htmlPedido(ativos,foco,cs,ctx){
+  return `<p class="msg">✉️ O e-mail para o chefe já chega com os períodos que você marcou em <b>Planejar</b> e com as escolhas de venda de dias, 13º e adiantamento. Confira, ajuste o que quiser e gere o rascunho.</p>
+${fEmail&&cs?htmlEmail(cs,ctx):''}
+${ativos.map(c=>{const d=dadosCiclo(c,false),s=fSaldo(c,d,pendencias(c),todayISO);return `<div class="f-pedido" data-ciclo="${c.chave}"${c===foco?'':' hidden'}>${htmlOpcoes(c,d,s,false)}</div>`}).join('')}`}
 function htmlCiclo(c,visivel){
   const d=dadosCiclo(c,false),hoje=todayISO,pend=pendencias(c),s=fSaldo(c,d,pend,hoje);
   const emCo=c.coIni<=hoje&&hoje<=c.coFim;
@@ -2341,8 +2350,8 @@ function htmlRebase(){const r=fRebase,novos=fCiclos(r.campo==='admissao'?r.v:fer
 <div class="row"><button type="button" class="pri" id="fRbOk">Confirmar a mudança</button><button type="button" id="fRbCancela">Cancelar</button></div></div>`}
 /* abas da Programação de Férias. O painel 'historico' é Meus períodos: guarda o id antigo, que outros trechos usam.
    Configurações e cópia não fica na barra: abre pelo botão do topo, que leva o mesmo id fAba-config. */
-const fAbas=[['planejar','Planejar'],['comparar','Comparar datas'],['historico','Meus períodos'],['pedido','Pedido à chefia'],['config','Configurações e cópia']];
-let fLimpaConf=null,fAba='planejar',fUsRascunho=null,fAdmRascunho=null,fVoltarFoco=null;
+const fAbas=[['comparar','Comparar datas'],['planejar','Planejar'],['pedido','Pedido à chefia'],['historico','Meus períodos'],['config','Configurações e cópia']];
+let fLimpaConf=null,fAba='comparar',fUsRascunho=null,fAdmRascunho=null,fVoltarFoco=null;
 function abreAbaFerias(aba,focar=false){
   fAba=aba;
   for(const [id] of fAbas){
@@ -2368,7 +2377,7 @@ function htmlHistorico(cs){
 ${htmlFila(cs)}${ciclos.length?ciclos.map(c=>{const sobre=htmlSobrepostos(c);return `<div class="fcard" data-ciclo="${c.chave}"><h3>${esc(nomeCiclo(c))}</h3>${sobre?'<p class="msg"><b>Saldo provisório:</b> há períodos que se sobrepõem.</p>'+sobre:''}${htmlPeriodos(dadosCiclo(c,false),c,true)}${limpar(c)}</div>`}).join(''):'<div class="fcard"><p class="msg">Nenhum período registrado.</p></div>'}`}
 function fechaDialogoFerias(){
   if(fDesfaz){resolveDesfaz(false);return}
-  fRebase=null;fEditaAdm=false;fAdmRascunho=null;fUsRascunho=null;fLanca=null;fEmail=null;fAvisoTxt='';renderFerias()}
+  fRebase=null;fEditaAdm=false;fAdmRascunho=null;fUsRascunho=null;fLanca=null;fAvisoTxt='';renderFerias()}
 function chaveFocoFerias(el){
   if(!el?.closest('#ferias'))return null;
   const pai=el.closest('[data-pid],[data-ciclo],[data-fila]');
@@ -2388,11 +2397,11 @@ function renderFerias(){
   const ctx=cs?fContexto():null;
   const modal=fRebase?['Conferir a mudança de data',htmlRebase()]:fEditaAdm?['Corrigir a data de admissão',htmlAdmissao(true)]
     :fUsRascunho&&cs?['Acrescentar férias já tiradas',htmlAcrescentar(cs)]:fLanca?['Lançar férias na tabela do ponto',htmlLanca()]
-    :fDesfaz?['Desfazer lançamento na tabela',htmlDesfaz()]:fEmail&&cs?['Preparar e-mail para o chefe',htmlEmail(cs,ctx)]:null;
+    :fDesfaz?['Desfazer lançamento na tabela',htmlDesfaz()]:null;
   const aviso=fAvisoTxt?`<p class="faviso" role="status">${fAvisoTxt}</p>`:'';
   let h=`<div class="f-topo"><div><h2 class="ftit">Programação de Férias</h2><p class="msg">Planeje as datas e acompanhe o que já foi aprovado no Populis.</p></div>`;
   if(cs){
-    const focoCiclo=fCicloFoco(cs),ativos=[...cs.emConcessivo];if(cs.emAquisitivo&&!ativos.includes(cs.emAquisitivo))ativos.push(cs.emAquisitivo);
+    const focoCiclo=fCicloFoco(cs);sincronizaEmail(focoCiclo);const ativos=[...cs.emConcessivo];if(cs.emAquisitivo&&!ativos.includes(cs.emAquisitivo))ativos.push(cs.emAquisitivo);
     const pendentes=fFila().length;
     /* período já quitado (sem dia livre e sem nada planejado ou aprovado) sai da escolha, a não ser que seja o que está aberto */
     const quitado=c=>{const s=fSaldo(c,dadosCiclo(c,false),null,todayISO);return s.livre<=0&&!s.planejado&&!s.aprovado};
@@ -2409,16 +2418,16 @@ ${htmlPedeRelatorios(cs)}${avisosFaixa}${modal?'':aviso}${ofertaFerias?htmlOfert
 <section class="f-painel" id="fPainel-planejar" aria-labelledby="fAba-planejar"${fAba==='planejar'?'':' hidden'}>
 <div class="fcard f-marcacao"><div><h3>Escolha as datas</h3><p class="msg">Selecione o primeiro e o último dia do período no calendário.</p></div><button type="button" class="pri" id="fMarcar">Marcar período</button>${htmlDigita()}</div>
 ${htmlMes(cs,ctx)}
-<p class="msg f-ir-comparar">Não sabe quando tirar? <button type="button" class="lnk" data-faba="comparar">Comparar datas e ver a Dica de Ouro</button></p>
+<p class="msg f-ir-comparar">Não sabe quando tirar? <button type="button" class="lnk" data-faba="comparar">Comparar datas e ver a Dica de Ouro</button> · Já marcou? <button type="button" class="lnk" data-faba="pedido">Preparar o pedido à chefia</button></p>
 <details class="fcard f-divulgacao" data-fdet="regras"><summary>Como a programação funciona</summary><p>O planejamento fica no Cartinhas. O gestor programa as férias no Populis conforme a conveniência do serviço. O banco de horas muda quando você lança um período aprovado na tabela do ponto.</p></details></section>
 <section class="f-painel" id="fPainel-comparar" aria-labelledby="fAba-comparar"${fAba==='comparar'?'':' hidden'}>
-<p class="msg">Compare datas e combinações para os dias que você tem a tirar. Nada é gravado até você clicar em Marcar.</p>
+<p class="msg">Comece por aqui: compare datas e combinações para os dias que você tem a tirar. Nada é gravado até você clicar em Marcar; depois, confira em <button type="button" class="lnk" data-faba="planejar">Planejar</button>.</p>
 ${htmlOuro(cs,ctx)}
 ${htmlDicas(cs,ctx)}</section>
 <section class="f-painel" id="fPainel-historico" aria-labelledby="fAba-historico"${fAba==='historico'?'':' hidden'}>
 <div class="f-ciclos">${ativos.map(c=>htmlCiclo(c,c===focoCiclo)).join('')}</div>
 ${htmlHistorico(cs)}</section>
-<section class="f-painel" id="fPainel-pedido" aria-labelledby="fAba-pedido"${fAba==='pedido'?'':' hidden'}>${htmlPedido(ativos,focoCiclo)}</section>
+<section class="f-painel" id="fPainel-pedido" aria-labelledby="fAba-pedido"${fAba==='pedido'?'':' hidden'}>${htmlPedido(ativos,focoCiclo,cs,ctx)}</section>
 <section class="f-painel" id="fPainel-config" aria-labelledby="fAba-config"${fAba==='config'?'':' hidden'}><div class="f-colunas"><div>${htmlConfig()}</div><div>${htmlAjuste(cs)}
 <div class="fcard"><h3>Prazo para escolher no Populis</h3>${ativos.map(c=>`<div data-ciclo="${c.chave}"${c===focoCiclo?'':' hidden'}><p class="msg">${esc(nomeCiclo(c))}</p>${htmlDatasPopulis(c,dadosCiclo(c,false))}</div>`).join('')}</div>${htmlCopia()}</div></div></section>`;
   }else h+='</div>'+aviso+(ofertaFerias?htmlOferta():'')+htmlAdmissao(false);
