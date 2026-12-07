@@ -23,6 +23,9 @@ formato próprio, que só muda quando o arquivo passa a guardar algo novo.
 - Conserto na tabela do ponto: cada hora fica no campo em que foi digitada. A saída para o almoço (S1) não pula
   mais para a Saída (S2) quando a volta ainda não foi digitada.
 - Dia com duas batidas (6 horas corridas) aparece em Entrada e Saída para o almoço, os dois primeiros campos.
+- Tab, Shift+Tab e Enter levam o cursor ao campo seguinte (ou anterior) na hora, mesmo com a tabela redesenhada.
+  Antes o cursor sumia e a próxima hora digitada se perdia. Saindo da Saída, o cursor vai ao Abono, sem parar no
+  botão "voltar", que desfaz as correções do dia.
 - A conta das horas não mudou: as batidas continuam sendo somadas em pares, na ordem.
 
 ### 2.3.1 — 07/12/2026

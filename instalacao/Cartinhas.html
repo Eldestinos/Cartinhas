@@ -841,7 +841,27 @@ async function readPdf(file){
   }catch(e){$('msg').textContent='Não consegui ler o PDF ('+e.message+'). Abra o PDF, copie todo o texto (Ctrl+A, Ctrl+C) e cole no campo ao lado.'}
 }
 
-$('tb').addEventListener('change',e=>{const el=e.target;const i=el.dataset.i;if(i==null)return;
+/* Para onde o cursor vai depois de editar: a tabela é redesenhada a cada mudança, então o campo de destino é
+   anotado antes (tecla ou clique) e recebe o foco de novo depois do redesenho. */
+const chaveCampo=el=>{if(!el||!el.closest||!el.closest('#tb'))return null;const d=el.dataset;
+  return d.m!=null?`[data-i="${d.i}"][data-m="${d.m}"]`:d.f!=null?`[data-i="${d.i}"][data-f="${d.f}"]`:d.del!=null?`[data-del="${d.del}"]`:d.undo!=null?`[data-undo="${d.undo}"]`:null};
+const camposTabela=()=>[...$('tb').querySelectorAll('input,select,button')].filter(x=>!x.disabled);
+let focoDepois=null;
+/* manter=true: o destino fica guardado até a gravação terminar (ela pode redesenhar a tabela depois), e some em seguida */
+function focaCampoDepois(manter){const k=focoDepois;if(!manter)focoDepois=null;else setTimeout(()=>{if(focoDepois===k)focoDepois=null},30);if(!k)return;const n=$('tb').querySelector(k);if(n&&document.activeElement!==n){n.focus({preventScroll:true});try{n.select&&n.select()}catch(x){}}}
+$('tb').addEventListener('keydown',e=>{const el=e.target;if(!el.matches('input')||el.dataset.i==null)return;
+  if(e.key!=='Tab'&&e.key!=='Enter')return;
+  /* saindo de um campo de hora, o próximo é outro campo: o "voltar" (desfaz as correções do dia) e o × ficam fora do
+     caminho, para um Tab seguido de Enter não apagar o que acabou de ser digitado. Eles seguem alcançáveis pelo Abono. */
+  const cs=camposTabela().filter(x=>el.dataset.m==null||x===el||!x.matches('button')),k=cs.indexOf(el),prox=cs[k+(e.key==='Tab'&&e.shiftKey?-1:1)];
+  /* o cursor muda de campo no mesmo instante: sair do campo grava (e redesenha) e o foco vai logo ao destino, sem
+     esperar, para a próxima tecla não se perder entre o Tab e o campo seguinte */
+  if(e.key==='Tab'&&prox){e.preventDefault();focoDepois=chaveCampo(prox);el.blur();focaCampoDepois(true);return}
+  focoDepois=chaveCampo(prox);
+  /* Enter confirma a hora e segue para o próximo campo, como o Tab */
+  if(e.key==='Enter'){e.preventDefault();el.blur();focaCampoDepois(true)}});
+$('tb').addEventListener('mousedown',e=>{const alvo=e.target.closest('input,select,button');const k=chaveCampo(alvo);if(k)focoDepois=k});
+$('tb').addEventListener('change',e=>{const el=e.target;const i=el.dataset.i;if(i==null)return;setTimeout(()=>focaCampoDepois(),0);
   if(el.dataset.m!=null){/* um campo por hora: a linha de marcações é remontada na ordem dos campos */
     const este=comDoisPontos(el.value).trim(),linha=este.split(/\s+/).filter(Boolean).length>1;
     const cs=[...el.closest('.mk').querySelectorAll('input[data-m]')].map(c=>comDoisPontos(c.value).trim());

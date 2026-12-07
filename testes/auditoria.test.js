@@ -1607,6 +1607,25 @@ caso('Ponto','"Usar batidas de hoje" na calculadora põe cada batida no mesmo ca
   const v=['cE1','cS1','cE2','cS2'].map(id=>p.d.getElementById(id).value).join('|');
   return {ok:v==='08:00|12:31||',obs:`calculadora: ${v}`}});
 
+caso('Ponto','Digitando pelo teclado: depois de sair com Tab, Enter ou Shift+Tab, o cursor fica no campo escolhido mesmo com a tabela redesenhada, e a hora seguinte entra no campo certo',async()=>{
+  const p=abre('2026-11-25');p.importa(L(4,11,''));const campo=k=>[...p.linha('04/11').querySelectorAll('input[data-m]')][k];
+  const sai=(k,v,tecla,shift)=>{const c=campo(k);c.focus();c.value=v;c.dispatchEvent(new p.w.KeyboardEvent('keydown',{key:tecla,shiftKey:!!shift,bubbles:true,cancelable:true}));
+    if(tecla==='Tab')c.dispatchEvent(new p.w.Event('change',{bubbles:true}))};
+  const espera=()=>new Promise(r=>setTimeout(r,5)),rot=()=>p.d.activeElement&&p.d.activeElement.getAttribute('aria-label');
+  sai(0,'0802','Tab');await espera();const f1=rot();
+  sai(1,'1231','Enter');await espera();const f2=rot();
+  sai(2,'1330','Tab',true);await espera();const f3=rot();const vals=p.campos('04/11').join('|');
+  const ok=f1==='Saída para o almoço de 04/11/2026'&&f2==='Volta do almoço de 04/11/2026'&&f3==='Saída para o almoço de 04/11/2026'&&vals==='08:02|12:31|13:30|';
+  return {ok,obs:`depois do Tab: ${f1} · depois do Enter: ${f2} · depois do Shift+Tab: ${f3} · campos: ${vals}`}});
+
+caso('Ponto','Tab ou Enter depois da Saída vai para o Abono, sem parar no botão "voltar" (que desfaz as correções do dia); Shift+Tab a partir do Abono ainda alcança o "voltar"',async()=>{
+  const p=abre('2026-11-25');p.importa(L(4,11,'08:00 12:00 13:00 17:00'));const campo=k=>[...p.linha('04/11').querySelectorAll('input[data-m]')][k];
+  const espera=()=>new Promise(r=>setTimeout(r,5));const c=campo(3);c.focus();c.value='1735';
+  c.dispatchEvent(new p.w.KeyboardEvent('keydown',{key:'Tab',bubbles:true,cancelable:true}));c.dispatchEvent(new p.w.Event('change',{bubbles:true}));await espera();
+  const a=p.d.activeElement,noAbono=!!a&&a.matches('input.ab');const temVoltar=!!p.linha('04/11').querySelector('button[data-undo]');
+  const ab=p.linha('04/11').querySelector('input.ab'),cs=[...p.d.querySelectorAll('#tb input,#tb select,#tb button')],antes=cs[cs.indexOf(ab)-1];
+  return {ok:noAbono&&temVoltar&&!!antes&&antes.matches('button[data-undo]')&&p.campos('04/11').join('|')==='08:00|12:00|13:00|17:35',obs:`foco depois do Tab: ${a&&(a.getAttribute('aria-label')||a.textContent)} · botão voltar na linha: ${temVoltar} · antes do Abono vem: ${antes&&antes.textContent}`}});
+
 // ---------- SAÍDA ----------
 (async()=>{
 for(const {id,grupo,nome,fn} of CASOS){
