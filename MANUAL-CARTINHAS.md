@@ -100,11 +100,11 @@ Guarde uma cópia de `cartinhas-dados.json` e, se já usar férias, salve també
 
 **Passos**
 1. Role a página até o fim.
-2. Leia o número no rodapé, no formato `Cartinhas 2.5.1 · 07/12/2026`.
+2. Leia o número no rodapé, no formato `Cartinhas 2.5.2 · 07/12/2026`.
 
 **Resultado esperado** — Você vê a versão e a data da edição aberta. O mesmo número aparece no fim da Ajuda.
 
-O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.5.1 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
+O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.5.2 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
 
 <a id="falta-botao"></a>
 
@@ -592,7 +592,7 @@ Você quer saber como marcar os dias no Cartinhas ou o que a regra permite? Esco
 
 **Resultado esperado** — O período aparece em **Períodos do ciclo** como **Planejado**. Você pode marcar só uma parte, como 6 dias, e o resto em outra data. Com menos dias que o saldo, a lista aparece na hora e avisa que marcar divide as férias: o **Marcar** registra a sua concordância em dividir (CLT, art. 134 §1º). Se a quantidade passar dos dias livres, o Cartinhas avisa quantos você tem.
 
-A lista usa a mesma conta das **Dicas mês a mês**: para cada mês, o período que começa nele e deixa mais dias seguidos fora, contando fins de semana e feriados colados. Em **O que pesa mais**, nas dicas, dá para trocar para mais dias úteis poupados. Ver a lista não grava nada; só o **Marcar** grava.
+A lista usa a mesma conta das **Dicas mês a mês**: para cada mês, o período que começa nele e deixa mais dias seguidos fora, contando fins de semana e feriados colados. Em **O que pesa mais**, nas dicas, dá para trocar para mais dias úteis poupados. Com a quantidade digitada, clicar num dia do calendário mostra os dias a partir dele e diz se podem ser marcados; clique em outros dias para comparar. Ver a lista e clicar nos dias não grava nada nem apaga a quantidade; só o **Marcar** grava.
 
 <a id="iniciar-ferias-dia"></a>
 

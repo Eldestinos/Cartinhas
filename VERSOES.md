@@ -1,7 +1,7 @@
 # Versões do Cartinhas
 
 A versão em uso aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo
-`Cartinhas 2.5.1 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
+`Cartinhas 2.5.2 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
 
 ## Como o número funciona
 
@@ -17,6 +17,11 @@ A versão do programa não é a versão do arquivo de dados. O `cartinhas-dados.
 formato próprio, que só muda quando o arquivo passa a guardar algo novo.
 
 ## Histórico
+
+### 2.5.2 — 07/12/2026
+
+- Conserto: com a quantidade digitada, clicar nos dias do calendário para estudar as datas não apaga mais a quantidade
+  nem marca um período pelo intervalo clicado. Cada clique troca o início, destaca os dias e diz se podem ser marcados.
 
 ### 2.5.1 — 07/12/2026
 

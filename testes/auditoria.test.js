@@ -1823,6 +1823,20 @@ caso('Férias — melhores datas','Com 6 digitado, a tabela "Dicas mês a mês" 
   const ok=antes.length>=1&&antes.every(x=>x===30)&&seis.length>=3&&seis.every(x=>x===6)&&/Usando os 6 dias que você digitou/.test(nota)&&sel==='6'&&volta.every(x=>x===30);
   return {ok,obs:`antes: ${antes.join(',')} dias · com 6: ${seis.join(',')} · seletor: ${sel} · limpo: ${volta.join(',')}`}});
 
+caso('Férias — melhores datas','Estudando com a quantidade digitada (7): clicar em vários dias do calendário só troca o início e destaca os 7 dias; não marca nada, não entra no modo "último dia" e não apaga a quantidade; dia vedado diz o motivo',()=>{
+  const p=abre('2026-12-07');comPlano(p);entDig(p,'fDigDias','7');const dica=()=>p.d.querySelector('#fMesCard > p.msg').textContent.replace(/\s+/g,' ');
+  vaiMes(p,'2027-01');clica(p,'#fMesCard [data-d="2027-01-11"]');const a=dica(),da=[...p.d.querySelectorAll('#fMesCard .fdig')].map(b=>b.dataset.d.slice(5)).join(',');
+  clica(p,'#fMesCard [data-d="2027-01-13"]');const b=dica(),q1=p.d.getElementById('fDigDias').value,ini1=p.d.getElementById('fDigIni').value;
+  clica(p,'#fMesCard [data-d="2027-01-15"]');const c=dica(),botao=!!p.d.getElementById('fDigMarcar2');
+  clica(p,'#fMesCard [data-d="2027-01-18"]');const q2=p.d.getElementById('fDigDias').value,tit=(p.d.querySelector('#fDicaMesBox h4')||{textContent:''}).textContent;
+  const ok=/Estudando 11\/01\/2027 a 17\/01\/2027, 7 dias\. Pode ser marcado/.test(a)&&da==='01-11,01-12,01-13,01-14,01-15,01-16,01-17'&&/Estudando 13\/01\/2027 a 19\/01\/2027/.test(b)&&q1==='7'&&ini1==='2027-01-13'
+    &&/Não dá para marcar/.test(c)&&!botao&&q2==='7'&&/— 7 dias/.test(tit)&&planoDig(p).length===0&&!/Agora clique no último dia/.test(a+b+c);
+  return {ok,obs:`1º clique: ${a.slice(0,60)}… · 2º: ${b.slice(0,45)}… · sexta 15/01: ${c.slice(0,70)}… · quantidade depois de 4 cliques: "${q2}" · dica: ${tit} · períodos marcados: ${planoDig(p).length}`}});
+caso('Férias — melhores datas','Sem quantidade digitada, o calendário continua nos dois cliques (primeiro e último dia); marcar por dois cliques não apaga uma quantidade digitada depois',()=>{
+  const p=abre('2026-12-07');comPlano(p);vaiMes(p,'2027-02');clica(p,'#fMesCard [data-d="2027-02-01"]');const modo=/Agora clique no último dia/.test(p.T('fMesCard'));
+  vaiMes(p,'2027-03');clica(p,'#fMesCard [data-d="2027-03-02"]');const marcou=planoDig(p).includes('2027-02-01..2027-03-02:planejado');
+  return {ok:modo&&marcou,obs:`modo dois cliques: ${modo} · marcou 30 dias: ${marcou}`}});
+
 // ---------- SAÍDA ----------
 (async()=>{
 for(const {id,grupo,nome,fn} of CASOS){
