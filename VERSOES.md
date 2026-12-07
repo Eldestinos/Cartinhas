@@ -25,6 +25,11 @@ formato próprio, que só muda quando o arquivo passa a guardar algo novo.
 - Quantidade maior que os dias livres do ciclo: o Cartinhas avisa quantos há e não marca.
 - Calendário com dois meses lado a lado (o mês e o seguinte); o cartão do ciclo desce para baixo dele.
 - Depois de marcar, a mensagem do calendário (marcado, recusado ou pedido de concordância) vem para a vista.
+- Dia de início das férias: o padrão passa a ser **segunda a quinta** (CLT, art. 134 §3º, e MANPES 19/1/8, item 3.3.3.1).
+  Segunda a quarta fica como opção e só vale se escolhida no seletor; planos antigos que a gravaram por ser o padrão
+  passam a seguir segunda a quinta. Conferido com os calendários de 2027 a 2029 do Copilot dos Correios.
+- Direito do ciclo **calculado** pelas faltas de dia inteiro, sem justificativa, nos relatórios do SRP do período
+  aquisitivo (CLT, art. 130). O seletor "Direito neste ciclo" saiu; um direito escolhido antes deixa de valer.
 - Manual: ficha nova **Não sei o primeiro dia. Como vejo as melhores datas?** (72 fichas).
 
 ### 2.4.0 — 07/12/2026

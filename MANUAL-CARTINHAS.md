@@ -463,7 +463,7 @@ Clique em **Férias** no cabeçalho. Para começar, informe a **Data de admissã
 
 **Termos de busca** — direito, usufruído, vendido, aprovado, planejado, livre para planejar, zero dias, saldo do ciclo, quantos dias de férias ainda tenho, quantos dias me restam de férias, entender o quadro ao lado do calendário, o que é cada linha do cartão, quantos dias já gastei do ciclo, sobraram quantos dias de descanso, disponível para escolher novas datas, diz que não tenho mais dias, conta dos dias do ciclo, dias já tirados onde aparecem, não sobrou dia nenhum para escolher, resumo dos dias do ciclo, total de dias que posso tirar, quanto já usei das férias.
 
-Em **Planejar**, veja o cartão ao lado do calendário. **Direito** é o total de dias do ciclo. **Usufruído** são os dias já tirados e registrados. **Vendido (abono)** são os dias informados como vendidos. **Aprovado** são os dias que você confirmou no Populis e registrou como aprovados. **Planejado** são os dias marcados no Cartinhas que ainda estão no plano. **Livre para planejar** indica quantos dias sobraram para escolher novas datas. Se estiver em zero, confira a lista **Períodos do ciclo** antes de procurar mais datas.
+Em **Planejar**, veja o cartão do ciclo, abaixo do calendário. **Direito** é o total de dias do ciclo, calculado pelas faltas de dia inteiro nos relatórios do SRP (CLT, art. 130). **Usufruído** são os dias já tirados e registrados. **Vendido (abono)** são os dias informados como vendidos. **Aprovado** são os dias que você confirmou no Populis e registrou como aprovados. **Planejado** são os dias marcados no Cartinhas que ainda estão no plano. **Livre para planejar** indica quantos dias sobraram para escolher novas datas. Se estiver em zero, confira a lista **Períodos do ciclo** antes de procurar mais datas.
 
 <a id="ciclos"></a>
 
@@ -481,10 +481,10 @@ Em **Planejar**, veja o cartão ao lado do calendário. **Direito** é o total d
 
 **Passos**
 1. Em **Férias → Planejar**, abra **Saldo provisório** no cartão do ciclo.
-2. Leia o que falta e confira **Direito neste ciclo** em **Direito, abono e fracionamento**.
+2. Leia o que falta e confira **Dias vendidos (abono)** em **Direito, abono e fracionamento**.
 3. Em **Histórico**, confira **Férias achadas no histórico**.
 
-Em **Planejar**, abra **Saldo provisório** para ver o que falta. Confira **Direito neste ciclo** e **Dias vendidos (abono)** dentro de **Direito, abono e fracionamento**. Em **Histórico**, veja **Férias achadas no histórico**. Quando houver a opção de confirmar que você já conferiu os períodos, marque somente depois de verificar. A tela permite simular com as informações disponíveis.
+Em **Planejar**, abra **Saldo provisório** para ver o que falta. Confira **Dias vendidos (abono)** dentro de **Direito, abono e fracionamento**. Em **Histórico**, veja **Férias achadas no histórico**. Quando houver a opção de confirmar que você já conferiu os períodos, marque somente depois de verificar. A tela permite simular com as informações disponíveis.
 
 <a id="historico"></a>
 
@@ -545,18 +545,18 @@ Só os períodos listados em **Períodos do ciclo** têm datas. Os números do c
 
 <a id="corrigir-direito"></a>
 
-### Como corrigir os dias de direito do ciclo?
+### De onde vem o número do Direito do ciclo?
 
-**Termos de busca** — direito errado, mudar o direito, corrigir os dias de direito, tenho menos dias de férias, direito de 12 dias, direito de 24 dias, faltas reduziram minhas férias, direito presumido, direito informado, alterar o total de dias do ciclo, o ciclo mostra 30 mas tenho menos, trocar dias de direito, dias de direito no cartão, consertar o total de férias.
+**Termos de busca** — de onde vem o direito, por que aparece 12 dias, direito calculado, direito errado, mudar o direito, corrigir os dias de direito, tenho menos dias de férias, direito de 12 dias, direito de 24 dias, faltas reduziram minhas férias, direito presumido, direito informado, alterar o total de dias do ciclo, o ciclo mostra 30 mas tenho menos, trocar dias de direito, dias de direito no cartão, consertar o total de férias.
 
 **Passos**
 1. Em **Férias → Planejar**, escolha o **Ciclo de férias** no topo.
 2. No cartão do ciclo, abra **Direito, abono e fracionamento**.
-3. Em **Direito neste ciclo**, escolha 30, 24, 18 ou 12 dias.
+3. Leia a conta: quantas faltas de dia inteiro entraram e em que dias.
 
-**Resultado esperado** — **Direito** passa a mostrar “informado” e o **Livre para planejar** é recalculado.
+**Resultado esperado** — Você vê o direito calculado e as faltas que o reduziram. Se uma falta estiver errada, corrija o dia na tabela do ponto: importe o relatório do mês de novo ou preencha o **Abono** do dia que foi justificado.
 
-**Direito** é o total de dias do ciclo, e não uma marcação no calendário. Ele começa “presumido” em 30 dias. Use o número que aparece no Populis. A regra das faltas está em **Quantos dias de férias tenho direito conforme as faltas?**.
+**Direito** é o total de dias do ciclo, e não uma marcação no calendário. O Cartinhas calcula esse número pela CLT (art. 130), com as faltas do período aquisitivo nos relatórios do SRP: até 5 faltas, 30 dias; de 6 a 14, 24; de 15 a 23, 18; de 24 a 32, 12. Só conta como falta o dia útil inteiro, sem nenhuma batida, com falta no relatório e sem abono nem afastamento; atraso e saída antecipada não contam. Não há mais um campo para escolher o direito à mão.
 
 <a id="tirar-dias-marcados"></a>
 
@@ -564,7 +564,7 @@ Só os períodos listados em **Períodos do ciclo** têm datas. Os números do c
 
 **Termos de busca** — os 12 dias estão marcados como tirar, como eliminar os dias de férias marcados, tirar os dias marcados, apagar os dias de férias que aparecem, os dias continuam marcados, zerar os dias do ciclo, sumir com os dias de férias, como limpo os dias de férias, os dias de férias não saem, quero tirar os dias do cartão, eliminar os 12 dias, tirar dias que aparecem nas férias.
 
-**Escolhas** — Quero conferir meus dias livres → #numeros-ciclo; Quero corrigir os dias de direito → #corrigir-direito; Quero apagar um período que tem datas → #apagar-periodo
+**Escolhas** — Quero conferir meus dias livres → #numeros-ciclo; Quero entender o número do direito → #corrigir-direito; Quero apagar um período que tem datas → #apagar-periodo
 
 Depende de onde os dias aparecem. **Direito** é o total do ciclo e **Livre para planejar** são dias ainda sem datas: nenhum dos dois é uma marcação. Só a lista **Períodos do ciclo** tem períodos com datas, e só eles podem ser apagados. Confira os números do seu ciclo abaixo e escolha o que você quer fazer.
 
@@ -600,7 +600,7 @@ A lista usa a mesma conta das **Dicas mês a mês**: para cada mês, o período 
 
 **Termos de busca** — iniciar férias, começar férias, quinta, quinta-feira, sexta, sexta-feira, dia da semana, dois dias antes, feriado, repouso semanal, DSR, data bloqueada, não deixa marcar, posso começar numa quinta, começar na sexta, dia de início, início das férias, testar uma data.
 
-Pela CLT (art. 134 §3º), as férias não podem começar nos dois dias antes de um feriado ou do repouso semanal. Com o repouso no domingo, isso já impede a sexta e o sábado. Pela norma dos Correios (a confirmar no MANPES), também não começam no próprio feriado ou dia de repouso. O Cartinhas usa, por padrão, uma leitura mais restrita da tabela de férias dos Correios: começar de segunda a quarta, porque a quinta fica a dois dias do sábado, que você não trabalha. Se a sua unidade aceita a quinta, troque **Dia de início das férias** para **CLT e repouso semanal** em **Configurações e cópia**, na aba Férias. Ali também ficam os dias que você trabalha, o repouso semanal, a UF e os feriados locais, que mudam o resultado. Para conferir uma data sem marcar nada, use **Testar uma data agora**.
+Pela CLT (art. 134 §3º) e pelo MANPES 19/1/8 (item 3.3.3.1), as férias não podem começar nos dois dias antes de um feriado ou do repouso semanal. Com o repouso no domingo, isso impede a sexta e o sábado. O Cartinhas também não deixa começar no próprio feriado ou no dia de repouso. Por padrão, o início vale de segunda a quinta. Se quiser a leitura mais restrita, de segunda a quarta, troque **Dia de início das férias** em **Configurações e cópia**, na aba Férias. Ali também ficam os dias que você trabalha, o repouso semanal, a UF e os feriados locais, que mudam o resultado. Para conferir uma data sem marcar nada, use **Testar uma data agora**.
 
 <a id="dica"></a>
 
@@ -783,7 +783,7 @@ Regras em linguagem simples, com a fonte, o item e a vigência. Regra interna do
 
 **Vigência** — Em vigor. Texto conferido no Planalto em 07/12/2026.
 
-Depois de cada 12 meses de contrato, o direito é de 30 dias corridos com até 5 faltas, 24 dias com 6 a 14 faltas, 18 dias com 15 a 23 faltas e 12 dias com 24 a 32 faltas. As ausências que a lei considera justificadas (art. 131) não contam como falta. Para registrar o seu número no Cartinhas, veja **Como corrigir os dias de direito do ciclo?**.
+Depois de cada 12 meses de contrato, o direito é de 30 dias corridos com até 5 faltas, 24 dias com 6 a 14 faltas, 18 dias com 15 a 23 faltas e 12 dias com 24 a 32 faltas. As ausências que a lei considera justificadas (art. 131) não contam como falta. O Cartinhas calcula esse número sozinho: veja **De onde vem o número do Direito do ciclo?**.
 
 <a id="norma-concessivo"></a>
 
@@ -823,13 +823,13 @@ Com a concordância do empregado, as férias podem ser usufruídas em até três
 
 **Tipo** — norma
 
-**Fonte** — CLT, art. 134, § 3º (incluído pela Lei nº 13.467/2017) · https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm
+**Fonte** — CLT, art. 134, § 3º (incluído pela Lei nº 13.467/2017) · https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm; MANPES 19/1/8, item 3.3.3.1 (consultado pelo Copilot dos Correios em 07/12/2026)
 
-**Vigência** — Em vigor desde 11/11/2017. Texto conferido no Planalto em 07/12/2026.
+**Vigência** — CLT em vigor desde 11/11/2017, texto conferido no Planalto em 07/12/2026. MANPES 19/1/8 vigente desde 10/09/2026, segundo o Copilot dos Correios.
 
 A lei proíbe começar as férias nos dois dias que antecedem um feriado ou o dia de repouso semanal remunerado. Com repouso no domingo, isso já impede sexta e sábado.
 
-**Regra interna dos Correios, a confirmar:** o Cartinhas usa por padrão uma tabela de férias dos Correios que permite começar só de segunda a quarta. Item e vigência dessa tabela não foram conferidos. Se a sua unidade aceita a quinta, troque **Dia de início das férias** em **Configurações e cópia**.
+O MANPES 19/1/8, no item 3.3.3.1, repete a regra da CLT e não proíbe a quinta. Por isso o Cartinhas permite começar de segunda a quinta para quem tem repouso no domingo, e bloqueia também o próprio feriado e o dia de repouso. Feriados locais da UF escolhida, como 30/11 no DF, contam. Carnaval e Corpus Christi, pontos facultativos, não bloqueiam. A leitura mais restrita, de segunda a quarta, fica como opção em **Configurações e cópia**. Convém confirmar com a Gestão de Pessoas se há orientação do Populis sobre a quinta.
 
 <a id="norma-aviso"></a>
 

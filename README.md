@@ -85,7 +85,7 @@ está em [`VERSOES.md`](VERSOES.md). A versão atual é a **2.5.0**.
 
 ## Testes
 
-`testes/auditoria.test.js` roda 261 situações num navegador simulado, incluindo importação do ponto, gravação de dados, Painel mensal, Ajuda e Programação de Férias:
+`testes/auditoria.test.js` roda 265 situações num navegador simulado, incluindo importação do ponto, gravação de dados, Painel mensal, Ajuda e Programação de Férias:
 
 ```
 cd testes
@@ -95,7 +95,7 @@ node auditoria.test.js ../index.html
 
 Termina com código de erro se algum caso falhar, e grava o detalhe em `testes/resultado.json`.
 
-Para rodar tudo, use o comando abaixo. Ele soma as 261 verificações do computador às 118 das outras suítes, com 379 ao todo.
+Para rodar tudo, use o comando abaixo. Ele soma as 265 verificações do computador às 118 das outras suítes, com 383 ao todo.
 
 ```
 cd app
