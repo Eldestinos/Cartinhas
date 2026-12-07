@@ -17,7 +17,7 @@
   pela metade fica em vermelho em vez de sumir calada.
 - **Abono** por dia (consulta, atestado etc.): digite as horas abonadas e elas cobrem o débito do dia.
 - **Conferência** com os totais do próprio relatório do SRP.
-- **Ajuda offline**, com perguntas e respostas do [Manual do Cartinhas](MANUAL-CARTINHAS.md).
+- **Manual** com perguntas e respostas: [Manual do Cartinhas](MANUAL-CARTINHAS.md). A Ajuda dentro da página foi retirada na 2.8.0, para ser refeita; o recorte está em [guardado/ajuda](guardado/ajuda).
 - **Dados num arquivo seu** (`cartinhas-dados.json`), lido e gravado por qualquer navegador (Chrome ou Edge).
 - **Programação de Férias**: uma área própria para planejar as férias do ciclo, com prazo, dicas e um rascunho de e-mail para o chefe (veja abaixo).
 
@@ -80,12 +80,12 @@ lado a lado. Veja [`app/LEIA-ME.md`](app/LEIA-ME.md).
 
 ## Versões
 
-A versão em uso aparece no rodapé da página e na Ajuda. O número segue `MAIOR.MENOR.CORREÇÃO`, e o histórico
-está em [`VERSOES.md`](VERSOES.md). A versão atual é a **2.7.1**.
+A versão em uso aparece no rodapé da página. O número segue `MAIOR.MENOR.CORREÇÃO`, e o histórico
+está em [`VERSOES.md`](VERSOES.md). A versão atual é a **2.8.0**.
 
 ## Testes
 
-`testes/auditoria.test.js` roda 282 situações num navegador simulado, incluindo importação do ponto, gravação de dados, Painel mensal, Ajuda e Programação de Férias:
+`testes/auditoria.test.js` roda 258 situações num navegador simulado, incluindo importação do ponto, gravação de dados, Painel mensal e Programação de Férias:
 
 ```
 cd testes
@@ -95,7 +95,7 @@ node auditoria.test.js ../index.html
 
 Termina com código de erro se algum caso falhar, e grava o detalhe em `testes/resultado.json`.
 
-Para rodar tudo, use o comando abaixo. Ele soma as 282 verificações do computador às 118 das outras suítes, com 400 ao todo.
+Para rodar tudo, use o comando abaixo. Ele soma as 258 verificações do computador às 118 das outras suítes, com 376 ao todo.
 
 ```
 cd app

@@ -1,6 +1,6 @@
 # Manual do Cartinhas
 
-Atualizado em 07/12/2026 · Edição para computador com Painel mensal e Programação de Férias · Fonte das respostas da Ajuda
+Atualizado em 07/12/2026 · Edição para computador com Painel mensal e Programação de Férias
 
 ## Primeiros passos
 
@@ -8,30 +8,12 @@ Atualizado em 07/12/2026 · Edição para computador com Painel mensal e Program
 | --- | --- |
 | **Ponto** | Mudar o mês, ver o saldo diário, importar o espelho do SRP, corrigir batidas e conectar seu arquivo de dados. |
 | **Férias** | Planejar datas, conferir o histórico e os prazos do Populis, preparar um e-mail para o gestor e guardar uma cópia do plano. |
-| **Ajuda** | Digitar uma dúvida ou navegar pelas perguntas do próprio sistema. |
 
 O atalho do Windows costuma abrir `Cartinhas.html`. Se algum botão estiver em outro lugar ou não aparecer, confira qual edição você abriu antes de seguir os passos do manual.
 
-## Ajuda dentro do Cartinhas
+## Onde tirar dúvidas
 
-O botão **Ajuda** tem um balão azul com **?** branco. Fica no cabeçalho, ao lado do controle de tema, tanto em **Ponto** quanto em **Férias**.
-
-1. Clique no ícone para abrir a **Ajuda do Cartinhas**.
-2. Com o campo vazio, aparecem **Como usar o Cartinhas**, **Normas dos Correios** e quatro **ações rápidas** da área aberta. Em **Férias**, duas delas são verificadores: **Posso começar férias numa data?** e **Como dividir dias ou vender abono?**. Eles só leem o seu calendário e as regras; não marcam nada nem mudam seus dados.
-3. Para procurar, digite em **O que você quer fazer ou entender?**, como “laranja”, “como marco cinco dias no Cartinhas” ou “posso vender férias”. O painel procura pelos títulos e termos de busca cadastrados no manual.
-4. Se aparecer mais de uma resposta, escolha a que combina com o seu caso. Por exemplo, “abono” pode significar horas abonadas no ponto ou venda de dias de férias.
-5. Se a pergunta servir tanto para usar o Cartinhas quanto para consultar a regra, como “posso tirar cinco dias de férias?”, o painel pergunta qual das duas você quer. Em **Como usar o Cartinhas**, os botões **Ponto**, **Férias**, **Dados** e **Instalação** listam as tarefas de cada área, e **Todas** mostra o catálogo completo. Se não houver orientação para a pergunta, o painel diz isso.
-6. Pressione **Esc** para voltar ao botão **Ajuda**. Algumas respostas têm um atalho, como **Ir para a importação**.
-
-As sugestões iniciais acompanham a aba aberta. A busca roda no navegador com o catálogo incluído na edição do Cartinhas e funciona offline.
-
-### Regras editoriais e formato do catálogo
-
-- Cada cartão tem um identificador estável, uma pergunta, termos alternativos e resposta. Fichas de tarefa podem ter **Antes** (o cuidado que protege os dados), **Passos** numerados com os rótulos da tela e **Resultado esperado**. Fichas que pedem uma escolha têm **Escolhas** (rótulo → #identificador). Normas têm **Tipo** — norma, **Fonte** (lei ou norma, item e endereço) e **Vigência**; regra interna sem item e vigência conferidos é escrita como “a confirmar”. O índice de busca usa pergunta e termos alternativos. A resposta é exibida como foi revisada.
-- Tratar caixa, acentos, espaços e pontuação para fazer a busca. Dar mais peso a expressões completas e palavras específicas. Tolerar um erro de digitação em palavras de quatro letras ou mais. Com um resultado claro, mostrar a resposta; com dúvida entre assuntos, mostrar até três opções; sem resposta no manual, dizer isso e deixar os assuntos à mão. Termos genéricos isolados pedem escolha do assunto. A seção **Opções de férias e e-mail para o chefe** deve trazer essa indicação também dentro do painel.
-- A ajuda pode abrir o manual ou apontar para uma tela disponível. Orientações sobre exclusão, restauração e importação devem mostrar o passo que protege os dados antes de sugerir uma ação. O painel permanece somente de leitura.
-- Usar exemplos inventados. Perguntas sobre o caso individual devem pedir apenas o necessário para localizar a tela ou explicar a conta. Nunca peça matrícula, senha, PDF de ponto, conteúdo do JSON ou dados da folha.
-- Atualizar o catálogo quando um botão, regra ou fluxo mudar. Validar as perguntas de exemplo na edição empacotada, inclusive sem internet.
+As respostas estão neste manual: use o **Índice rápido** abaixo ou a busca do navegador (**Ctrl+F**). A Ajuda dentro da página foi retirada na versão 2.8.0, para ser refeita.
 
 ## Índice rápido
 
@@ -43,21 +25,6 @@ As sugestões iniciais acompanham a aba aberta. A busca roda no navegador com o 
 - [Opções de férias e e-mail para o chefe](#opções-de-férias-e-e-mail-para-o-chefe) · explicações, rascunho do pedido e canais oficiais.
 
 ## Começar a usar
-
-<a id="usar-ajuda"></a>
-
-### Como encontro respostas na Ajuda?
-
-**Termos de busca** — ajuda, manual, dúvidas, procurar uma resposta, ponto de interrogação, botão novo, como pesquisar dentro do cartinhas, onde digito minha pergunta, campo de busca não acha nada, não achei o que procurava, ver a lista de todas as perguntas, tem tutorial explicando o programa, onde tiro uma dúvida, como fecho a janela de perguntas, a busca não entendeu o que escrevi, preciso de suporte para usar, onde fica o passo a passo, escrevi errado e não encontrou, guia de uso do cartinhas, a pesquisa mostrou três opções.
-
-**Passos**
-1. Clique em **Ajuda** no cabeçalho, em **Ponto** ou em **Férias**.
-2. Digite a dúvida em **O que você quer fazer ou entender?**, ou escolha **Como usar o Cartinhas** ou **Normas dos Correios**.
-3. Abra a resposta e siga os passos. Se houver um botão de atalho, ele só leva à tela certa; nada é gravado pela Ajuda.
-
-**Resultado esperado** — A Ajuda mostra os passos, pergunta qual dos sentidos você quis dizer ou avisa que não tem orientação para o assunto.
-
-Com o campo vazio, a Ajuda mostra ações rápidas da área aberta, incluindo os verificadores de férias. **Como usar o Cartinhas** lista as tarefas por área: Ponto, Férias, Dados e Instalação. **Normas dos Correios** reúne as regras com a fonte, o item e a vigência. A busca consulta o catálogo deste manual no próprio navegador e funciona offline. Experimente “meu saldo sumiu” ou “batida faltando”. Você pode escrever do seu jeito, e um pequeno erro de digitação não atrapalha. Quando a pergunta serve para mais de um assunto, a Ajuda mostra até três opções. Se a pergunta servir para usar o Cartinhas e para consultar a regra, a Ajuda pergunta qual dos dois você quer. Se não achar a resposta, tente as palavras do botão que você está vendo ou abra **Todas**. **Esc** fecha a Ajuda e volta ao botão.
 
 <a id="instalar"></a>
 
@@ -100,11 +67,11 @@ Guarde uma cópia de `cartinhas-dados.json` e, se já usar férias, salve també
 
 **Passos**
 1. Role a página até o fim.
-2. Leia o número no rodapé, no formato `Cartinhas 2.7.1 · 07/12/2026`.
+2. Leia o número no rodapé, no formato `Cartinhas 2.8.0 · 07/12/2026`.
 
-**Resultado esperado** — Você vê a versão e a data da edição aberta. O mesmo número aparece no fim da Ajuda.
+**Resultado esperado** — Você vê a versão e a data da edição aberta.
 
-O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.7.1 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
+O número aparece no rodapé da página, por exemplo `Cartinhas 2.8.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
 
 <a id="falta-botao"></a>
 
@@ -112,7 +79,7 @@ O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exe
 
 **Termos de busca** — não tem opção, sumiu programação de férias, ícone ausente, versão, atualizar, minha tela está diferente do manual, não encontro o botão férias, cabeçalho com nomes diferentes, colega tem botão que eu não tenho, cadê a aba que o manual cita, o menu de cima não aparece, não vejo ponto férias e ajuda, os botões do topo mudaram, estou com uma edição velha, como sei qual edição eu uso, a tela do colega é mais nova, falta uma função no meu, desapareceu um botão do topo, meu cartinhas tem outros rótulos.
 
-Abra o Cartinhas pelo seu atalho habitual. No cabeçalho desta edição ficam **Ponto**, **Férias** e **Ajuda**. Se você vir outros rótulos, pode estar usando uma edição mais antiga. Confira com quem mantém o Cartinhas qual pacote de atualização corresponde à sua cópia.
+Abra o Cartinhas pelo seu atalho habitual. No cabeçalho desta edição ficam **Ponto** e **Férias**. Se você vir outros rótulos, pode estar usando uma edição mais antiga. Confira com quem mantém o Cartinhas qual pacote de atualização corresponde à sua cópia.
 
 <a id="sem-internet"></a>
 
@@ -120,7 +87,7 @@ Abra o Cartinhas pelo seu atalho habitual. No cabeçalho desta edição ficam **
 
 **Termos de busca** — offline, sem rede, internet, PDF branco, a rede caiu posso usar, wifi fora do ar, preciso estar conectado para abrir, usar em casa sem wifi, funciona desconectado da rede, caiu a conexão e parou de ler, leitor de pdf não carregou, espelho abre vazio sem conexão, depende de servidor para funcionar, sem sinal o programa abre, página indexhtml não lê o relatório, o link caiu na agência, intranet fora consigo usar, roda só no meu micro.
 
-No `Cartinhas.html` da instalação, o painel, o plano de férias, a Ajuda e o leitor de PDF funcionam no navegador mesmo sem internet. A página de desenvolvimento (`index.html`) carrega o leitor de PDF pela rede; sem internet, use o `Cartinhas.html` da instalação.
+No `Cartinhas.html` da instalação, o painel, o plano de férias e o leitor de PDF funcionam no navegador mesmo sem internet. A página de desenvolvimento (`index.html`) carrega o leitor de PDF pela rede; sem internet, use o `Cartinhas.html` da instalação.
 
 <a id="desinstalar"></a>
 

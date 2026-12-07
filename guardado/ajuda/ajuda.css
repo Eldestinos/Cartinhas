@@ -1,0 +1,31 @@
+.ajuda-icone{display:inline-grid;place-items:center;width:21px;height:19px;border-radius:7px 7px 7px 2px;background:var(--bb);color:#fff;font-weight:700;flex:none}
+.ajuda-painel{width:min(620px,calc(100% - 24px));max-height:calc(100dvh - 24px);margin:auto;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg);color:var(--ink)}
+.ajuda-painel::backdrop{background:#0008}.ajuda-topo{display:flex;align-items:center;justify-content:space-between;gap:10px}.ajuda-topo h2{font-size:19px;margin:0}
+.ajuda-painel label{display:grid;gap:4px;margin:12px 0;font-weight:600}.ajuda-painel input{width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.ajuda-painel nav{display:flex;flex-wrap:wrap;gap:6px}.ajuda-painel nav button,.ajuda-resultados button{padding:0 9px;font-size:13px}
+.ajuda-painel button[aria-pressed=true]{color:#fff;background:var(--bb)}.ajuda-resultados article{border-top:1px solid var(--line);padding:9px 0}
+.ajuda-painel nav button.atual:not([aria-pressed=true]){box-shadow:inset 0 -3px 0 var(--b);font-weight:700}
+.ajuda-rapidas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 8px}
+.ajuda-rapidas button{min-height:56px;text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:14px;font-weight:600;white-space:normal}
+.ajuda-rapidas button:hover{border-color:var(--b)}
+.ajuda-topicos{display:grid;gap:4px;margin:4px 0 8px}.ajuda-topicos button{text-align:left;white-space:normal;min-height:40px;padding:4px 10px;font-size:13px}
+.ajuda-assunto{display:inline-block;font-size:11px;font-weight:700;color:var(--b);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-bottom:2px}
+.ajuda-voltar{margin:4px 0}
+.ajuda-verif{border-top:1px solid var(--line);padding:9px 0}.ajuda-verif h3{font-size:16px;margin:0 0 4px}
+.ajuda-verif select{min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:14px}
+.ajuda-campos{display:flex;flex-wrap:wrap;gap:0 14px}.ajuda-semana{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}.ajuda-semana button{min-width:48px}
+.ajuda-res{font-size:14px;padding:8px 10px;border-radius:8px;background:var(--card);margin:6px 0}.ajuda-res:empty{display:none}.ajuda-res.sim{border-left:3px solid var(--cr)}.ajuda-res.nao{border-left:3px solid var(--db)}.ajuda-res ul{margin:4px 0 6px;padding-left:20px}.ajuda-res p{margin:4px 0}
+@media(max-width:460px){.ajuda-rapidas{grid-template-columns:minmax(0,1fr)}}
+.ajuda-painel nav[hidden]{display:none}.ajuda-painel nav{margin-top:8px}
+.ajuda-modos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ajuda-modos button{min-height:48px;font-weight:700;white-space:normal;border-radius:10px}
+.ajuda-modos button[aria-pressed=true]{color:#fff;background:var(--bb)}
+.ajuda-ficha{border-top:1px solid var(--line);padding:9px 0}.ajuda-ficha h3:focus{outline:2px solid var(--b);outline-offset:2px}
+.ajuda-passos{margin:6px 0;padding-left:22px;font-size:14px}.ajuda-passos li{margin:3px 0}
+.ajuda-cuidado{font-size:14px;margin:6px 0;padding:6px 9px;border-left:3px solid var(--db);background:var(--card);border-radius:6px}
+.ajuda-resultado,.ajuda-ciclo{font-size:14px;margin:6px 0;padding:6px 9px;border-left:3px solid var(--cr);background:var(--card);border-radius:6px}
+.ajuda-ciclo{border-left-color:var(--b)}.ajuda-mais{font-size:14px;margin:4px 0}.ajuda-mais summary{cursor:pointer;color:var(--b);font-weight:600}
+.ajuda-fonte{font-size:13px;margin:6px 0;padding:6px 9px;border:1px dashed var(--line);border-radius:8px}.ajuda-fonte p{margin:2px 0;white-space:normal}
+.ajuda-escolhas{display:grid;gap:6px;margin:8px 0}.ajuda-escolhas button{min-height:44px;text-align:left;white-space:normal;font-weight:600;border-radius:10px}
+.ajuda-atalhos{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ajuda-sub{font-size:13px;margin:10px 0 2px;color:var(--mut)}
+.ajuda-resultados h3{font-size:16px;margin:0}.ajuda-resultados p{font-size:14px;white-space:pre-line;margin:3px 0 8px}
+.ajuda-versao{margin:10px 0 0;text-align:right;font-size:12px}

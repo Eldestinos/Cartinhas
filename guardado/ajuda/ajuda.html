@@ -1,0 +1,15 @@
+<!-- botão do topo: ficava dentro de <div class="ctl">, depois do botão do tema -->
+<button type="button" class="tema" id="btnAjuda" aria-label="Ajuda do Cartinhas" aria-haspopup="dialog"><span class="ajuda-icone" aria-hidden="true">?</span> Ajuda</button>
+
+<!-- janela da Ajuda: ficava logo antes de <section class="band" id="secFerias"> -->
+<dialog class="ajuda-painel" id="ajudaPainel" aria-labelledby="ajudaTitulo">
+  <header class="ajuda-topo"><h2 id="ajudaTitulo">Ajuda do Cartinhas</h2><form method="dialog"><button type="submit">Fechar</button></form></header>
+  <label for="ajudaBusca">O que você quer fazer ou entender?<input type="search" id="ajudaBusca" placeholder="ex.: marcar cinco dias, corrigir uma batida, posso vender férias" autocomplete="off"></label>
+  <div class="ajuda-modos" id="ajudaModos" role="group" aria-label="Tipo de ajuda"><button type="button" data-modo="uso" aria-pressed="false">Como usar o Cartinhas</button><button type="button" data-modo="norma" aria-pressed="false">Normas dos Correios</button></div>
+  <nav id="ajudaGrupos" aria-label="Áreas do Cartinhas" hidden></nav>
+  <p class="msg" id="ajudaStatus" aria-live="polite"></p>
+  <div class="ajuda-resultados" id="ajudaResultados"></div>
+  <p class="msg ajuda-versao" id="ajudaVersao"></p>
+</dialog>
+
+<!-- o catálogo vinha em seguida, em <script id="ajudaCatalogo" type="application/json">: ver ajuda-catalogo.json -->
