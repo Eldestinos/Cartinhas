@@ -1,6 +1,6 @@
 # Manual do Cartinhas
 
-Atualizado em 04/12/2026 · Edição para computador com Painel mensal e Programação de Férias · Fonte das respostas da Ajuda
+Atualizado em 07/12/2026 · Edição para computador com Painel mensal e Programação de Férias · Fonte das respostas da Ajuda
 
 ## Primeiros passos
 
@@ -17,17 +17,17 @@ O atalho do Windows costuma abrir `Cartinhas.html`. Se algum botão estiver em o
 O botão **Ajuda** tem um balão azul com **?** branco. Fica no cabeçalho, ao lado do controle de tema, tanto em **Ponto** quanto em **Férias**.
 
 1. Clique no ícone para abrir a **Ajuda do Cartinhas**.
-2. Com o campo vazio, aparecem quatro **ações rápidas** da área aberta. Em **Férias**, duas delas são verificadores: **Posso começar férias numa data?** e **Como dividir dias ou vender abono?**. Eles só leem o seu calendário e as regras; não marcam nada nem mudam seus dados.
-3. Para procurar, digite em **Filtrar por palavra-chave**, como “laranja”, “quinta” ou “falta uma batida”. O painel procura pelos títulos e termos de busca cadastrados no manual.
+2. Com o campo vazio, aparecem **Como usar o Cartinhas**, **Normas dos Correios** e quatro **ações rápidas** da área aberta. Em **Férias**, duas delas são verificadores: **Posso começar férias numa data?** e **Como dividir dias ou vender abono?**. Eles só leem o seu calendário e as regras; não marcam nada nem mudam seus dados.
+3. Para procurar, digite em **O que você quer fazer ou entender?**, como “laranja”, “como marco cinco dias no Cartinhas” ou “posso vender férias”. O painel procura pelos títulos e termos de busca cadastrados no manual.
 4. Se aparecer mais de uma resposta, escolha a que combina com o seu caso. Por exemplo, “abono” pode significar horas abonadas no ponto ou venda de dias de férias.
-5. Se não houver resposta exata, mas a frase citar um assunto (férias, ponto, dados, instalação, PDF, SRP, Populis), o painel mostra os tópicos desse assunto. Os botões **Instalação**, **Ponto**, **Dados** e **Férias** listam as perguntas de cada um, e **Todas** mostra o catálogo completo.
+5. Se a pergunta servir tanto para usar o Cartinhas quanto para consultar a regra, como “posso tirar cinco dias de férias?”, o painel pergunta qual das duas você quer. Em **Como usar o Cartinhas**, os botões **Ponto**, **Férias**, **Dados** e **Instalação** listam as tarefas de cada área, e **Todas** mostra o catálogo completo. Se não houver orientação para a pergunta, o painel diz isso.
 6. Pressione **Esc** para voltar ao botão **Ajuda**. Algumas respostas têm um atalho, como **Ir para a importação**.
 
 As sugestões iniciais acompanham a aba aberta. A busca roda no navegador com o catálogo incluído na edição do Cartinhas e funciona offline.
 
 ### Regras editoriais e formato do catálogo
 
-- Cada cartão tem um identificador estável, uma pergunta, termos alternativos e resposta. O índice de busca usa pergunta e termos alternativos. A resposta é exibida como foi revisada.
+- Cada cartão tem um identificador estável, uma pergunta, termos alternativos e resposta. Fichas de tarefa podem ter **Antes** (o cuidado que protege os dados), **Passos** numerados com os rótulos da tela e **Resultado esperado**. Fichas que pedem uma escolha têm **Escolhas** (rótulo → #identificador). Normas têm **Tipo** — norma, **Fonte** (lei ou norma, item e endereço) e **Vigência**; regra interna sem item e vigência conferidos é escrita como “a confirmar”. O índice de busca usa pergunta e termos alternativos. A resposta é exibida como foi revisada.
 - Tratar caixa, acentos, espaços e pontuação para fazer a busca. Dar mais peso a expressões completas e palavras específicas. Tolerar um erro de digitação em palavras de quatro letras ou mais. Com um resultado claro, mostrar a resposta; com dúvida entre assuntos, mostrar até três opções; sem resposta no manual, dizer isso e deixar os assuntos à mão. Termos genéricos isolados pedem escolha do assunto. A seção **Opções de férias e e-mail para o chefe** deve trazer essa indicação também dentro do painel.
 - A ajuda pode abrir o manual ou apontar para uma tela disponível. Orientações sobre exclusão, restauração e importação devem mostrar o passo que protege os dados antes de sugerir uma ação. O painel permanece somente de leitura.
 - Usar exemplos inventados. Perguntas sobre o caso individual devem pedir apenas o necessário para localizar a tela ou explicar a conta. Nunca peça matrícula, senha, PDF de ponto, conteúdo do JSON ou dados da folha.
@@ -50,13 +50,28 @@ As sugestões iniciais acompanham a aba aberta. A busca roda no navegador com o 
 
 **Termos de busca** — ajuda, manual, dúvidas, procurar uma resposta, ponto de interrogação, botão novo, como pesquisar dentro do cartinhas, onde digito minha pergunta, campo de busca não acha nada, não achei o que procurava, ver a lista de todas as perguntas, tem tutorial explicando o programa, onde tiro uma dúvida, como fecho a janela de perguntas, a busca não entendeu o que escrevi, preciso de suporte para usar, onde fica o passo a passo, escrevi errado e não encontrou, guia de uso do cartinhas, a pesquisa mostrou três opções.
 
-Clique em **Ajuda** no cabeçalho. Com o campo vazio, aparecem ações rápidas da área aberta, incluindo os verificadores de férias. Para procurar, digite em **Filtrar por palavra-chave**. A busca consulta o catálogo deste manual no próprio navegador e funciona offline. Experimente “meu saldo sumiu” ou “batida faltando”. Você pode escrever do seu jeito, e um pequeno erro de digitação não atrapalha. Quando a pergunta serve para mais de um assunto, a Ajuda mostra até três opções. Se não achar a resposta, tente algumas palavras do botão que você está vendo ou abra **Todas as perguntas**. **Esc** fecha a Ajuda e volta ao botão.
+**Passos**
+1. Clique em **Ajuda** no cabeçalho, em **Ponto** ou em **Férias**.
+2. Digite a dúvida em **O que você quer fazer ou entender?**, ou escolha **Como usar o Cartinhas** ou **Normas dos Correios**.
+3. Abra a resposta e siga os passos. Se houver um botão de atalho, ele só leva à tela certa; nada é gravado pela Ajuda.
+
+**Resultado esperado** — A Ajuda mostra os passos, pergunta qual dos sentidos você quis dizer ou avisa que não tem orientação para o assunto.
+
+Com o campo vazio, a Ajuda mostra ações rápidas da área aberta, incluindo os verificadores de férias. **Como usar o Cartinhas** lista as tarefas por área: Ponto, Férias, Dados e Instalação. **Normas dos Correios** reúne as regras com a fonte, o item e a vigência. A busca consulta o catálogo deste manual no próprio navegador e funciona offline. Experimente “meu saldo sumiu” ou “batida faltando”. Você pode escrever do seu jeito, e um pequeno erro de digitação não atrapalha. Quando a pergunta serve para mais de um assunto, a Ajuda mostra até três opções. Se a pergunta servir para usar o Cartinhas e para consultar a regra, a Ajuda pergunta qual dos dois você quer. Se não achar a resposta, tente as palavras do botão que você está vendo ou abra **Todas**. **Esc** fecha a Ajuda e volta ao botão.
 
 <a id="instalar"></a>
 
 ### Como instalar o Cartinhas pela primeira vez?
 
 **Termos de busca** — baixar, instalação, Windows, instalar.bat, novo computador, como coloco o cartinhas na máquina, primeira vez usando o programa, recebi o pacote e não sei começar, extrair o zip do cartinhas, como descompactar a pasta recebida, criar atalho na área de trabalho, qual navegador devo usar, abrir no chrome ou no edge, pôr o programa no notebook, sou novo por onde começo, cadê o ícone depois de instalar, cliquei no arquivo e nada instalou, configurar o cartinhas no meu micro, passos para deixar pronto para uso.
+
+**Passos**
+1. Extraia o pacote de instalação numa pasta.
+2. Abra a pasta extraída e execute `instalar.bat`.
+3. Abra **Cartinhas** pelo atalho criado na Área de Trabalho.
+4. Em **Ponto**, abaixo do gráfico, clique em **Usar o arquivo que já tenho** ou **Criar um arquivo novo**.
+
+**Resultado esperado** — O Cartinhas abre pelo atalho e o aviso abaixo do gráfico deixa de dizer que os dados estão só neste navegador.
 
 Extraia o pacote de instalação. Abra a pasta extraída e execute `instalar.bat`. Abra **Cartinhas** pelo atalho criado na Área de Trabalho, de preferência no Chrome ou no Edge. Faça a conexão com o arquivo do Cartinhas antes de começar a importar ou editar.
 
@@ -66,6 +81,15 @@ Extraia o pacote de instalação. Abra a pasta extraída e execute `instalar.bat
 
 **Termos de busca** — atualizar, atualizar.bat, atualização, instalar de novo, versão antiga, Ctrl+F5, saiu uma edição nova como pego, recebi um pacote mais recente, trocar pelo cartinhas mais novo, tela continua velha depois da troca, atualizei e não mudou nada, medo de perder tudo ao trocar, o que guardar antes de atualizar, download foi bloqueado pela empresa, baixei a edição nova e agora, como passo para a edição nova, limpar o cache da página, a página não carregou a novidade, upgrade do programa sem apagar nada, meus registros continuam depois de atualizar.
 
+**Antes** — Guarde uma cópia de `cartinhas-dados.json` e, se usar férias, uma cópia do plano antes de atualizar.
+
+**Passos**
+1. Extraia o pacote de atualização numa pasta.
+2. Execute `atualizar.bat` e leia a mensagem final.
+3. Abra o Cartinhas pelo atalho de sempre. Se a tela parecer antiga, aperte **Ctrl+F5**.
+
+**Resultado esperado** — O atualizador mostra “Versão: passou de A para B” e o rodapé do Cartinhas mostra o número novo.
+
 Guarde uma cópia de `cartinhas-dados.json` e, se já usar férias, salve também uma cópia do plano. Extraia o pacote de atualização e execute seu `atualizar.bat`. Ele troca o HTML instalado e mantém o arquivo de dados e o atalho. Se a tela parecer antiga, pressione **Ctrl+F5** ou feche e abra de novo pelo atalho habitual. Para um download bloqueado, use um `Cartinhas.html` fornecido pelo responsável ao lado do atualizador.
 
 <a id="versao-programa"></a>
@@ -73,6 +97,12 @@ Guarde uma cópia de `cartinhas-dados.json` e, se já usar férias, salve també
 ### Como vejo qual versão do Cartinhas estou usando?
 
 **Termos de busca** — versão, qual versão, número da versão, versão instalada, versão atual, minha versão é a mais nova, estou atualizado, saber se atualizou, rodapé, 2.1.0, histórico de versões, o que mudou, novidades.
+
+**Passos**
+1. Role a página até o fim.
+2. Leia o número no rodapé, no formato `Cartinhas 2.3.1 · 07/12/2026`.
+
+**Resultado esperado** — Você vê a versão e a data da edição aberta. O mesmo número aparece no fim da Ajuda.
 
 O número aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo `Cartinhas 2.3.1 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada. Se o rodapé não mostrar número, a sua edição é anterior à 2.1.0. Depois de atualizar, se o número não mudar, aperte **Ctrl+F5**. O que mudou em cada versão está no arquivo `VERSOES.md` do repositório.
 
@@ -98,7 +128,17 @@ No `Cartinhas.html` da instalação, o painel, o plano de férias, a Ajuda e o l
 
 **Termos de busca** — remover programa, desinstalar.bat, apagar, dados, quero tirar o cartinhas da máquina, como removo do meu notebook, não vou mais usar o programa, perco meu histórico se desinstalar, excluir o atalho e a pasta, tirei o programa e quero voltar, desinstalei sem querer e agora, meu banco de horas some se remover, como reinstalar depois de tirar, deletar a instalação inteira, o arquivo fica depois de remover, vou devolver o computador como tiro, limpar o cartinhas do micro, desinstalei e os registros ficaram.
 
+**Antes** — Antes de desinstalar, confira onde está o `cartinhas-dados.json` e guarde uma cópia.
+
 O desinstalador da pasta instalada remove o programa e o atalho daquela instalação. O `cartinhas-dados.json` permanece. Antes de desinstalar, confira onde ele está e guarde uma cópia. Para voltar a usar, reinstale e selecione o mesmo arquivo de dados.
+
+<a id="limites"></a>
+
+### O que o Cartinhas não faz?
+
+**Termos de busca** — esqueci a senha do srp, trocar a senha do populis, senha do sistema, pedir férias no populis, solicitar férias pelo cartinhas, o cartinhas manda o pedido, mandar o pdf para o rh, enviar o espelho para a chefia, ver meu contracheque, consultar salário, quanto vou receber, plr, folha de pagamento, plano de saúde, falar com o rh, acessar o srp pelo cartinhas, o cartinhas aprova minhas férias, corrigir o ponto no srp, abrir chamado, o cartinhas é oficial.
+
+O Cartinhas roda só no seu computador e não se conecta ao SRP, ao Populis nem à folha. Ele não pede nem guarda senhas, não envia pedidos nem e-mails, não aprova férias, não corrige o registro oficial do ponto e não calcula valores a receber. Para senha, pedido de férias, ajuste do ponto, salário, PLR e benefícios, use o sistema correspondente ou procure a Gestão de Pessoas. O que ele faz: lê o PDF do espelho que você baixa, calcula o banco de horas, ajuda a planejar as datas e monta um rascunho de e-mail que você mesmo envia.
 
 ## Importar e ler o ponto
 
@@ -107,6 +147,14 @@ O desinstalador da pasta instalada remove o programa e o atalho daquela instala�
 ### Como importar meu espelho de ponto?
 
 **Termos de busca** — SRP, subir PDF, anexar relatório, espelho, Meu Espelho Ponto, importar, como jogo o relatório no cartinhas, colocar o ponto do mês, onde pego meu espelho no sistema, carregar o arquivo do ponto, arrastar o pdf para a caixa, baixei o relatório do ponto e agora, como trago as batidas do sistema, gerar o pdf do ponto, enviar o extrato de frequência, como alimento o cartinhas todo mês, puxar as marcações do mês, onde clico para escolher o pdf, inserir a folha de ponto, trazer o ponto do mês passado.
+
+**Passos**
+1. No SRP, abra **Meu Espelho Ponto**, escolha o mês e gere o **Relatório Espelho de Ponto** em PDF.
+2. No Cartinhas, em **Ponto**, clique em **Importar espelho**.
+3. Arraste o PDF para a caixa ou clique nela e escolha o arquivo.
+4. Confira o período lido e escolha o mês na lista **Mês**.
+
+**Resultado esperado** — A tabela do mês mostra as batidas do relatório e o saldo do topo é recalculado.
 
 No SRP, abra **Meu Espelho Ponto**, escolha o mês e gere o **Relatório Espelho de Ponto** em PDF. No Cartinhas, clique em **Importar espelho** ao lado de **Mês**. Arraste o PDF para a caixa ou clique nela para escolher o arquivo. Aguarde o resultado da leitura, confira o período e selecione o mês desejado. O Cartinhas separa as datas quando o relatório contém mais de um mês.
 
@@ -132,6 +180,8 @@ Confirme que é o **Relatório Espelho de Ponto**. Use o PDF gerado no SRP, ou c
 
 **Termos de busca** — relatório de outro, titular diferente, importar mesmo assim, nome diferente, pdf do colega no meu cartinhas, o nome no espelho não é meu, aviso de ponto de outro funcionário, importei o relatório da pessoa errada, o cartinhas parou por causa do nome, posso usar para dois funcionários, duas pessoas no mesmo computador, o funcionário do pdf é outro, baixei o espelho de um colega, perfil separado para cada pessoa, ignorar o alerta do nome, misturei meu ponto com o de alguém.
 
+**Antes** — **Importar mesmo assim** grava o relatório no seu arquivo. Faça uma cópia antes e só use se tiver certeza de que o relatório é seu.
+
 Quando identifica um nome diferente, o Cartinhas para antes de gravar. Confira o titular do PDF e o arquivo de dados conectado. Para pessoas diferentes, use arquivos e perfis separados. A opção **Importar mesmo assim** ignora a verificação. Em caso de dúvida, faça uma cópia de segurança antes de qualquer ação e confirme com quem cuida do sistema.
 
 <a id="reimportar"></a>
@@ -139,6 +189,8 @@ Quando identifica um nome diferente, o Cartinhas para antes de gravar. Confira o
 ### Posso importar o mesmo mês de novo? Vou perder minhas correções?
 
 **Termos de busca** — reimportar, atualizar mês, correções sumiram, relatório parcial, completar mês, subi o mesmo pdf duas vezes, importar outra vez apaga meus ajustes, o que mudei à mão continua, espelho novo sobrescreve o que digitei, jogar o relatório mais recente do mês, baixei o espelho de novo esta semana, trazer o resto dos dias, importei só a primeira quinzena, pdf mais recente troca as batidas, meus acertos ficam depois de importar, duplica os dias se eu repetir, refazer a importação do mês, o sistema mudou uma batida depois, medo de perder o que arrumei.
+
+**Antes** — Se você corrigiu dias à mão, guarde uma cópia do arquivo de dados antes de importar de novo.
 
 Sim. O relatório atualiza as datas que contém e preserva os outros dias já existentes. Uma batida corrigida na tabela permanece quando a batida original do SRP segue igual. Quando o novo PDF traz uma batida diferente, ela passa a ser a referência daquele dia. Depois da importação, confira os dias que você já corrigiu. Vale guardar uma cópia antes de importar um novo relatório se houver ajustes importantes.
 
@@ -148,6 +200,12 @@ Sim. O relatório atualiza as datas que contém e preserva os outros dias já ex
 
 **Termos de busca** — não acho meus dias, mês errado, mês novo, dezembro, histórico, como mudo para o mês passado, ver novembro em vez de outubro, consultar meses anteriores, cadê o ponto de janeiro, só aparece o mês atual, como volto para o mês anterior, escolher o período que quero ver, importei e caiu em outro mês, a lista de meses fica onde, navegar entre os meses, ver o ponto do ano passado, relatório tinha dois meses misturados, abrir um mês antigo, passar para o mês seguinte.
 
+**Passos**
+1. Em **Ponto**, abra a lista **Mês**, ao lado de **Importar espelho**.
+2. Escolha o mês.
+
+**Resultado esperado** — O título da tabela, o gráfico e o saldo passam a mostrar o mês escolhido.
+
 Em **Ponto**, use a lista **Mês** acima do gráfico, ao lado de **Importar espelho**. O título acima da tabela mostra o mês selecionado. Se o relatório traz datas de meses diferentes, o Cartinhas guarda cada data no mês correspondente.
 
 <a id="grafico-dia"></a>
@@ -156,6 +214,13 @@ Em **Ponto**, use a lista **Mês** acima do gráfico, ao lado de **Importar espe
 
 **Termos de busca** — saldo por dia, barras vermelhas, barras verdes, gráfico diário, clicar na barra, ver na tabela, linha do dia, o que são as colunas coloridas, qual dia me deixou devendo, descobrir onde perdi horas, desenho com barrinhas no painel, cor verde e vermelha significam o quê, apertei no dia e apareceu um valor, ir do gráfico para a tabela, quais dias fiz hora a mais, ver o detalhe de um dia, barrinha para baixo no gráfico, em que data fiquei negativo, cliquei na coluna e não entendi, números embaixo das barras, achar o dia que deu prejuízo.
 
+**Passos**
+1. Em **Ponto**, clique na barra ou no número do dia em **Saldo por dia**.
+2. Leia a linha abaixo da legenda: data, valor do dia e se há **Batida sem par**.
+3. Clique em **Ver na tabela** para ir à linha do dia.
+
+**Resultado esperado** — A linha do dia na tabela recebe o foco, com as marcações, o tipo e o abono.
+
 Em **Ponto**, clique na barra ou no número do dia em **Saldo por dia**. As barras de crédito sobem em verde e as de débito descem em vermelho. A linha abaixo da legenda mostra a data, o valor do dia e, se for o caso, **Batida sem par**. Clique em **Ver na tabela** para ir à linha e conferir as marcações, o tipo do dia e o abono.
 
 <a id="editar-batidas"></a>
@@ -163,6 +228,13 @@ Em **Ponto**, clique na barra ou no número do dia em **Saldo por dia**. As barr
 ### Como corrigir uma batida ou digitar minhas horas?
 
 **Termos de busca** — corrigir ponto, entrada, saída, almoço, editar hora, 932, batida errada, arrumar horário que veio errado, esqueci de bater o ponto, consertar a marcação de um dia, como altero o horário na tabela, digitei a hora errada como ajeito, preencher o ponto à mão, o relógio não registrou minha chegada, voltar ao horário original do sistema, mudei a batida e quero desfazer, colocar o horário que cheguei, preciso digitar os dois pontos, anotar manualmente o que trabalhei, a alteração do horário não gravou, escrevi 8 e virou oito horas.
+
+**Passos**
+1. Na tabela do mês, localize o dia. Pelo gráfico, use **Ver na tabela**.
+2. Clique num campo de **Marcações** e digite a hora. `932` vira `09:32` e `8` vira `08:00`.
+3. Saia do campo, com **Tab** ou um clique fora, para gravar.
+
+**Resultado esperado** — O crédito ou o débito do dia e o saldo do mês são recalculados. A linha mostra **SRP** com as batidas originais e o botão **voltar**.
 
 Na tabela com o nome do mês, localize o dia e edite os campos de **Marcações**. Você pode chegar à linha pelo gráfico com **Ver na tabela**. Por exemplo, `932` vira `09:32`, `0032` vira `00:32` e `8` vira `08:00`. Se você só marcou entrada e saída, deixe os campos do almoço vazios. Saia do campo para gravar a edição. Em uma linha alterada, **SRP** mostra as batidas originais e **voltar** as recupera localmente.
 
@@ -180,6 +252,12 @@ O cálculo soma as batidas em pares, como entrada e saída. Uma batida final sem
 
 **Termos de busca** — tipo do dia, Carnaval, Corpus Christi, ponto facultativo, sábado, férias na tabela, dia de folga está contando como falta, feriado municipal não veio marcado, emenda de feriado como registro, mudar o dia para não útil, feriado local da minha cidade, a unidade fechou nesse dia, dia sem expediente gerou débito, como aviso que estava de férias, trocar a classificação do dia, recesso de fim de ano, véspera de natal liberada, dia santo aparece como dia normal, coluna tipo serve para quê, aniversário da cidade não trabalhei.
 
+**Passos**
+1. Na linha do dia, abra **Tipo**.
+2. Escolha **Útil**, **Fim de semana**, **Feriado**, **Ponto facultativo** ou **Férias**.
+
+**Resultado esperado** — Fora de **Útil**, o dia fica sem carga e não gera débito. O saldo é recalculado.
+
 Na linha do dia, abra **Tipo**. As opções são **Útil**, **Fim de semana**, **Feriado**, **Ponto facultativo** e **Férias**. Use o tipo que a sua unidade aplica. Para ponto facultativo em que você teve folga, escolha **Ponto facultativo**: conta como o feriado, dia sem carga e sem débito. Quando o relatório do SRP traz o dia como ponto facultativo, o Cartinhas já marca essa categoria, e ela continua no arquivo de dados. Um tipo trocado à mão não é desfeito ao reimportar. A mudança afeta o cálculo. Para planejar férias sem mexer no ponto, use **Programação de Férias** quando ela estiver disponível.
 
 <a id="abono-ponto"></a>
@@ -187,6 +265,13 @@ Na linha do dia, abra **Tipo**. As opções são **Útil**, **Fim de semana**, *
 ### Como preencher o abono de um dia?
 
 **Termos de busca** — abono, consulta, atestado, 30min, abono de horas, débito, abono do ponto, fui ao médico e saí mais cedo, como justifico horas que faltei, cobrir o tempo que faltou no dia, coluna abono serve para quê, anotar declaração de comparecimento, cheguei atrasado com justificativa, chefe liberou mais cedo como registro, quanto posso abonar no dia, como escrevo o tempo abonado, escrever 1h30 de dispensa, levei meu filho ao pediatra, doação de sangue como anoto, abonei mais do que devia, horas perdoadas pelo gestor.
+
+**Passos**
+1. Na linha do dia, clique em **Abono**.
+2. Digite as horas, como `30min`, `1h30` ou `4:00`.
+3. Saia do campo para gravar.
+
+**Resultado esperado** — O débito do dia diminui, até zerar. O abono não vira crédito.
 
 Na linha do dia, preencha **Abono**, por exemplo `30min`, `1h30` ou `4:00`. O valor cobre o débito daquele dia até o limite do débito. O relatório também pode trazer abono já preenchido. Confira o registro oficial no SRP. Venda de dias de férias é outro assunto, explicado em **O que é vender dias de férias?**.
 
@@ -203,6 +288,8 @@ O laranja destaca um dia útil associado a afastamento médico. Ele aparece quan
 ### O que faz “Apagar tudo” ou o × de um dia?
 
 **Termos de busca** — limpar mês, excluir, remover dia, desfazer exclusão, apaguei, apagar tudo, cliquei no xis sem querer, deletei um dia por engano, como tirar uma linha da tabela, eliminar os registros do mês inteiro, para que serve o xis do dia, quero recomeçar o mês do zero, deleta os outros meses também, excluí o mês errado e agora, recuperar dia que deletei, tirar um dia que entrou errado, voltar atrás depois de deletar, a linha que removi tem volta, botão que limpa a importação, deletar um dia só.
+
+**Antes** — O × e **Apagar tudo** removem registros. Confira o mês e faça uma cópia do arquivo de dados antes.
 
 O × remove a linha do dia. Na tela de importação, **Apagar tudo**, com confirmação, apaga os registros do mês selecionado naquela sessão, sem apagar outros meses do arquivo. Confira o mês e faça uma cópia antes. Se acabou de apagar, use **Desfazer** quando aparecer. Fora dessa oportunidade, confira se tem uma cópia antes de fazer outras alterações.
 
@@ -256,6 +343,14 @@ O cartão **Até o fim do mês** distribui o saldo atual pelos dias úteis que a
 
 **Termos de busca** — hora de saída, quanto falta para sair, usar batidas de hoje, jornada, meta, calcular, zerar o mês, que horas posso ir embora, até que horas preciso ficar, calculadora do horário de hoje, quero sair mais cedo hoje, simular meu horário de largar, cálculo do dia como funciona, posso bater o ponto agora, que horas termina meu expediente, sair com meia hora a favor, quando completo minhas oito horas, a simulação grava no ponto, descobrir horário de ir pra casa, cheguei tarde que horas saio, testar uma saída antes de bater.
 
+**Passos**
+1. Deixe selecionado o mês atual.
+2. Em **Cálculo do dia**, digite entrada, saída e volta do almoço, ou clique em **Usar batidas de hoje**.
+3. Deixe **Saída** em branco.
+4. Em **Quero sair com saldo de**, escolha a meta, como `0:00` ou `+0:30`.
+
+**Resultado esperado** — A calculadora mostra a hora de saída e o efeito no saldo do mês. Nada é gravado na tabela.
+
 Selecione o mês atual e abra **Cálculo do dia**. Digite entrada, saída e volta do almoço, ou use **Usar batidas de hoje** se o dia já estiver na tabela. Confira a **Jornada** e deixe **Saída** em branco. Em **Quero sair com saldo de**, escolha a meta, como `0:00` ou `+0:30`. Leia a hora sugerida e o efeito mostrado para o dia. Se já souber a saída, preencha-a para simular o saldo. O cálculo não grava uma batida.
 
 <a id="calculo-almoco"></a>
@@ -282,6 +377,13 @@ Abra **Conferência com o relatório do SRP**, quando ela estiver disponível. E
 
 **Termos de busca** — guardar num arquivo, salvar meus dados, como salvar, guardar meu ponto, salvar o ponto, gravar no arquivo, conectar cartinhas-dados.json, arquivo, navegador, permissão, escolher JSON, usar o arquivo que já tenho, criar um arquivo novo, onde ficam guardadas minhas informações, preciso clicar em salvar sempre, ligar o cartinhas ao json, o chrome pediu para editar arquivos, vincular meu arquivo pela primeira vez, mostrar onde está meu json, salva sozinho ou tenho de salvar, como abrir meu json no cartinhas, qual browser usar para gravar, começar um arquivo em branco, a gravação é automática.
 
+**Passos**
+1. Abra o Cartinhas no Chrome ou no Edge.
+2. Em **Ponto**, abaixo do gráfico, clique em **Usar o arquivo que já tenho**. Para começar do zero, use **Criar um arquivo novo**.
+3. Escolha o `cartinhas-dados.json` e autorize leitura e gravação.
+
+**Resultado esperado** — O aviso abaixo do gráfico passa a indicar o arquivo. A partir daí, cada edição é gravada nele.
+
 Abra no Chrome ou Edge. Em **Ponto**, logo abaixo do gráfico, clique em **Usar o arquivo que já tenho** para localizar seu `cartinhas-dados.json`. Para começar um arquivo do zero, use **Criar um arquivo novo**. Se o navegador pedir permissão, autorize a leitura e a gravação. Enquanto o arquivo estiver desconectado, a tela pode mostrar **Seus dados estão só neste navegador**. No uso normal com o arquivo conectado, a gravação acontece sem aviso a cada edição.
 
 <a id="comparar-arquivo"></a>
@@ -289,6 +391,8 @@ Abra no Chrome ou Edge. Em **Ponto**, logo abaixo do gráfico, clique em **Usar 
 ### Qual opção escolho quando o arquivo e a tela têm dados diferentes?
 
 **Termos de busca** — usar os do arquivo, gravar os da tela, dados diferentes, qual vale, escolher arquivo, cancelar troca, apareceu uma pergunta ao trocar de arquivo, no arquivo ou na tela, fico com qual das duas versões, medo de gravar por cima, a janela pede para decidir entre dois, sobrescrever o json com a tela, arquivo com mais meses que a tela, quadro mostrando arquivo versus tela, qual botão aperto na comparação, trazer o histórico do json escolhido, manter o que editei agora há pouco, tela mais nova que o json, duas contagens diferentes ao abrir o arquivo, posso desistir da troca de arquivo.
+
+**Antes** — **Gravar os da tela no arquivo** escreve por cima do arquivo. Faça uma cópia do arquivo antes.
 
 Compare **No arquivo** com **Na tela**. Para recuperar o histórico do arquivo escolhido, use **Usar os do arquivo**. Para gravar no arquivo o que você acabou de editar na tela, use **Gravar os da tela no arquivo**. Faça uma cópia do arquivo escolhido antes de gravar por cima dele. Se tiver dúvida sobre qual versão vale, clique em **Cancelar** e confirme onde está o histórico que você procura.
 
@@ -306,6 +410,8 @@ Confira primeiro o mês e o caminho do HTML aberto. Veja também qual navegador 
 
 **Termos de busca** — não consegui gravar, só neste navegador, reconectar, selecionar arquivo, json inválido, sem permissão, o arquivo desconectou sozinho, parou de salvar no json, aviso de formato não reconhecido, o arquivo foi recusado, caiu a ligação com o arquivo, toda vez pede autorização de novo, mensagem dizendo que salvou no navegador, json corrompido não abre, escolhi um arquivo de outro programa, o botão reconectar mudou de nome, religar o arquivo depois de reabrir, deu erro ao ler meu json, perdeu o vínculo com o arquivo, os dados não estão indo pro arquivo.
 
+**Antes** — Não apague nem sobrescreva um JSON recusado. Guarde-o e procure o original ou uma cópia.
+
 Em **Voltar a guardar no arquivo** (nas versões anteriores, **Reconectar**), escolha o arquivo correto e conceda a permissão. Um JSON ilegível ou de outro programa deve ser recusado. Preserve esse arquivo e procure o original ou uma cópia do Cartinhas. Enquanto a página disser que salvou no navegador, confira o arquivo antes de trocar de perfil, limpar dados do navegador ou levar o Cartinhas para outro computador.
 
 <a id="conflito"></a>
@@ -314,6 +420,8 @@ Em **Voltar a guardar no arquivo** (nas versões anteriores, **Reconectar**), es
 
 **Termos de busca** — conflito de arquivo, dois PCs, usar só os meus, foi alterado em outro navegador, editei em duas janelas ao mesmo tempo, abri o cartinhas em duas abas, chrome e edge com números distintos, o mesmo dia mudou nos dois lugares, a página recarregou sozinha e mudou, mexi em casa e no trabalho, aviso de alteração feita em outro lugar, uso dois computadores com o mesmo json, qual das janelas fica valendo, arquivo aberto em duas máquinas, juntar alterações de duas janelas, o arquivo mudou enquanto eu editava, edições simultâneas no mesmo arquivo, notebook e desktop mostram coisas diferentes.
 
+**Antes** — **usar só os meus** pode substituir informações do arquivo. Faça uma cópia antes.
+
 A página pode recarregar o arquivo quando volta ao foco. Se ele mudou, o Cartinhas tenta conciliar alterações de dias diferentes. Se o mesmo dia mudou nos dois lugares, a tela explica o conflito. Faça uma cópia, compare os dois estados e leia o aviso antes de clicar em **usar só os meus**, pois a escolha recupera a versão local guardada e pode substituir informações do arquivo. Prefira concluir a edição numa janela antes de editar o mesmo dia em outra.
 
 <a id="backup"></a>
@@ -321,6 +429,13 @@ A página pode recarregar o arquivo quando volta ao foco. Se ele mudou, o Cartin
 ### Como fazer backup e mudar de computador?
 
 **Termos de busca** — cópia de segurança, backup, salvar uma cópia, pendrive, trocar PC, exportar JSON, levar o cartinhas para outra máquina, vão me dar outro notebook, duplicar o json em local seguro, fui transferido de unidade e agora, transportar meu histórico para casa, medo de perder tudo se formatar, garantir que nada se perca, copiar o json pelo explorador, vão trocar minha máquina, passar meus dados para o notebook, mudei de agência como levo, reserva dos meus dados, migrar o ponto para outra estação, guardar o json fora do computador.
+
+**Passos**
+1. Conecte o arquivo de dados e confira que o aviso indica o arquivo.
+2. No Explorador do Windows, copie `cartinhas-dados.json` para um local protegido.
+3. No outro computador, guarde a cópia numa pasta e conecte o Cartinhas a ela com **Usar o arquivo que já tenho**.
+
+**Resultado esperado** — O outro computador mostra os mesmos meses e, nas edições que têm férias, o mesmo plano.
 
 Depois de conectar e gravar os dados, copie `cartinhas-dados.json` pelo Explorador do Windows para um local protegido. Na outra máquina, guarde a cópia numa pasta conhecida e conecte a ela. Para as férias, você também pode usar **Configurações e cópia → Salvar cópia do plano**. O JSON principal carrega o ponto e, nas edições que o suportam, as férias. A cópia específica de férias guarda o plano.
 
@@ -331,6 +446,14 @@ Depois de conectar e gravar os dados, copie `cartinhas-dados.json` pelo Explorad
 ### Como começar meu plano de férias?
 
 **Termos de busca** — programação de férias, tirar férias, quero tirar férias, admissão, calcular os ciclos, férias pela primeira vez, onde fica a parte de férias, nunca usei a aba férias, por onde começo a planejar descanso, pede a data que entrei na empresa, para que serve cada aba de férias, planejar histórico e configurações para que servem, como abro o planejador de férias, preciso informar quando fui contratado, primeiros passos para programar o descanso, configurar minha uf e feriados locais, cliquei em férias e pede uma data, informar repouso semanal e jornada, como volto da tela de férias, montar minhas férias desde o início.
+
+**Passos**
+1. Clique em **Férias** no cabeçalho.
+2. Informe a **Data de admissão** e clique em **Calcular os ciclos**.
+3. Em **Planejar**, escolha o **Ciclo de férias** no topo.
+4. Clique em **Marcar período** para ir ao calendário.
+
+**Resultado esperado** — O cartão do ciclo mostra **Direito**, **Planejado** e **Livre para planejar**, e o calendário fica pronto para marcar.
 
 Clique em **Férias** no cabeçalho. Para começar, informe a **Data de admissão** e clique em **Calcular os ciclos**. Em **Planejar**, escolha o **Ciclo de férias** no topo e clique em **Marcar período** para ir ao calendário. Em **Histórico**, confirme os períodos que vieram do SRP, acrescente férias já tiradas ou lance na tabela períodos aprovados. Em **Configurações e cópia**, confira **Sua jornada e o seu calendário**, incluindo repouso semanal, UF e feriados da lotação. Nessa mesma aba ficam os dados do Populis e a cópia do plano. Clique em **Ponto** para voltar ao banco de horas.
 
@@ -356,6 +479,11 @@ Em **Planejar**, veja o cartão ao lado do calendário. **Direito** é o total d
 
 **Termos de busca** — saldo provisório, direito presumido, 30 dias, abono não informado, não viável, saldo das férias ainda não é definitivo, falta confirmar meu direito de férias, por que aparece provisório nas férias, o que falta informar no ciclo, tirar o provisório do saldo de férias, não informei quantos dias vendi, o cartinhas supôs meus dias de direito, saldo de férias não confirmado, confirmar que já conferi os períodos, número de dias de férias incerto, dá para simular sem confirmar tudo, saldo de férias pode estar errado, como deixar o saldo de férias definitivo, meu direito não é de trinta dias.
 
+**Passos**
+1. Em **Férias → Planejar**, abra **Saldo provisório** no cartão do ciclo.
+2. Leia o que falta e confira **Direito neste ciclo** em **Direito, abono e fracionamento**.
+3. Em **Histórico**, confira **Férias achadas no histórico**.
+
 Em **Planejar**, abra **Saldo provisório** para ver o que falta. Confira **Direito neste ciclo** e **Dias vendidos (abono)** dentro de **Direito, abono e fracionamento**. Em **Histórico**, veja **Férias achadas no histórico**. Quando houver a opção de confirmar que você já conferiu os períodos, marque somente depois de verificar. A tela permite simular com as informações disponíveis.
 
 <a id="historico"></a>
@@ -363,6 +491,13 @@ Em **Planejar**, abra **Saldo provisório** para ver o que falta. Confira **Dire
 ### Como confirmar férias antigas ou incluir um período que falta?
 
 **Termos de busca** — férias achadas no histórico, usufruído, confirmar ciclo, férias antigas, relatório, férias que já tirei não aparecem, cadastrar férias de anos anteriores, acrescentar férias já tiradas, colocar na mão um período passado, esqueci de registrar férias do ano passado, de qual ciclo são essas férias, o cartinhas achou férias no meu espelho, férias gozadas faltando no histórico, sugestão de ciclo veio errada, marcar esse período como já tirado, informar férias que tirei antes, faltou um período no meu histórico, férias do srp caíram no ciclo errado, confirmar período que veio do srp.
+
+**Passos**
+1. Em **Férias**, abra **Histórico**.
+2. Clique em **Acrescentar férias já tiradas**.
+3. Informe o primeiro dia, o último e o ciclo, e clique em **Acrescentar**.
+
+**Resultado esperado** — O período aparece no ciclo como usufruído e o **Livre para planejar** diminui.
 
 Em **Histórico**, encontre o cartão **Férias achadas no histórico**. Escolha **De qual ciclo são?** e confirme. A sugestão pela data pode divergir do ciclo real. Se já houver o mesmo período no plano, a tela pode oferecer **Marcar esse período como usufruído**. Se as datas coincidirem só em parte, confira as alternativas. Para registrar um período manualmente, clique em **Acrescentar férias já tiradas**, informe o primeiro dia, o último e o ciclo e confirme com **Acrescentar**.
 
@@ -376,11 +511,72 @@ Abra **Histórico** e localize os ciclos e as datas citados no aviso. Dentro de 
 
 <a id="calendario"></a>
 
-### Como marcar datas, inclusive atravessando meses?
+### Como marcar um período de férias no calendário?
 
-**Termos de busca** — primeiro dia, último dia, dezembro janeiro, marcar no mês, cancelar, como escolher as datas das férias, selecionar os dias no calendário, férias começando num mês e terminando noutro, setas para passar o mês, cliquei no dia errado do calendário, recomeçar a seleção das datas, férias que viram o ano, sábado e domingo contam nas férias, feriado no meio das férias conta, onde clico para marcar período, não consigo marcar a data final, escolhi o início e não sei terminar, marcar férias de um mês para outro, as férias contam em dias corridos.
+**Termos de busca** — primeiro dia, último dia, dezembro janeiro, marcar no mês, cancelar, como marco cinco dias no cartinhas, marcar só cinco dias, marcar 10 dias no calendário, como lanço minhas férias no calendário, onde escolho as datas das férias, marcar período, como escolher as datas das férias, selecionar os dias no calendário, férias começando num mês e terminando noutro, setas para passar o mês, cliquei no dia errado do calendário, recomeçar a seleção das datas, férias que viram o ano, sábado e domingo contam nas férias, feriado no meio das férias conta, onde clico para marcar período, não consigo marcar a data final, escolhi o início e não sei terminar, marcar férias de um mês para outro, as férias contam em dias corridos.
 
-Em **Planejar**, clique em **Marcar período** para ir ao **Calendário**. Escolha o primeiro dia e depois o último. Use as setas para mudar de mês sem perder a primeira data. Para recomeçar, use **cancelar** ou **Esc**. Se aparecer um pedido de concordância para dividir as férias, procure **Concordo em dividir as férias deste ciclo** na seção **Direito, abono e fracionamento**. Quando as datas forem aceitas, o período aparece como **Planejado**. Fins de semana e feriados dentro do bloco contam como dias corridos.
+**Passos**
+1. Em **Férias → Planejar**, escolha o **Ciclo de férias** no topo.
+2. Clique em **Marcar período**. O foco vai para o calendário.
+3. Clique no primeiro dia do período.
+4. Clique no último dia. Para atravessar meses, use as setas ‹ › antes do segundo clique.
+
+**Resultado esperado** — O período aparece em **Períodos do ciclo** como **Planejado** e o **Livre para planejar** diminui. Se as datas forem recusadas, a tela mostra o motivo e, quando couber, **Concordo em dividir** ou **Vou vender N dias**.
+
+São dois cliques no calendário: o primeiro dia e o último. Para cinco dias, por exemplo, clique no primeiro dia e no quinto dia corrido. Use as setas para mudar de mês sem perder a primeira data. Para recomeçar, use **cancelar** ou **Esc**. Se aparecer um pedido de concordância para dividir as férias, procure **Concordo em dividir as férias deste ciclo** na seção **Direito, abono e fracionamento**. Quando as datas forem aceitas, o período aparece como **Planejado**. Fins de semana e feriados dentro do bloco contam como dias corridos.
+
+<a id="apagar-periodo"></a>
+
+### Como desmarcar ou apagar um período de férias que tem datas?
+
+**Termos de busca** — apagar período de férias, desmarcar férias, tirar as férias marcadas, excluir período planejado, remover datas do calendário, cancelar as férias que marquei, errei as datas das férias, quero desfazer a marcação, limpar o período planejado, marquei errado no calendário, apagar férias planejadas, como desmarco um período, eliminar período de férias, retirar as férias do plano, desistir das datas marcadas.
+
+**Antes** — Período **aprovado** ou **lançado na tabela** tem registro no Populis ou no ponto. Confira lá antes de apagar e, se ele foi lançado, use primeiro **Desfazer o lançamento** em **Histórico**.
+
+**Passos**
+1. Em **Férias → Planejar**, escolha o **Ciclo de férias** no topo.
+2. No cartão do ciclo, em **Períodos do ciclo**, ache a linha com as datas.
+3. Clique em **Apagar**.
+4. Clique em **Confirmar: apagar**.
+
+**Resultado esperado** — A linha sai de **Períodos do ciclo** e o **Livre para planejar** aumenta. Logo depois de marcar no calendário, **Desmarcar este período** faz o mesmo.
+
+Só os períodos listados em **Períodos do ciclo** têm datas. Os números do cartão, como **Direito** e **Livre para planejar**, não são marcações e não se apagam por aqui.
+
+<a id="corrigir-direito"></a>
+
+### Como corrigir os dias de direito do ciclo?
+
+**Termos de busca** — direito errado, mudar o direito, corrigir os dias de direito, tenho menos dias de férias, direito de 12 dias, direito de 24 dias, faltas reduziram minhas férias, direito presumido, direito informado, alterar o total de dias do ciclo, o ciclo mostra 30 mas tenho menos, trocar dias de direito, dias de direito no cartão, consertar o total de férias.
+
+**Passos**
+1. Em **Férias → Planejar**, escolha o **Ciclo de férias** no topo.
+2. No cartão do ciclo, abra **Direito, abono e fracionamento**.
+3. Em **Direito neste ciclo**, escolha 30, 24, 18 ou 12 dias.
+
+**Resultado esperado** — **Direito** passa a mostrar “informado” e o **Livre para planejar** é recalculado.
+
+**Direito** é o total de dias do ciclo, e não uma marcação no calendário. Ele começa “presumido” em 30 dias. Use o número que aparece no Populis. A regra das faltas está em **Quantos dias de férias tenho direito conforme as faltas?**.
+
+<a id="tirar-dias-marcados"></a>
+
+### Os dias de férias aparecem marcados. Como tiro?
+
+**Termos de busca** — os 12 dias estão marcados como tirar, como eliminar os dias de férias marcados, tirar os dias marcados, apagar os dias de férias que aparecem, os dias continuam marcados, zerar os dias do ciclo, sumir com os dias de férias, como limpo os dias de férias, os dias de férias não saem, quero tirar os dias do cartão, eliminar os 12 dias, tirar dias que aparecem nas férias.
+
+**Escolhas** — Quero conferir meus dias livres → #numeros-ciclo; Quero corrigir os dias de direito → #corrigir-direito; Quero apagar um período que tem datas → #apagar-periodo
+
+Depende de onde os dias aparecem. **Direito** é o total do ciclo e **Livre para planejar** são dias ainda sem datas: nenhum dos dois é uma marcação. Só a lista **Períodos do ciclo** tem períodos com datas, e só eles podem ser apagados. Confira os números do seu ciclo abaixo e escolha o que você quer fazer.
+
+<a id="cinco-dias"></a>
+
+### Posso tirar só cinco dias de férias?
+
+**Termos de busca** — posso tirar 5 dias de férias, posso tirar cinco dias, dá para tirar só 5 dias, férias de cinco dias, férias de 5 dias, tirar uma semana de férias, tirar poucos dias de férias, posso tirar 10 dias, férias curtas, só alguns dias de férias, menos de 14 dias de férias, tirar férias picadas.
+
+**Escolhas** — Como marcar no calendário → #calendario; O que a regra permite → #norma-fracionar
+
+Você quer saber como marcar os dias no Cartinhas ou o que a regra permite? Escolha uma das opções.
 
 <a id="iniciar-ferias-dia"></a>
 
@@ -396,6 +592,11 @@ Pela CLT (art. 134 §3º), as férias não podem começar nos dois dias antes de
 
 **Termos de busca** — melhor combinação do ciclo, dicas mês a mês, dias úteis poupados, descanso seguido, marcar estas, qual a melhor época para tirar férias, sugestão de datas para as férias, emendar férias com feriado, aproveitar feriadão nas férias, o cartinhas sugere datas para mim, qual mês rende mais descanso, o que pesa mais nas dicas, ficar mais dias seguidos fora, gastar menos dias de férias, recomendação de quando sair de férias, datas que rendem mais folga, aceitar a proposta de datas, férias coladas no fim de semana, comparar opções de datas.
 
+**Passos**
+1. Em **Férias → Planejar**, abra **Dicas mês a mês e melhor combinação**, abaixo do calendário.
+2. Em **O que pesa mais**, escolha o critério.
+3. Revise a proposta antes de clicar em **Marcar estas**.
+
 Em **Planejar**, abra **Dicas mês a mês e melhor combinação**, abaixo do calendário. As dicas comparam opções para o ciclo e a duração escolhidos. Em **O que pesa mais**, escolha entre **mais dias seguidos fora** e **mais dias úteis poupados por dia de férias**. Descanso seguido inclui folgas e feriados grudados nas bordas. Dias úteis poupados são os que seriam de trabalho dentro do período. **Melhor combinação do ciclo** tenta distribuir os dias restantes. Revise a proposta antes de clicar em **Marcar estas**.
 
 <a id="fracionar"></a>
@@ -404,6 +605,14 @@ Em **Planejar**, abra **Dicas mês a mês e melhor combinação**, abaixo do cal
 
 **Termos de busca** — fracionar, fracionamento, 14 5, 12 dias, saldo restante, não cabe, posso partir as férias em pedaços, tirar férias em duas etapas, quebrar as férias em três partes, mínimo de dias de cada parte, intervalo entre um período e outro, quanto tempo esperar entre as férias, tirar quinze dias agora e quinze depois, o cartinhas recusou minha divisão, quantos pedaços posso tirar, vendi dias e quero dois períodos, tirar os trinta dias de uma vez, menor período de férias permitido, separar as férias em blocos, vinte dias entre os blocos.
 
+**Passos**
+1. Em **Férias → Planejar**, escolha o ciclo.
+2. Abra **Direito, abono e fracionamento** no cartão do ciclo.
+3. Marque **Concordo em dividir as férias deste ciclo**.
+4. Marque cada bloco no calendário, com dois cliques.
+
+**Resultado esperado** — Cada bloco aparece em **Períodos do ciclo**. Uma combinação que não fecha é recusada com o motivo.
+
 Em **Planejar**, escolha o ciclo, abra **Direito, abono e fracionamento** e marque **Concordo em dividir as férias deste ciclo**. Na validação do Cartinhas, a divisão usa até três blocos, com um de pelo menos 14 dias, os demais de pelo menos 5 e **20 dias inteiros entre os blocos** (se um acaba em 13/01, o próximo pode começar a partir de 03/02). Com venda de dias confirmada em **Dias vendidos (abono)**, o máximo cai para **dois blocos**. Essas duas regras internas vêm do MANPES pelo cotejo do Copilot dos Correios e aparecem na tela como “a confirmar”. O restante tem de caber nas datas disponíveis. Para tirar todo o saldo de uma vez, escolha um único bloco, inclusive quando o seu direito é menor. Confira o motivo mostrado se uma opção for recusada.
 
 <a id="aprovar"></a>
@@ -411,6 +620,13 @@ Em **Planejar**, escolha o ciclo, abra **Direito, abono e fracionamento** e marq
 ### O que muda quando clico em “Aprovado no Populis”?
 
 **Termos de busca** — aprovado, confirmar férias, planejado, gestor, aprovação, soltar escala, meu chefe autorizou as férias, chefe liberou minhas férias e agora, botão aprovado no populis faz o quê, férias deferidas pela chefia, minhas férias foram homologadas, já saiu a autorização das férias, o período foi parar no histórico, informar que as datas foram aceitas, registrar que a chefia aprovou, supervisor confirmou as datas, férias liberadas o que faço agora, oficializar as datas no cartinhas, o populis aceitou meu período, passar o período para aprovado.
+
+**Passos**
+1. Em **Férias → Planejar**, escolha o ciclo.
+2. Em **Períodos do ciclo**, ache a linha do período.
+3. Depois de conferir a aprovação no Populis, clique em **Aprovado no Populis**.
+
+**Resultado esperado** — O período vai para **Histórico** como aprovado. O banco de horas só muda quando você usar **Lançar na tabela**.
 
 Em **Planejar**, abra o ciclo correto e encontre a linha em **Períodos do ciclo**. Depois de conferir a aprovação das datas pelo gestor, clique em **Aprovado no Populis**. O registro vai para **Histórico** como aprovado. Para aplicar as férias ao banco de horas, use a ação separada **Lançar na tabela** em **Histórico**.
 
@@ -428,6 +644,15 @@ Na aba de férias, a faixa fixa no topo mostra a contagem do ciclo, e os cartõe
 
 **Termos de busca** — lançar na tabela, aplicar férias, mês futuro, mexe no saldo, prévia, férias aprovadas não aparecem no ponto, passar férias para o banco de horas, jogar o período aprovado no ponto, o ponto ficou devendo nas férias, estou de férias e apareceu débito, dias de férias contando como falta, levar as férias do histórico ao ponto, escolher quais dias lançar, dias vieram desmarcados no lançamento, colocar o período inteiro no ponto, férias não entraram no banco de horas, efeito das férias em cada mês, bati ponto num dia das férias, registrar as férias aprovadas no ponto.
 
+**Antes** — Lançar muda o tipo dos dias selecionados na tabela do ponto e altera o saldo.
+
+**Passos**
+1. Em **Férias → Histórico**, ache o período aprovado e clique em **Lançar na tabela**.
+2. Confira a prévia e o efeito por mês.
+3. Deixe marcados só os dias que quer lançar e clique em **Lançar**.
+
+**Resultado esperado** — Os dias escolhidos ficam como **Férias** na tabela do ponto.
+
 Em **Histórico**, abra **Lançar na tabela** no período aprovado. Confira a prévia e o efeito por mês. Dias úteis com batidas ou correções vêm desmarcados por padrão. Mantenha a seleção só nos dias que quer lançar e clique em **Lançar**. A ação muda o tipo dos dias selecionados na tabela. Fins de semana e feriados não ganham outra marcação só por fazerem parte do período.
 
 <a id="desfazer-lancamento"></a>
@@ -436,6 +661,11 @@ Em **Histórico**, abra **Lançar na tabela** no período aprovado. Confira a pr
 
 **Termos de busca** — desfazer o lançamento, conflito, dias mudaram, lançamento errado, reimportação, lancei as férias no período errado, tirar as férias da tabela do ponto, voltar os dias ao tipo anterior, cancelar férias que joguei no ponto, as férias mudaram depois de lançadas, manter estes dias como estão agora, voltar o tipo ao de antes, reverter o que lancei no ponto, minhas férias foram canceladas e já lancei, srp diferente das férias que lancei, lancei férias sem querer, remover as férias lançadas, importei o espelho depois de lançar férias, arrependi do lançamento das férias.
 
+**Passos**
+1. Em **Férias → Histórico**, ache o período lançado.
+2. Clique em **Desfazer o lançamento**.
+3. Se a tela comparar os dias, escolha **Manter estes dias como estão agora** ou **Voltar o tipo ao de antes, mantendo as edições**.
+
 Em **Histórico**, encontre o período lançado e clique em **Desfazer o lançamento**. Dias que continuam como ficaram no lançamento podem voltar ao tipo anterior. Se algum já mudou, confira a comparação. A tela oferece **Manter estes dias como estão agora** ou **Voltar o tipo ao de antes, mantendo as edições**. As batidas e os registros trazidos pelo SRP continuam sendo referência.
 
 <a id="copia-ferias"></a>
@@ -443,6 +673,15 @@ Em **Histórico**, encontre o período lançado e clique em **Desfazer o lançam
 ### Como salvar ou restaurar só as férias?
 
 **Termos de busca** — salvar cópia do plano, restaurar de uma cópia, cartinhas-ferias-copia.json, recuperar férias, perdi plano, meu plano de férias desapareceu, guardar só o planejamento das férias, backup só das férias, trazer de volta o plano de férias, as férias zeraram depois de atualizar, levar minhas férias para outra máquina, arquivo com o plano de férias, carregar um plano de férias salvo, onde fica o botão restaurar, apaguei meu planejamento de férias, pediu admissão mas eu já tinha plano, apareceram duas cópias para escolher, exportar o planejamento das férias, sumiram os períodos que planejei.
+
+**Antes** — **Restaurar de uma cópia** troca o plano aberto pelo da cópia. Salve antes uma cópia do plano atual.
+
+**Passos**
+1. Em **Férias**, abra **Configurações e cópia**.
+2. Para guardar, clique em **Salvar cópia do plano**.
+3. Para recuperar, clique em **Restaurar de uma cópia** e escolha o arquivo.
+
+**Resultado esperado** — Ao salvar, o navegador baixa `cartinhas-ferias-copia.json`. Ao restaurar, o plano da cópia aparece em **Planejar**.
 
 Em **Configurações e cópia**, use **Salvar cópia do plano** para gerar `cartinhas-ferias-copia.json`. Para recuperar, clique em **Restaurar de uma cópia** e selecione o arquivo. O mesmo botão também aparece na tela que pede a admissão, antes de abrir um plano. Compare origem e revisão quando o Cartinhas oferecer duas cópias. A cópia de férias contém os dados do plano.
 
@@ -469,6 +708,14 @@ Em **Configurações e cópia**, use **Salvar cópia do plano** para gerar `cart
 ### Onde fica “Preparar e-mail para o chefe”?
 
 **Termos de busca** — email, e-mail, gestor, solicitação, mandar férias, ticar opções, como você quer marcar, escrever mensagem pedindo as férias, modelo de pedido de férias, texto pronto para o gerente, como aviso meu superior das datas, gerar rascunho do pedido, copiar o texto e colar no outlook, o cartinhas envia o pedido sozinho, trocar o nome na assinatura, mudei as datas e o texto desatualizou, gerar de novo ou manter meu texto, pedir orientação antes de escolher datas, carta para o chefe sobre as férias, redigir o pedido de férias, comunicar as férias por escrito.
+
+**Passos**
+1. Em **Férias**, clique em **Preparar e-mail para o chefe**, abaixo da faixa.
+2. Tique as opções em **Como você quer marcar suas férias?**.
+3. Clique em **Gerar rascunho** e depois em **Copiar e-mail**.
+4. Cole no seu e-mail, troque [Nome] pela sua assinatura e revise antes de enviar.
+
+**Resultado esperado** — O Cartinhas monta o assunto e o texto. Ele não envia nada.
 
 Clique em **Preparar e-mail para o chefe** abaixo da faixa. Em **Planejar**, você também pode usar **Preparar e-mail** na linha de um período para abrir a janela com aquele período já marcado. Na janela **Como você quer marcar suas férias?**, tique as opções e leia a explicação ao lado de cada uma. Se ainda estiver escolhendo as datas, gere um pedido de orientação sem selecionar períodos. **Gerar rascunho** monta o assunto e o texto, que você pode editar. Use **Copiar e-mail**, cole no seu e-mail, troque [Nome] pela sua assinatura, preencha o endereço do gestor e revise antes de enviar. Se mudar uma escolha depois de gerar, clique em **Gerar de novo** para atualizar o texto ou em **Manter o meu texto** se já fez o ajuste à mão. A aprovação das datas e o lançamento no ponto continuam em seus próprios passos.
 
@@ -503,6 +750,162 @@ O adiantamento descrito no plano é um valor opcional com devolução por descon
 **Termos de busca** — celular, pwa, conta, matrícula, login, senha, nuvem, VPS, tem aplicativo para o telefone, pegar o app na loja, usar no smartphone, funciona no android ou iphone, ver meu ponto pelo telefone, tem versão para tablet, onde crio meu usuário, não consigo entrar no aplicativo, o app parou de funcionar, meus dados ficam num servidor, play store tem o cartinhas, passar os dados para o telefone, aplicativo mobile do cartinhas, o aplicativo foi cancelado.
 
 O aplicativo com contas e VPS está suspenso no Plano Mestre. A edição para computador usa dados locais e, quando conectado, `cartinhas-dados.json`. As instruções deste manual são para a edição do computador.
+
+## Normas de férias
+
+Regras em linguagem simples, com a fonte, o item e a vigência. Regra interna dos Correios sem item e vigência conferidos aparece como **a confirmar**. O registro oficial é o do Populis e do SRP.
+
+<a id="norma-direito-faltas"></a>
+
+### Quantos dias de férias tenho direito conforme as faltas?
+
+**Termos de busca** — direito a férias, faltas reduzem férias, quantas faltas tiram dias de férias, 30 dias de férias, 24 dias, 18 dias, 12 dias, perdi dias de férias por falta, faltei e diminuiu minhas férias, tabela de faltas e férias, quantos dias tenho de férias, faltas injustificadas férias, lei das faltas e férias.
+
+**Tipo** — norma
+
+**Fonte** — CLT, art. 130, incisos I a IV (redação do Decreto-Lei nº 1.535/1977) · https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm
+
+**Vigência** — Em vigor. Texto conferido no Planalto em 07/12/2026.
+
+Depois de cada 12 meses de contrato, o direito é de 30 dias corridos com até 5 faltas, 24 dias com 6 a 14 faltas, 18 dias com 15 a 23 faltas e 12 dias com 24 a 32 faltas. As ausências que a lei considera justificadas (art. 131) não contam como falta. Para registrar o seu número no Cartinhas, veja **Como corrigir os dias de direito do ciclo?**.
+
+<a id="norma-concessivo"></a>
+
+### Até quando as férias precisam ser concedidas?
+
+**Termos de busca** — prazo para tirar férias, período concessivo lei, férias vencidas, férias em dobro, até quando posso tirar as férias, perdi o prazo das férias, 12 meses para tirar férias, férias atrasadas, regra do concessivo, pagamento em dobro das férias.
+
+**Tipo** — norma
+
+**Fonte** — CLT, art. 134, caput, e art. 137, caput (redação do Decreto-Lei nº 1.535/1977) · https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm
+
+**Vigência** — Em vigor. Texto conferido no Planalto em 07/12/2026.
+
+As férias são concedidas por ato do empregador nos 12 meses seguintes à data em que o direito foi adquirido (o período concessivo). Se forem concedidas depois desse prazo, a remuneração correspondente é paga em dobro. O Cartinhas mostra esse prazo no cartão do ciclo; o registro oficial é o do Populis.
+
+<a id="norma-fracionar"></a>
+
+### Posso dividir as férias? Quantos dias cada parte precisa ter?
+
+**Termos de busca** — regra para dividir férias, fracionamento lei, quantos períodos posso tirar, mínimo de 14 dias, mínimo de 5 dias, férias em três partes, férias em dois períodos, o que a regra permite, regra dos cinco dias, posso tirar férias de 5 dias pela lei, clt fracionamento, concordância para dividir.
+
+**Tipo** — norma
+
+**Fonte** — CLT, art. 134, § 1º (redação da Lei nº 13.467/2017) · https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm
+
+**Vigência** — Em vigor desde 11/11/2017. Texto conferido no Planalto em 07/12/2026.
+
+Com a concordância do empregado, as férias podem ser usufruídas em até três períodos. Um deles precisa ter pelo menos 14 dias corridos, e cada um dos outros, pelo menos 5 dias corridos. Assim, 5 dias podem ser uma das partes, desde que outra parte tenha 14 dias ou mais.
+
+**Regra interna dos Correios, a confirmar:** o Cartinhas também exige 20 dias inteiros entre os blocos e no máximo dois blocos quando há venda de dias. Essas condições vêm de um cotejo do MANPES que ainda não teve item e vigência conferidos. Confirme com a Gestão de Pessoas.
+
+<a id="norma-inicio"></a>
+
+### Em que dias as férias não podem começar, pela regra?
+
+**Termos de busca** — regra do início das férias, vedado começar férias, dois dias antes do feriado, dois dias antes do repouso, lei proíbe começar na sexta, clt início das férias, regra de início na quinta, posso começar na sexta pela lei, artigo 134 parágrafo terceiro.
+
+**Tipo** — norma
+
+**Fonte** — CLT, art. 134, § 3º (incluído pela Lei nº 13.467/2017) · https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm
+
+**Vigência** — Em vigor desde 11/11/2017. Texto conferido no Planalto em 07/12/2026.
+
+A lei proíbe começar as férias nos dois dias que antecedem um feriado ou o dia de repouso semanal remunerado. Com repouso no domingo, isso já impede sexta e sábado.
+
+**Regra interna dos Correios, a confirmar:** o Cartinhas usa por padrão uma tabela de férias dos Correios que permite começar só de segunda a quarta. Item e vigência dessa tabela não foram conferidos. Se a sua unidade aceita a quinta, troque **Dia de início das férias** em **Configurações e cópia**.
+
+<a id="norma-aviso"></a>
+
+### Com quanto tempo de antecedência as férias devem ser comunicadas?
+
+**Termos de busca** — aviso de férias, antecedência das férias, 30 dias de aviso, comunicar férias por escrito, prazo do aviso de férias, 40 dias de antecedência, quando o chefe precisa avisar as férias, regra do aviso.
+
+**Tipo** — norma
+
+**Fonte** — CLT, art. 135, caput (redação da Lei nº 7.414/1985) · https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm
+
+**Vigência** — Em vigor. Texto conferido no Planalto em 07/12/2026.
+
+A concessão das férias é comunicada ao empregado por escrito, com pelo menos 30 dias de antecedência.
+
+**Referência interna, a confirmar:** o Cartinhas avisa quando faltam menos de 40 dias para um período planejado. Esses 40 dias são uma referência administrativa interna cujo item e vigência não foram conferidos; não são aprovação nem prazo legal.
+
+<a id="norma-abono"></a>
+
+### Posso vender parte das férias? Qual o prazo para pedir?
+
+**Termos de busca** — abono pecuniário lei, vender um terço das férias, vender 10 dias de férias, prazo para pedir abono, até quando posso vender férias, regra da venda de férias, converter férias em dinheiro, clt abono pecuniário, quantos dias posso vender.
+
+**Tipo** — norma
+
+**Fonte** — CLT, art. 143, caput e § 1º (redação do Decreto-Lei nº 1.535/1977) · https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm
+
+**Vigência** — Em vigor. Texto conferido no Planalto em 07/12/2026.
+
+O empregado pode converter um terço do período de férias a que tem direito em abono pecuniário. Com 30 dias de direito, são 10 dias. O pedido deve ser feito até 15 dias antes do fim do período aquisitivo.
+
+**Regra interna dos Correios, a confirmar:** o fluxo e as datas do pedido seguem o Populis e a Gestão de Pessoas.
+
+<a id="norma-pagamento"></a>
+
+### Quando recebo o pagamento das férias e o terço constitucional?
+
+**Termos de busca** — pagamento das férias, quando cai o dinheiro das férias, terço de férias, um terço constitucional, adicional de férias, 1/3 de férias, prazo de pagamento das férias, dois dias antes das férias, quanto recebo de férias.
+
+**Tipo** — norma
+
+**Fonte** — CLT, art. 145, caput (redação do Decreto-Lei nº 1.535/1977) · https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm; Constituição Federal, art. 7º, XVII · https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+
+**Vigência** — Em vigor. Texto conferido no Planalto em 07/12/2026.
+
+As férias são remuneradas com pelo menos um terço a mais do que o salário normal. A remuneração das férias e, se houver, a do abono pecuniário são pagas até 2 dias antes do início do período. O Cartinhas não calcula valores; confira a folha.
+
+<a id="norma-decimo"></a>
+
+### Posso receber a primeira parcela do 13º nas férias?
+
+**Termos de busca** — adiantamento do 13 nas férias, primeira parcela do décimo terceiro, pedir 13º com as férias, prazo para pedir 13 nas férias, janeiro 13º férias, regra do 13 nas férias, lei do adiantamento do décimo.
+
+**Tipo** — norma
+
+**Fonte** — Lei nº 4.749/1965, art. 2º, § 2º · https://www.planalto.gov.br/ccivil_03/leis/l4749.htm
+
+**Vigência** — Em vigor. Texto conferido no Planalto em 07/12/2026.
+
+O adiantamento da primeira parcela do 13º é pago junto com as férias quando o empregado o requer no mês de janeiro do ano correspondente.
+
+**Regra interna dos Correios, a confirmar:** datas, percentual e cancelamento no Populis não foram conferidos nesta edição.
+
+<a id="norma-paternidade"></a>
+
+### Posso emendar as férias com a licença-paternidade?
+
+**Termos de busca** — férias depois da licença paternidade, emendar férias com licença paternidade, lei 15371, licença paternidade e férias, férias seguidas da licença do pai, nova lei da licença paternidade.
+
+**Tipo** — norma
+
+**Fonte** — Lei nº 15.371/2026, art. 6º, que inclui os §§ 4º e 5º no art. 134 da CLT · https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15371.htm
+
+**Vigência** — Ainda não está em vigor: a lei vale a partir de 01/01/2027 (art. 14). Texto conferido no Planalto em 07/12/2026.
+
+A partir de 01/01/2027, o empregado poderá gozar as férias logo depois do fim da licença-paternidade, se manifestar essa intenção pelo menos 30 dias antes da data esperada do parto ou da guarda judicial. Em parto antecipado, essa antecedência é dispensada. Até lá, vale a regra geral de concessão.
+
+## Normas do ponto
+
+<a id="norma-banco-horas"></a>
+
+### Quais são as regras do banco de horas e do crédito de 2 horas?
+
+**Termos de busca** — regra do banco de horas, norma da jornada flexível, limite de 2 horas de crédito, regra do crédito por dia, compensação mensal regra, onde está a regra do banco de horas, manpes banco de horas, acordo coletivo banco de horas.
+
+**Tipo** — norma
+
+**Fonte** — Norma interna dos Correios sobre jornada flexível e banco de horas · item e vigência não conferidos nesta edição
+
+**Vigência** — A confirmar com a Gestão de Pessoas.
+
+**Regra interna dos Correios, a confirmar.** O Cartinhas reproduz o que o relatório do SRP mostra: jornada do dia trazida pelo relatório, crédito de até 2 horas por dia, desconto quando o intervalo fica abaixo de 1 hora e tolerância de até 10 minutos. Essas regras foram observadas no SRP e não substituem a norma. Para conferir a regra vigente, procure a Gestão de Pessoas.
 
 ## Referências do projeto
 
