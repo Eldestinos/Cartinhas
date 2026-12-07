@@ -1,7 +1,7 @@
 # Versões do Cartinhas
 
 A versão em uso aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo
-`Cartinhas 2.2.0 · 04/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
+`Cartinhas 2.3.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
 
 ## Como o número funciona
 
@@ -17,6 +17,14 @@ A versão do programa não é a versão do arquivo de dados. O `cartinhas-dados.
 formato próprio, que só muda quando o arquivo passa a guardar algo novo.
 
 ## Histórico
+
+### 2.3.0 — 07/12/2026
+
+- Programação de Férias: logo depois da admissão, pede os relatórios do SRP que faltam no ciclo, com um botão
+  por mês que leva à importação. Os meses pedidos aparecem na caixa **Mês** com "falta o relatório".
+- Ao marcar menos dias que o saldo sem concordância nem venda, o aviso oferece **Concordo em dividir** e, quando
+  cabe, **Vou vender N dias**, e cada botão já marca o período.
+- Importar: só pelo PDF. Saem a caixa de colar texto e o botão **Ler texto colado**.
 
 ### 2.2.0 — 04/12/2026
 
