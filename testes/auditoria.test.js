@@ -1902,25 +1902,48 @@ caso('Férias — histórico','"Limpar as programações" pede confirmação e a
   return {ok,obs:`pedido de confirmação: ${pede} · depois de cancelar: ${n2} períodos · depois de limpar: ${fim.join(', ')} · botão some sem programações: ${some}`}});
 
 // ---------- DICA DE OURO (07/12/2026): todos os cenários, o que rende mais dias fora por dia de férias ----------
+const respOuro=(p,v,dv)=>{for(const [g,val] of [['v',v],['d',dv]]){const r=val&&p.d.querySelector(`#fOuro input[data-ouro${g}="${val}"]`);if(r){r.checked=true;r.dispatchEvent(new p.w.Event('change',{bubbles:true}))}}};
 const ouro=p=>[...p.d.querySelectorAll('#fOuro tr[data-cen]')].map(r=>{const c=r.querySelectorAll('td');return {rot:c[0].textContent.replace(/\s+/g,' ').trim(),dias:+c[2].textContent,fora:+c[3].textContent,rende:+c[4].textContent.replace(',','.')}});
 caso('Férias — Dica de Ouro','O card aparece na aba Planejar, fechado; calcular não grava nada e mostra os cenários de 1, 2 e 3 períodos, do que mais rende ao que menos rende; o ouro é o de mais dias fora por dia de férias',()=>{
-  const p=abre('2026-12-07');comPlano(p);const fechado=!!p.d.getElementById('fOuroCalc')&&!p.d.querySelector('#fOuro tr[data-cen]');const antes=retratoDados(p);
-  clica(p,'#fOuroCalc');const L=ouro(p),igual=retratoDados(p)===antes,topo=p.T('fOuro');
+  const p=abre('2026-12-07');comPlano(p);const fechado=!!p.d.getElementById('fOuroCalc')&&p.d.getElementById('fOuroCalc').disabled&&!p.d.querySelector('#fOuro tr[data-cen]');const antes=retratoDados(p);
+  respOuro(p,'tanto','tanto');clica(p,'#fOuroCalc');const L=ouro(p),igual=retratoDados(p)===antes,topo=p.T('fOuro');
   const ordem=L.every((x,i)=>!i||L[i-1].rende>=x.rende),conta=L.every(x=>x.dias===30&&x.fora>x.dias&&Math.abs(x.rende-x.fora/x.dias)<0.006);
   const ok=fechado&&igual&&L.length>=2&&ordem&&conta&&/ouro/.test(L[0].rot)&&new RegExp(L[0].fora+' dias fora usando 30 dias de férias').test(topo)&&L.some(x=>/de uma vez/.test(x.rot))&&L.some(x=>/em [23] períodos/.test(x.rot));
   return {ok,obs:L.map(x=>`${x.rot}: ${x.fora} fora (${x.rende})`).join(' · ')+` · nada gravado ao calcular: ${igual}`}});
 caso('Férias — Dica de Ouro','Com o período aquisitivo ainda correndo, entram os cenários "Vendendo 10 dias" (20 dias de férias, no máximo 2 períodos); marcar um deles registra a venda, a concordância e os períodos, que somam 20 dias',()=>{
   const p=abre('2026-12-07');comPlano(p,'2013-07-31');const f=p.w.cartinhasTeste.fer.estado();
   f.ciclos['2025-07-31']={direito:30,abono:0,abonoInformado:false,concordaFracionar:false,historicoConfirmado:true,periodos:[{id:'x1',ini:'2026-09-21',fim:'2026-10-20',estado:'usufruido',origem:'digitado',confirmado:true}]};V(p).render();
-  clica(p,'#fOuroCalc');const L=ouro(p),iv=L.findIndex(x=>/Vendendo 10 dias · em 2 períodos/.test(x.rot)),vend=L.filter(x=>/Vendendo/.test(x.rot));
+  respOuro(p,'tanto','tanto');clica(p,'#fOuroCalc');const L=ouro(p),iv=L.findIndex(x=>/Vendendo 10 dias · em 2 períodos/.test(x.rot)),vend=L.filter(x=>/Vendendo/.test(x.rot));
   if(iv<0)return {ok:false,obs:'sem o cenário de venda em 2 períodos: '+L.map(x=>x.rot).join(' | ')};
   clica(p,`#fOuro [data-ouro="${iv}"]`);const c=cicloDe(p,'2026-07-31'),soma=(c.periodos||[]).reduce((a,x)=>a+fDiasT(x),0);
   const ok=vend.length>=1&&vend.every(x=>x.dias===20&&!/em 3 períodos/.test(x.rot))&&L.some(x=>/Sem vender dias · em 3 períodos/.test(x.rot))&&c.abono===10&&c.abonoInformado===true&&c.concordaFracionar===true&&(c.periodos||[]).length===2&&soma===20;
   return {ok,obs:`cenários: ${L.map(x=>x.rot.replace(' ouro','')+' '+x.fora).join(' | ')} · marcado: venda ${c.abono}, concordância ${c.concordaFracionar}, ${(c.periodos||[]).length} períodos somando ${soma} dias`}});
 caso('Férias — Dica de Ouro','Marcar a dica de ouro cria os períodos pelas regras de sempre e zera os dias livres; depois o card diz que não há mais dias a planejar',()=>{
-  const p=abre('2026-12-07');comPlano(p);clica(p,'#fOuroCalc');const L=ouro(p);clica(p,'#fOuro [data-ouro="0"]');
+  const p=abre('2026-12-07');comPlano(p);respOuro(p,'tanto','tanto');clica(p,'#fOuroCalc');const L=ouro(p);clica(p,'#fOuro [data-ouro="0"]');
   const c=cicloDe(p,'2025-03-15'),soma=(c.periodos||[]).reduce((a,x)=>a+fDiasT(x),0),depois=p.T('fOuro');
   return {ok:soma===30&&(c.periodos||[]).every(x=>x.estado==='planejado')&&/Não há dias livres para planejar/.test(depois),obs:`ouro: ${L[0].rot} · marcados ${(c.periodos||[]).length} períodos somando ${soma} dias · card depois: ${depois.slice(0,70)}`}});
+
+caso('Férias — Dica de Ouro','Duas perguntas na ordem: 1. vai vender dias, 2. como tirar os dias que sobram; só calcula com as duas respondidas; vender limita a 2 períodos; cada resposta muda o ouro; responder não grava nada',()=>{
+  const p=abre('2026-12-07');comPlano(p,'2013-07-31');const f=p.w.cartinhasTeste.fer.estado();
+  f.ciclos['2025-07-31']={direito:30,abono:0,abonoInformado:false,concordaFracionar:false,historicoConfirmado:true,periodos:[{id:'x1',ini:'2026-09-21',fim:'2026-10-20',estado:'usufruido',origem:'digitado',confirmado:true}]};V(p).render();
+  const antes=retratoDados(p),leg=()=>[...p.d.querySelectorAll('#fOuro legend')].map(l=>l.textContent),ops=g=>[...p.d.querySelectorAll(`#fOuro input[name="ouro-${g}"]`)].map(r=>r.parentElement.textContent.trim());
+  const l0=leg(),v0=ops('v'),travado=p.d.getElementById('fOuroCalc').disabled;
+  respOuro(p,'sim','');const l1=leg(),d1=ops('d'),ainda=p.d.getElementById('fOuroCalc').disabled;
+  respOuro(p,'','2');const pronto=!p.d.getElementById('fOuroCalc').disabled;clica(p,'#fOuroCalc');const venda2=ouro(p),topoV=p.T('fOuro');
+  respOuro(p,'nao','');const d2=ops('d');respOuro(p,'','3');const sem3=ouro(p),topoS=p.T('fOuro');
+  respOuro(p,'tanto','tanto');const todos=ouro(p),igual=retratoDados(p)===antes;
+  const ok=/^1\. Vai vender dias/.test(l0[0])&&/^2\. Como quer tirar/.test(l0[1])&&v0.length===3&&/vender 10 e tirar 20/.test(v0[1])&&travado&&ainda&&/os 20 dias/.test(l1[1])&&d1.length===3&&!d1.some(x=>/3 períodos/.test(x))&&pronto
+    &&/20 dias de férias/.test(topoV)&&/Vendendo 10 dias · em 2 períodos/.test(topoV)&&d2.some(x=>/3 períodos/.test(x))&&/30 dias de férias/.test(topoS)&&/Sem vender dias · em 3 períodos/.test(topoS)&&todos.length===5&&igual;
+  return {ok,obs:`perguntas: ${l0.join(' | ')} · sem respostas: botão desligado ${travado} · com venda: ${d1.join(' / ')} · venda+2: ${(/a dica de ouro[^.]*/.exec(topoV)||[''])[0].slice(0,60)} · sem venda+3: ${(/a dica de ouro[^.]*/.exec(topoS)||[''])[0].slice(0,60)} · tanto faz: ${todos.length} cenários · nada gravado: ${igual}`}});
+caso('Férias — Dica de Ouro','O card lê o que já está marcado: com 8 dias planejados, a venda sai da conta (sobrariam 12, sem período de 14) e não há "em 3 períodos"; com 24 planejados, os 6 que faltam só cabem de uma vez e o botão já vem ligado',()=>{
+  const p=abre('2026-12-07');comPlano(p,'2013-07-31');const f=p.w.cartinhasTeste.fer.estado(),ops=g=>[...p.d.querySelectorAll(`#fOuro input[name="ouro-${g}"]`)].map(r=>r.parentElement.textContent.trim());
+  f.ciclos['2025-07-31']={direito:30,abono:0,abonoInformado:false,concordaFracionar:false,historicoConfirmado:true,periodos:[{id:'x1',ini:'2026-09-21',fim:'2026-10-20',estado:'usufruido',origem:'digitado',confirmado:true}]};
+  const poe=(ini,fim)=>{f.ciclos['2026-07-31']={direito:30,abono:0,abonoInformado:false,concordaFracionar:true,historicoConfirmado:true,periodos:[{id:'y1',ini,fim,estado:'planejado',origem:'digitado',confirmado:true}]};V(p).render()};
+  poe('2027-08-30','2027-09-06');const t8=p.T('fOuro'),v8=ops('v'),d8=ops('d');
+  poe('2027-08-30','2027-09-22');const t24=p.T('fOuro'),d24=ops('d'),ligado=!p.d.getElementById('fOuroCalc').disabled;clica(p,'#fOuroCalc');const topo=p.T('fOuro');
+  const ok=/Você tem 22 dias a tirar/.test(t8)&&/8 planejados/.test(t8)&&v8.length===0&&/vender 10 dias deixaria 12/.test(t8)&&/apague antes a programação/.test(t8)&&d8.length===3&&!d8.some(x=>/3 períodos/.test(x))
+    &&/Você tem 6 dias a tirar/.test(t24)&&/24 planejados/.test(t24)&&d24.length===1&&/De uma vez/.test(d24[0])&&ligado&&/usando 6 dias de férias/.test(topo);
+  return {ok,obs:`8 planejados: ${(/Você tem[^.]*\.[^.]*\./.exec(t8)||[''])[0]} venda: ${v8.length} opções; divisão: ${d8.join(' / ')} · 24 planejados: ${(/Você tem[^.]*\./.exec(t24)||[''])[0]} divisão: ${d24.join(' / ')}; botão ligado: ${ligado}; ${(/a dica de ouro[^.]*/.exec(topo)||[''])[0].slice(0,70)}`}});
 
 // ---------- SAÍDA ----------
 (async()=>{

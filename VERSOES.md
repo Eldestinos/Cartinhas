@@ -1,7 +1,7 @@
 # Versões do Cartinhas
 
 A versão em uso aparece no rodapé da página e no fim da janela da **Ajuda**, por exemplo
-`Cartinhas 2.7.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
+`Cartinhas 2.7.1 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
 
 ## Como o número funciona
 
@@ -17,6 +17,14 @@ A versão do programa não é a versão do arquivo de dados. O `cartinhas-dados.
 formato próprio, que só muda quando o arquivo passa a guardar algo novo.
 
 ## Histórico
+
+### 2.7.1 — 07/12/2026
+
+- Dica de Ouro em duas perguntas, na ordem: **1. Vai vender dias de férias?** e **2. Como quer tirar os dias?**. Só
+  depois das duas respostas o Cartinhas calcula, e o ouro é o melhor entre as combinações que seguem as respostas.
+- O card lê o plano antes de perguntar: mostra quantos dias há a tirar e o que já foi tirado, aprovado, planejado ou
+  vendido. A venda só é oferecida se ainda cabe, e a divisão só mostra o que ainda fecha nas regras com os períodos já
+  registrados; quando só resta um jeito, ele já vem escolhido e o card diz o motivo.
 
 ### 2.7.0 — 07/12/2026
 
