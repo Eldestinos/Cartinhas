@@ -513,17 +513,17 @@ Abra **Histórico** e localize os ciclos e as datas citados no aviso. Dentro de 
 
 ### Como marcar um período de férias no calendário?
 
-**Termos de busca** — primeiro dia, último dia, dezembro janeiro, marcar no mês, cancelar, como marco cinco dias no cartinhas, marcar só cinco dias, marcar 10 dias no calendário, como lanço minhas férias no calendário, onde escolho as datas das férias, marcar período, como escolher as datas das férias, selecionar os dias no calendário, férias começando num mês e terminando noutro, setas para passar o mês, cliquei no dia errado do calendário, recomeçar a seleção das datas, férias que viram o ano, sábado e domingo contam nas férias, feriado no meio das férias conta, onde clico para marcar período, não consigo marcar a data final, escolhi o início e não sei terminar, marcar férias de um mês para outro, as férias contam em dias corridos.
+**Termos de busca** — primeiro dia, último dia, dezembro janeiro, marcar no mês, cancelar, como marco cinco dias no cartinhas, marcar só cinco dias, digitar a quantidade de dias, onde escrevo quantos dias quero, não tem onde escrever os dias, campo quantidade de dias, informar o número de dias das férias, marcar 10 dias no calendário, como lanço minhas férias no calendário, onde escolho as datas das férias, marcar período, como escolher as datas das férias, selecionar os dias no calendário, férias começando num mês e terminando noutro, setas para passar o mês, cliquei no dia errado do calendário, recomeçar a seleção das datas, férias que viram o ano, sábado e domingo contam nas férias, feriado no meio das férias conta, onde clico para marcar período, não consigo marcar a data final, escolhi o início e não sei terminar, marcar férias de um mês para outro, as férias contam em dias corridos.
 
 **Passos**
 1. Em **Férias → Planejar**, escolha o **Ciclo de férias** no topo.
-2. Clique em **Marcar período**. O foco vai para o calendário.
-3. Clique no primeiro dia do período.
-4. Clique no último dia. Para atravessar meses, use as setas ‹ › antes do segundo clique.
+2. Em **Escolha as datas**, informe o **Primeiro dia**. Clicar num dia do calendário também preenche esse campo.
+3. Em **Quantidade de dias**, digite o número, como `5`, `10` ou `15`, e confira o **Último dia** calculado e destacado no calendário.
+4. Clique em **Marcar estes dias** ou aperte **Enter**.
 
 **Resultado esperado** — O período aparece em **Períodos do ciclo** como **Planejado** e o **Livre para planejar** diminui. Se as datas forem recusadas, a tela mostra o motivo e, quando couber, **Concordo em dividir** ou **Vou vender N dias**.
 
-São dois cliques no calendário: o primeiro dia e o último. Para cinco dias, por exemplo, clique no primeiro dia e no quinto dia corrido. Use as setas para mudar de mês sem perder a primeira data. Para recomeçar, use **cancelar** ou **Esc**. Se aparecer um pedido de concordância para dividir as férias, procure **Concordo em dividir as férias deste ciclo** na seção **Direito, abono e fracionamento**. Quando as datas forem aceitas, o período aparece como **Planejado**. Fins de semana e feriados dentro do bloco contam como dias corridos.
+A quantidade vai de 1 a 30 dias corridos: fins de semana e feriados dentro do período contam. Também dá para marcar só pelo calendário: clique em **Marcar período**, depois no primeiro dia e no último. Use as setas para mudar de mês sem perder a primeira data. Para recomeçar, use **cancelar** ou **Esc**. Se aparecer um pedido de concordância para dividir as férias, procure **Concordo em dividir as férias deste ciclo** na seção **Direito, abono e fracionamento**. Quando as datas forem aceitas, o período aparece como **Planejado**. Fins de semana e feriados dentro do bloco contam como dias corridos.
 
 <a id="apagar-periodo"></a>
 
@@ -609,7 +609,7 @@ Em **Planejar**, abra **Dicas mês a mês e melhor combinação**, abaixo do cal
 1. Em **Férias → Planejar**, escolha o ciclo.
 2. Abra **Direito, abono e fracionamento** no cartão do ciclo.
 3. Marque **Concordo em dividir as férias deste ciclo**.
-4. Marque cada bloco no calendário, com dois cliques.
+4. Marque cada bloco com **Primeiro dia** e **Quantidade de dias**, ou com dois cliques no calendário.
 
 **Resultado esperado** — Cada bloco aparece em **Períodos do ciclo**. Uma combinação que não fecha é recusada com o motivo.
 

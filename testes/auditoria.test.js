@@ -1586,8 +1586,8 @@ caso('Ajuda — central','"posso tirar 5 dias de férias?" sem intenção clara 
   const p=abre();const panel=abreAjudaTeste(p);const r=perguntaAjuda(p,'posso tirar 5 dias de férias?'),f=fichaAjuda(p);
   escolhe(p,'Como marcar no calendário');const cal=fichaAjuda(p),foco=p.d.activeElement===p.d.querySelector('#ajudaResultados h3');
   p.d.querySelector('#ajudaResultados .ajuda-voltar').click();const volta=fichaAjuda(p);escolhe(p,'O que a regra permite');const nor=fichaAjuda(p);panel.close();
-  const ok=r.tipo==='escolha'&&f.escolhas.join('|')==='Como marcar no calendário|O que a regra permite'&&cal.id==='calendario'&&cal.passos.length===4&&/Marcar período/.test(cal.passos[1])
-    &&/primeiro dia/.test(cal.passos[2])&&/Planejado/.test(cal.resultado)&&foco&&volta&&volta.id==='cinco-dias'&&nor.id==='norma-fracionar'&&/art\. 134, § 1º/.test(nor.fonte)
+  const ok=r.tipo==='escolha'&&f.escolhas.join('|')==='Como marcar no calendário|O que a regra permite'&&cal.id==='calendario'&&cal.passos.length===4&&/Primeiro dia/.test(cal.passos[1])
+    &&/Quantidade de dias/.test(cal.passos[2])&&/Marcar estes dias/.test(cal.passos[3])&&/Planejado/.test(cal.resultado)&&foco&&volta&&volta.id==='cinco-dias'&&nor.id==='norma-fracionar'&&/art\. 134, § 1º/.test(nor.fonte)
     &&/11\/11\/2017/.test(nor.fonte)&&nor.links.every(l=>l.startsWith('https://www.planalto.gov.br/'))&&nor.tag==='Norma · Férias';
   return {ok,obs:`tipo ${r.tipo} · escolhas: ${f.escolhas.join(' | ')} · calendário: ${cal.passos.length} passos, foco no título ${foco} · voltar à escolha: ${volta&&volta.id} · regra: ${nor.id}, ${nor.fonte.slice(0,80)}…`}});
 caso('Ajuda — central','Com intenção clara vai direto: "Como marco cinco dias no Cartinhas?" dá os cliques; "a lei deixa tirar 5 dias?" dá a norma; em Normas dos Correios, "posso tirar 5 dias" já é a regra',()=>{
@@ -1650,6 +1650,40 @@ caso('Ajuda — central','O catálogo embutido nasce do manual: as 56 perguntas 
   const arq=require('path').join(require('path').dirname(require('path').resolve(ARQ)),'MANUAL-CARTINHAS.md');let manual='sem manual ao lado',bate=true;
   if(fs.existsSync(arq)){const m=(fs.readFileSync(arq,'utf8').match(/^<a id="[\w-]+"><\/a>/gm)||[]).map(x=>x.slice(7,-6));const secoes=new Set(m.filter(id=>ids.has(id)));manual=m.length+' fichas no manual';bate=secoes.size===ids.size}
   return {ok:antigas.length===56&&!faltam.length&&!escolhas.length&&bate&&cat.length>=70,obs:`${cat.length} fichas no catálogo (${cat.filter(x=>x.tipo==='norma').length} normas) · antigas que faltam: ${faltam.join(', ')||'nenhuma'} · escolhas quebradas: ${escolhas.length} · ${manual}, iguais: ${bate}`}});
+
+// ---------- MARCAR DIGITANDO A QUANTIDADE (07/12/2026): primeiro dia + quantidade de dias, pelas mesmas regras ----------
+/* digitar e sair do campo, como a pessoa faz: a saída de "Primeiro dia" leva o calendário ao mês dele */
+const digita=(p,id,v)=>{const i=p.d.getElementById(id);i.value=v;i.dispatchEvent(new p.w.Event('input',{bubbles:true}));i.dispatchEvent(new p.w.FocusEvent('focusout',{bubbles:true}))};
+const periodosPlano=p=>Object.values(p.w.cartinhasTeste.fer.estado().ciclos).flatMap(c=>c.periodos||[]).map(x=>x.ini+'..'+x.fim+':'+x.estado);
+caso('Férias — marcação','Marcar digitando: com o primeiro dia e a quantidade (5, 14, 30), o Cartinhas mostra e destaca o último dia; marcar passa pelas mesmas regras do calendário',()=>{
+  const p=abre('2026-12-07');comPlano(p);
+  digita(p,'fDigIni','2027-01-11');digita(p,'fDigDias','5');const fim5=p.T('fDigFim'),pint5=p.d.querySelectorAll('#fMesCard .fdig').length,mesJan=!!p.d.querySelector('#fMesCard [data-d="2027-01-11"]');
+  clica(p,'#fDigMarcar');const pede=[...p.d.querySelectorAll('[data-fajuste]')].map(b=>b.textContent),nada=periodosPlano(p).length===0;
+  clica(p,'[data-fajuste="0"]');const cinco=periodosPlano(p).includes('2027-01-11..2027-01-15:planejado')&&p.d.getElementById('fDigIni').value===''&&p.d.getElementById('fDigDias').value==='';
+  digita(p,'fDigIni','2027-03-01');digita(p,'fDigDias','14');const fim12=p.T('fDigFim');clica(p,'#fDigMarcar');const doze=periodosPlano(p).includes('2027-03-01..2027-03-14:planejado');
+  const q=abre('2026-12-07');comPlano(q);digita(q,'fDigIni','2027-02-01');digita(q,'fDigDias','30');clica(q,'#fDigMarcar');const trinta=periodosPlano(q).includes('2027-02-01..2027-03-02:planejado');
+  const limpo=q.d.getElementById('fDigIni').value===''&&q.d.getElementById('fDigDias').value==='';
+  const ok=/Último dia: sexta-feira, 15\/01\/2027\. São 5 dias corridos/.test(fim5)&&pint5===5&&mesJan&&nada&&pede.length>=1&&/dividir/.test(pede[0])&&cinco
+    &&/14\/03\/2027/.test(fim12)&&doze&&trinta&&limpo;
+  return {ok,obs:`5 dias: "${fim5.slice(0,48)}…", ${pint5} dias destacados, calendário em janeiro ${mesJan} · sem concordância, nada marcado e oferece: ${pede.join(' | ')} · com a concordância, marcou e limpou os campos: ${cinco} · 14 dias depois dos 5: ${doze} · 30 dias: ${trinta}, campos limpos depois: ${limpo}`}});
+caso('Férias — marcação','Marcar digitando: quantidade 0, 31 ou não numérica e primeiro dia que já passou desligam o botão e explicam; digitar não grava nada até clicar em Marcar estes dias',()=>{
+  const p=abre('2026-12-07');comPlano(p);const antes=retratoDados(p);
+  const caso2=(ini,n)=>{digita(p,'fDigIni',ini);digita(p,'fDigDias',n);return [p.d.getElementById('fDigMarcar').disabled,p.T('fDigFim')]};
+  const zero=caso2('2027-01-11','0'),mais=caso2('2027-01-11','31'),letra=caso2('2027-01-11','cinco'),passou=caso2('2026-12-01','5'),vazio=caso2('','');
+  const valido=caso2('2027-01-11','10');const igual=retratoDados(p)===antes;
+  const ok=zero[0]&&/de 1 a 30/.test(zero[1])&&mais[0]&&/de 1 a 30/.test(mais[1])&&letra[0]&&passou[0]&&/já passou/.test(passou[1])&&vazio[0]&&!valido[0]&&/Último dia/.test(valido[1])&&igual;
+  return {ok,obs:`0: ${zero[1]} · 31: ${mais[1]} · "cinco": desligado ${letra[0]} · dia passado: ${passou[1]} · vazio: desligado ${vazio[0]} · 10 dias: ligado ${!valido[0]} · nada gravado ao digitar: ${igual}`}});
+caso('Férias — marcação','Marcar digitando: enquanto a data é digitada (ano parcial como 0002), a tela não se redesenha nem perde o campo; o calendário só muda de mês na saída do campo',()=>{
+  const p=abre('2026-12-07');comPlano(p);const i0=p.d.getElementById('fDigIni');i0.value='0002-01-11';i0.dispatchEvent(new p.w.Event('input',{bubbles:true}));
+  const mesmo=p.d.getElementById('fDigIni')===i0;i0.value='2027-01-11';i0.dispatchEvent(new p.w.Event('input',{bubbles:true}));const ainda=p.d.getElementById('fDigIni')===i0&&!p.d.querySelector('#fMesCard [data-d="2027-01-11"]');
+  i0.dispatchEvent(new p.w.FocusEvent('focusout',{bubbles:true,relatedTarget:p.d.getElementById('fDigDias')}));const foi=!!p.d.querySelector('#fMesCard [data-d="2027-01-11"]'),foco=p.d.activeElement&&p.d.activeElement.id;
+  return {ok:mesmo&&ainda&&foi&&foco==='fDigDias'&&p.d.getElementById('fDigIni').value==='2027-01-11',obs:`campo mantido durante o ano parcial: ${mesmo} · ainda sem trocar de mês: ${ainda} · na saída foi a janeiro: ${foi} · foco seguiu para: ${foco}`}});
+caso('Férias — marcação','Marcar digitando pelo teclado e pelo calendário: o clique no primeiro dia preenche "Primeiro dia"; Enter na quantidade marca; os rótulos dos campos existem',()=>{
+  const p=abre('2026-12-07');comPlano(p);vaiMes(p,'2027-02');clica(p,'#fMesCard [data-d="2027-02-01"]');const pre=p.d.getElementById('fDigIni').value;
+  digita(p,'fDigDias','30');p.d.getElementById('fDigDias').dispatchEvent(new p.w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+  const marcou=periodosPlano(p).includes('2027-02-01..2027-03-02:planejado');
+  const rot=[...p.d.querySelectorAll('.f-digita label')].map(l=>l.firstChild.textContent.trim()).join('|'),viva=p.d.getElementById('fDigFim').getAttribute('aria-live');
+  return {ok:pre==='2027-02-01'&&marcou&&rot==='Primeiro dia|Quantidade de dias'&&viva==='polite',obs:`clique preencheu: ${pre} · Enter marcou 30 dias: ${marcou} · rótulos: ${rot} · último dia anunciado: ${viva}`}});
 
 // ---------- SAÍDA ----------
 (async()=>{
