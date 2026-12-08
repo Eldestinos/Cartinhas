@@ -1783,6 +1783,46 @@ caso('Férias — layout','Abre em Comparar datas; a faixa não tem mais o botã
   const dois=sel(),manteve=!!p.d.querySelector('#fEmail input[data-fe="adiant"][value="sim"]:checked');
   return {ok:abre1&&semBotao&&um===1&&dois===2&&manteve,obs:`abre em Comparar datas: ${abre1} · faixa sem botão de e-mail: ${semBotao} · no e-mail: ${um} período, depois ${dois} · escolha mantida: ${manteve}`}});
 
+// ---------- AUDITORIA DE 08/12/2026 (3.1.1) ----------
+caso('Férias — auditoria 3.1.1','Quantidade inválida (31, 0, 2.5) não vira marcação: clicar no calendário ou dar Enter não grava nada e diz como corrigir; com o campo vazio, marca pelo primeiro e último dia; com 5, o clique é só estudo',()=>{
+  const p=abre();comPlano(p);clica(p,'#fAba-planejar');const res=[];
+  for(const v of ['31','0','2.5']){digita(p,'fDigDias',v);marca(p,'2027-01-04','2027-02-02');const i=p.d.getElementById('fDigDias');
+    i.dispatchEvent(new p.w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));res.push({v,n:periodosPlano(p).length,msg:/Nada foi marcado: a quantidade de dias vai de 1 a 30/.test(p.T('ferias'))||/A quantidade vai de 1 a 30 dias, em número inteiro/.test(p.T('ferias'))})}
+  const livre=/30 dias? livres?|30 livres/.test(p.T('ferias'));
+  digita(p,'fDigDias','5');marca(p,'2027-01-04','2027-02-02');const estudo=periodosPlano(p).length;
+  digita(p,'fDigDias','');marca(p,'2027-01-04','2027-02-02');const vazio=periodosPlano(p).includes('2027-01-04..2027-02-02:planejado');
+  const ok=res.every(x=>x.n===0&&x.msg)&&estudo===0&&vazio;
+  return {ok,obs:res.map(x=>x.v+': '+x.n+' períodos, aviso '+x.msg).join(' · ')+' · com 5: '+estudo+' marcados · campo vazio: marcou '+vazio}});
+caso('Férias — auditoria 3.1.1','"Não solicitar antecipações" como primeira ação vale: 13º e adiantamento em NÃO no resumo e no rascunho, também depois de trocar de aba, e o abono fica',()=>{
+  const p=abre();comPlano(p);campoCiclo(p,'2025-03-15','data-fc','abono','10');const k=p.d.getElementById('fFoco');k.value='2025-03-15';k.dispatchEvent(new p.w.Event('change',{bubbles:true}));
+  clica(p,'#fAba-planejar');marca(p,'2027-01-04','2027-01-23');clica(p,'#fAba-pedido');clica(p,'[data-fx="nao-antecipa-email"]');
+  clica(p,'#fAba-planejar');clica(p,'#fAba-pedido');
+  const r=k2=>!!p.d.querySelector('#fEmail input[data-fe="'+k2+'"][value="nao"]:checked'),res=p.T('fEmail');
+  clica(p,'[data-fx="gerar"]');const c=corpo(p);
+  const ok=r('decimo')&&r('adiant')&&/13º nas férias: não quero/.test(res)&&/adiantamento: não quero/.test(res)&&/não solicito a antecipação da primeira parcela do 13º nas férias nem o adiantamento de férias/.test(c)&&/conversão de 10 dias em abono/.test(c)&&!/A DECIDIR/.test(c);
+  return {ok,obs:'13º não: '+r('decimo')+' · adiantamento não: '+r('adiant')+' · rascunho: '+((c.match(/- 13º[^\n]*/)||['—'])[0]).slice(0,90)}});
+caso('Férias — auditoria 3.1.1','O e-mail oferece a mesma venda que o plano: com direito de 30, só 10 dias; um valor antigo registrado aparece "a confirmar" e o rascunho pede a confirmação',()=>{
+  const p=abre();comPlano(p);const k=p.d.getElementById('fFoco');k.value='2025-03-15';k.dispatchEvent(new p.w.Event('change',{bubbles:true}));
+  clica(p,'#fAba-pedido');radioEm(p,'abono','sim');const ops=()=>[...p.d.querySelectorAll('#fEmail [data-fe="abonoDias"] option')].map(o=>o.value);const o1=ops();
+  clica(p,'[data-fx="gerar"]');const c1=corpo(p);
+  const q=abre();comPlano(q);poeAbono(q,'2025-03-15',12);const kq=q.d.getElementById('fFoco');kq.value='2025-03-15';kq.dispatchEvent(new q.w.Event('change',{bubbles:true}));
+  clica(q,'#fAba-pedido');const o2=[...q.d.querySelectorAll('#fEmail [data-fe="abonoDias"] option')].map(o=>o.textContent);clica(q,'[data-fx="gerar"]');const c2=corpo(q);
+  const ok=o1.join()==='10'&&/conversão de 10 dias em abono/.test(c1)&&o2.length===2&&/10 dias \(um terço do direito\)/.test(o2[0])&&/12 dias \(a confirmar\)/.test(o2[1])&&/venda de 12 dias, diferente de um terço do direito \(10 dias\): peço que me confirme/.test(c2);
+  return {ok,obs:'opções com direito 30: '+o1.join('/')+' · com 12 registrados: '+o2.join(' / ')+' · rascunho: '+((c2.match(/- Abono[^\n]*/)||['—'])[0]).slice(0,110)}});
+caso('Férias — auditoria 3.1.1','Rascunho editado fica guardado por período aquisitivo: trocar o período concessivo e voltar recupera o texto, e ele não aparece no outro',()=>{
+  const p=abre();comPlano(p);const k=p.d.getElementById('fFoco'),troca=v=>{const x=p.d.getElementById('fFoco');x.value=v;x.dispatchEvent(new p.w.Event('change',{bubbles:true}))};
+  troca('2025-03-15');clica(p,'#fAba-pedido');radioEm(p,'adiant','sim');clica(p,'[data-fx="gerar"]');
+  const t=p.d.getElementById('fEmCorpo');t.value='TEXTO DE TESTE DA AUDITORIA';t.dispatchEvent(new p.w.Event('input',{bubbles:true}));
+  troca('2026-03-15');const outro=p.T('fEmail'),vazou=/TEXTO DE TESTE/.test(outro)||/TEXTO DE TESTE/.test(corpo(p));
+  troca('2025-03-15');const volta=corpo(p),esc=!!p.d.querySelector('#fEmail input[data-fe="adiant"][value="sim"]:checked');
+  const ok=!vazou&&volta==='TEXTO DE TESTE DA AUDITORIA'&&esc&&!!p.d.querySelector('[data-fx="email-fecha"]');
+  return {ok,obs:'no outro período: '+(vazou?'VAZOU':'não aparece')+' · de volta: '+(volta||'(vazio)').slice(0,40)+' · escolha do adiantamento mantida: '+esc}});
+caso('Férias — auditoria 3.1.1','Com 10 dias já vendidos, a Dica de Ouro diz "10 dias já vendidos · sem venda adicional" no destaque e na tabela, com os 20 dias que sobram; sem venda, continua "Sem vender dias"',()=>{
+  const p=abre('2026-12-07');comPlano(p);poeAbono(p,'2025-03-15',10);const k=p.d.getElementById('fFoco');k.value='2025-03-15';k.dispatchEvent(new p.w.Event('change',{bubbles:true}));
+  respOuro(p,'','tanto');clica(p,'#fOuroCalc');const L=ouro(p),topo=p.T('fOuro');
+  const ok=L.length>=1&&L.every(x=>/^10 dias já vendidos · sem venda adicional/.test(x.rot)&&x.dias===20)&&/10 dias já vendidos · sem venda adicional/.test(topo)&&!/Sem vender dias/.test(topo)&&/usando 20 dias de férias/.test(topo);
+  return {ok,obs:L.map(x=>x.rot.replace(' ouro','')+' ('+x.dias+')').join(' | ')}});
+
 // ---------- SAÍDA ----------
 (async()=>{
 for(const {id,grupo,nome,fn} of CASOS){

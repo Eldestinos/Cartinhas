@@ -1074,7 +1074,7 @@ const FERIAS_REGRAS={FERIAS_PARAM,FERIAS_DIREITOS,fSoma,fDias,fDur,fAniv,fCiclo,
    ===================================================================================== */
 /* versão do programa: muda a cada publicação e está descrita em VERSOES.md. Aparece no rodapé; o
    atualizar.bat lê o número desta linha. Não confundir com VERSAO_ARQ, que é o formato do arquivo de dados. */
-const VERSAO='3.1.0',VERSAO_DATA='2026-12-07';
+const VERSAO='3.1.1',VERSAO_DATA='2026-12-08';
 {const t='Cartinhas '+VERSAO+' · '+VERSAO_DATA.split('-').reverse().join('/');$('versaoTxt').textContent=t+' · ferramenta de apoio, não oficial'}
 /* aberto em janela própria (atalho com --app), o Cartinhas ocupa a tela toda. O navegador ignora o pedido de abrir
    maximizado quando já está aberto, então a página pede o tamanho, uma vez por janela. Numa aba comum nada acontece. */
@@ -1398,6 +1398,9 @@ function fCliqueDia(d){fAvisoTxt='';fConfirma=null;
   const p=todosPeriodos().find(x=>x.ini<=d&&d<=x.fim);
   if(!fIni&&p){fPainel={tipo:'periodo',id:p.id};renderFerias();return}
   if(!fIni&&d<=todayISO){fPainel={tipo:'msg',natureza:'aviso',msg:'Esse dia já passou. Férias já tiradas entram em "Acrescentar férias já tiradas".'};renderFerias();return}
+  /* quantidade preenchida mas fora de 1 a 30 (ou não inteira): o clique não vira marcação por primeiro e último dia */
+  {const cp=document.getElementById('fDigDias');if(String(fDigDias).trim()&&!fQtdTxt()||cp&&cp.validity&&cp.validity.badInput){fIni=null;
+    fPainel={tipo:'msg',natureza:'aviso',msg:`Nada foi marcado: a quantidade de dias vai de 1 a ${FDIG_MAX}, em número inteiro. Corrija o número para estudar as datas, ou apague o campo para marcar clicando no primeiro e no último dia.`};renderFerias();return}}
   /* com a quantidade digitada, o clique escolhe o primeiro dia e mostra o período: é estudo, nada é marcado */
   if(fQtdTxt()){fIni=null;fDigIni=d;fPainel=null;renderFerias();return}
   if(!fIni){fIni=d;fDigIni=d;fPainel=null;renderFerias();return}
@@ -1425,7 +1428,7 @@ function fEstudo(){const r=fDigitado();if(!r.ok)return null;const cl=fCicloDig()
 /* o ciclo que se está programando (o escolhido no topo) e os dias livres dele, só para leitura */
 function fCicloDig(){try{const cs=ciclosAgora();const c=cs&&fCicloFoco(cs);if(!c)return null;return {c,livre:fSaldo(c,dadosCiclo(c,false),null,todayISO).livre}}catch(e){return null}}
 function fDigitado(){const n=String(fDigDias).trim(),dias=/^\d{1,2}$/.test(n)?+n:NaN,temDias=dias>=1&&dias<=FDIG_MAX,cl=fCicloDig();
-  if(n&&!temDias)return {ok:false,txt:`A quantidade vai de 1 a ${FDIG_MAX} dias.`};
+  if(n&&!temDias)return {ok:false,invalida:true,txt:`A quantidade vai de 1 a ${FDIG_MAX} dias, em número inteiro. Corrija o número, ou apague o campo para marcar clicando no primeiro e no último dia.`};
   /* mais dias do que o saldo: avisa logo, antes de procurar datas */
   if(temDias&&cl&&dias>cl.livre)return {ok:false,txt:cl.livre>0?`No ${nomeCiclo(cl.c)} você tem ${cl.livre} ${cl.livre===1?'dia livre':'dias livres'} para planejar: ${dias} é mais do que isso.`:`No ${nomeCiclo(cl.c)} não há dias livres para planejar.`};
   /* sem primeiro dia: o Cartinhas procura as melhores datas para essa quantidade em cada mês */
@@ -1707,7 +1710,7 @@ function fDicaOuro(c,ctx){
   /* a dica de ouro: mais dias fora por dia de férias; no empate, mais dias fora */
   cen.sort((a,b)=>b.rende-a.rende||b.fora-a.fora||a.n-b.n);
   return {cenarios:cen,livre:s.livre,jaVende:jaVende?d.abono:0,semVenda:jaVende?'':!podeVender?(todayISO>prazoVenda?'o prazo para pedir a venda de dias deste período aquisitivo terminou em '+br(prazoVenda):''):cen.some(x=>x.venda)?'':'com os períodos já registrados, vender dias não fecha nas regras de fracionamento'}}
-const fOuroRot=x=>(x.venda?`Vendendo ${x.venda} dias`:'Sem vender dias')+' · '+(x.n===1?'de uma vez':`em ${x.n} períodos`);
+const fOuroRot=(x,ja)=>(x.venda?`Vendendo ${x.venda} dias`:ja?`${ja} dias já vendidos · sem venda adicional`:'Sem vender dias')+' · '+(x.n===1?'de uma vez':`em ${x.n} períodos`);
 const fOuroNum=v=>v.toFixed(2).replace('.',',');
 /* o que dá para escolher, sem rodar o motor: venda possível ou não, e quantos períodos ainda cabem */
 function fOuroBase(c){const P=fParam(),d=dadosCiclo(c,false),s=fSaldo(c,d,null,todayISO),durs=(d.periodos||[]).map(fDur),tinha=durs.length,maxAb=Math.floor(s.direito*P.abonoFracao+1e-9),prazo=fSoma(c.aqFim,-P.abonoPrazoDias);
@@ -1754,9 +1757,9 @@ function htmlOuro(cs,ctx){const c=fCicloFoco(cs);if(!c)return '';
   if(!lista.length)return h+`<p class="fsem">Não há combinação com essas duas respostas dentro das regras${ev==='sim'&&R.semVenda?': '+esc(R.semVenda):''}. Troque uma das respostas, ou escolha "Tanto faz".</p>`+fecha;
   const o=lista[0].x,oi=lista[0].i,per=x=>x.periodos.map(p=>`<li><b>${br(p.ini)} a ${br(p.fim)}</b> · ${fDur(p)} dias de férias · <b>${p.descanso}</b> seguidos fora</li>`).join('');
   h+=`<div class="f-ouro-top"><p><span class="tag ok">a dica de ouro</span> <b>${o.fora} dias fora usando ${o.dias} dias de férias</b>: ${o.ganho} a mais, ou ${fOuroNum(o.rende)} dia fora para cada dia de férias.</p>
-<p class="msg">${esc(fOuroRot(o))}${o.venda?` (você descansa ${o.dias} e recebe pelos outros ${o.venda})`:''}.</p><ul class="f-ouro-lista">${per(o)}</ul>
+<p class="msg">${esc(fOuroRot(o,R.jaVende))}${o.venda?` (você descansa ${o.dias} e recebe pelos outros ${o.venda})`:''}.</p><ul class="f-ouro-lista">${per(o)}</ul>
 <div class="row"><button type="button" class="pri" data-ouro="${oi}">Marcar estas datas</button></div></div>`;
-  if(lista.length>1)h+=`<h4>As outras combinações das suas respostas, da que mais rende à que menos rende</h4><div class="scroll"><table class="fper fdicas f-ouro-tab"><thead><tr><th>Cenário</th><th>Datas</th><th class="n">Dias de férias</th><th class="n">Dias fora</th><th class="n">Fora por dia</th><th></th></tr></thead><tbody>${lista.map(({x,i},pos)=>`<tr data-cen="${i}"><td>${esc(fOuroRot(x))}${pos===0?' <span class="tag ok">ouro</span>':''}</td><td>${x.periodos.map(p=>`${br(p.ini)} a ${br(p.fim)} (${fDur(p)})`).join('<br>')}</td><td class="n">${x.dias}</td><td class="n"><b>${x.fora}</b></td><td class="n">${fOuroNum(x.rende)}</td><td><button type="button" data-ouro="${i}">Marcar</button></td></tr>`).join('')}</tbody></table></div>`;
+  if(lista.length>1)h+=`<h4>As outras combinações das suas respostas, da que mais rende à que menos rende</h4><div class="scroll"><table class="fper fdicas f-ouro-tab"><thead><tr><th>Cenário</th><th>Datas</th><th class="n">Dias de férias</th><th class="n">Dias fora</th><th class="n">Fora por dia</th><th></th></tr></thead><tbody>${lista.map(({x,i},pos)=>`<tr data-cen="${i}"><td>${esc(fOuroRot(x,R.jaVende))}${pos===0?' <span class="tag ok">ouro</span>':''}</td><td>${x.periodos.map(p=>`${br(p.ini)} a ${br(p.fim)} (${fDur(p)})`).join('<br>')}</td><td class="n">${x.dias}</td><td class="n"><b>${x.fora}</b></td><td class="n">${fOuroNum(x.rende)}</td><td><button type="button" data-ouro="${i}">Marcar</button></td></tr>`).join('')}</tbody></table></div>`;
   h+=`<p class="msg">"Dias fora" conta os dias de férias mais os fins de semana e feriados colados antes e depois de cada período; o que fica entre dois períodos conta uma vez só. ${ev!=='nao'&&R.semVenda?`Sem cenário de venda de dias: ${esc(R.semVenda)}. `:''}Vender dias troca descanso por dinheiro: aqui a comparação é só de tempo fora. Marcar registra a concordância em dividir quando há mais de um período e, no cenário de venda, os dias vendidos.</p>`;
   const cond=condicional(ctx,fSaldo(c,dadosCiclo(c,false),pendencias(c),todayISO));if(cond)h+=`<p class="fprov">${cond}</p>`;
   return h+fecha}
@@ -1878,7 +1881,7 @@ function conflitosLanc(p){if(!p.lancado)return '';
    (PLANO-MESTRE-CARTINHAS.md, "Prazos e lembretes" e "Opções e direitos"). Nada aqui muda o ponto:
    ver um aviso, mudar uma opção ou preparar o e-mail mantém o banco de horas igual. */
 const KFL=KEYM+'.ferias.lembretes';  /* marcos de lembrete já mostrados, por período aquisitivo: estado local deste computador */
-let fLembrete=null,fLembreteFeito='',fOpAberto=null,fEmail=null;
+let fLembrete=null,fLembreteFeito='',fOpAberto=null,fEmail=null,fEmailGuarda={};
 /* Dias que ainda pedem programação: o direito menos o usufruído, o vendido e o APROVADO.
    Planejado é rascunho: continua no saldo do planejamento, mas não encerra os avisos. */
 /* Dias aprovados que caem dentro do prazo do ciclo, cada dia uma vez: o trecho de um período que passou
@@ -2084,13 +2087,18 @@ function iniciaEmail(c,periodo){const d=dadosCiclo(c,false),o=d.opcoes||{},s=fSa
 /* o e-mail mora na aba Pedido à chefia; abrir leva até lá (no período concessivo daquele período aquisitivo) */
 function abreEmail(ciclo,periodo){const cs=ciclosAgora(),c=ciclo||fCicloEmail(cs);if(!c)return;
   if(c.chave!==fCicloFoco(cs)?.chave)fFocoSel=c.chave;
-  if(periodo||!fEmail||fEmail.chave!==c.chave)iniciaEmail(c,periodo);
+  trocaEmail(c);if(periodo||!fEmail)iniciaEmail(c,periodo);
   /* período aquisitivo que não está na escolha do topo (ex.: prazo vencido): o e-mail fica nele até a pessoa trocar o topo */
   const f=fCicloFoco(cs);if(f&&f.chave!==c.chave)fEmail.fixoEm=f.chave;
   fAba='pedido';renderFerias();const e=$('fEmail');e?.scrollIntoView?.({block:'start'});e?.querySelector('input,select,button')?.focus({preventScroll:true})}
+/* o e-mail com escolhas ou rascunho fica guardado na sessão, um por período aquisitivo: trocar e voltar recupera o texto */
+function trocaEmail(c){const E=fEmail;if(E&&E.chave===c.chave)return;if(E&&(E.mexeu||E.rascunho)){delete E.fixoEm;fEmailGuarda[E.chave]=E}
+  fEmail=fEmailGuarda[c.chave]||null;delete fEmailGuarda[c.chave]}
 /* a cada desenho: sem mexida, o e-mail segue o plano; com mexida, períodos novos entram marcados */
-function sincronizaEmail(c){if(!c)return;const E=fEmail;if(E&&E.fixoEm===c.chave)return;if(!E||E.chave!==c.chave||(!E.mexeu&&!E.rascunho)){iniciaEmail(c);return}
+function sincronizaEmail(c){if(!c)return;if(fEmail&&fEmail.fixoEm===c.chave)return;trocaEmail(c);const E=fEmail;if(!E||(!E.mexeu&&!E.rascunho)){iniciaEmail(c);return}
   for(const p of (dadosCiclo(c,false).periodos||[]))if(p.estado!=='usufruido'&&p.fim>=todayISO&&!E.conhecidos.has(p.id)){E.conhecidos.add(p.id);E.sel.add(p.id)}}
+/* as quantidades de venda que o plano oferece em "Dias vendidos (abono)" */
+const fAbonoOps=(maxAb,d)=>(maxAb?[[maxAb,maxAb+' dias (um terço do direito)']]:[]).concat(d.abono>0&&d.abono!==maxAb?[[d.abono,d.abono+' dias (a confirmar)']]:[]);
 const juntaE=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
 function textoEmail(c,E,s,fx){const d=dadosCiclo(c,false),ps=(d.periodos||[]).filter(p=>E.sel.has(p.id)).sort((a,b)=>a.ini<b.ini?-1:1);
   const tot=ps.reduce((a,p)=>a+fDur(p),0),L=['Olá,',''];
@@ -2103,7 +2111,10 @@ function textoEmail(c,E,s,fx){const d=dadosCiclo(c,false),ps=(d.periodos||[]).fi
   L.push(`Período aquisitivo: ${br(c.aqIni)} a ${br(c.aqFim)}. Período concessivo: ${br(c.coIni)} a ${br(c.coFim)}.`);
   L.push('','2. O QUE ESTOU PEDINDO');
   const R={sim:'SIM',nao:'NÃO',decidir:'A DECIDIR'};
-  L.push('- Abono pecuniário (venda de dias): '+(E.abono==='sim'?`SIM. Solicito a conversão de ${E.abonoDias} dias em abono pecuniário, caso esteja dentro do prazo.`:R[E.abono]+'.'));
+  const maxAb=Math.floor(s.direito*FERIAS_PARAM.abonoFracao+1e-9);
+  L.push('- Abono pecuniário (venda de dias): '+(E.abono!=='sim'?R[E.abono]+'.':!maxAb?'SIM. Gostaria de orientação sobre a venda de dias deste período aquisitivo.'
+    :+E.abonoDias===maxAb?`SIM. Solicito a conversão de ${maxAb} dias em abono pecuniário, caso esteja dentro do prazo.`
+    :`SIM. Consta no meu registro a venda de ${E.abonoDias} dias, diferente de um terço do direito (${maxAb} dias): peço que me confirme esse número.`));
   const pd=ps.find(p=>p.id===E.decimoPer&&decimoElegivel(p));
   if(E.decimo==='nao'&&E.adiant==='nao')L.push('- 13º nas férias e adiantamento de férias: NÃO. Para este pedido, não solicito a antecipação da primeira parcela do 13º nas férias nem o adiantamento de férias.');
   else{
@@ -2124,11 +2135,12 @@ function textoEmail(c,E,s,fx){const d=dadosCiclo(c,false),ps=(d.periodos||[]).fi
   return {assunto:ps.length?'Solicitação de programação de férias':'Orientação para programação de férias',corpo:L.join('\n')}}
 function htmlEmail(cs,ctx){const E=fEmail;if(!E)return '';const c=cs.lista.find(x=>x.chave===E.chave);if(!c)return '';
   const d=dadosCiclo(c,false),s=fSaldo(c,d,pendencias(c),todayISO),fx=fFaixa(c,ctx),maxAb=Math.floor(s.direito*FERIAS_PARAM.abonoFracao+1e-9);
+  const abOps=fAbonoOps(maxAb,d);if(abOps.length&&!abOps.some(([v])=>v===+E.abonoDias))E.abonoDias=abOps[0][0];
   const st=estadoRascunho(c,E,s,fx);
   const ps=(d.periodos||[]).filter(p=>p.estado!=='usufruido'&&p.fim>=todayISO).sort((a,b)=>a.ini<b.ini?-1:1),sel=ps.filter(p=>E.sel.has(p.id));
   const tri=(k,rot,expl,extra)=>`<div class="fitem-op"><h4>${rot}</h4><p class="fexpl">${expl}</p><div class="fescolha" role="radiogroup" aria-label="${esc(rot.replace(/^\S+\s/,''))}">${[['sim','Quero'],['nao','Não quero'],['decidir','A decidir']].map(([v,t])=>`<label><input type="radio" name="fe-${k}" data-fe="${k}" value="${v}"${E[k]===v?' checked':''}> ${t}</label>`).join('')}</div>${extra||''}</div>`;
   const resumo=[sel.length?`${sel.length} ${sel.length>1?'períodos':'período'}, ${sel.reduce((a,p)=>a+fDur(p),0)} dias corridos`:'nenhum período escolhido: o rascunho vira um pedido de orientação',
-    'abono: '+({sim:'quero vender '+E.abonoDias+' dias',nao:'não quero',decidir:'a decidir'})[E.abono],'13º nas férias: '+({sim:'quero',nao:'não quero',decidir:'a decidir'})[E.decimo],
+    'abono: '+({sim:maxAb?'quero vender '+E.abonoDias+' dias'+(d.abonoInformado&&+E.abonoDias===d.abono?' (já registrados no plano)':''):'quero, com orientação',nao:'não quero',decidir:'a decidir'})[E.abono],'13º nas férias: '+({sim:'quero',nao:'não quero',decidir:'a decidir'})[E.decimo],
     'adiantamento: '+({sim:'quero'+(E.parcelas?', em '+E.parcelas+' parcelas':''),nao:'não quero',decidir:'a decidir'})[E.adiant]];
   const avisos=[s.provisorio&&'O saldo deste período aquisitivo ainda é provisório: o rascunho pede ao gestor a conferência do saldo.',fx.tipo==='passou'&&'O prazo ordinário já passou: o rascunho pede orientação para regularizar.',!sel.length&&'Sem período escolhido, o rascunho pede orientação em vez de datas.'].filter(Boolean);
   return `<div class="fcard femail" id="fEmail"><h3>Como você quer marcar suas férias?</h3>
@@ -2137,7 +2149,7 @@ function htmlEmail(cs,ctx){const E=fEmail;if(!E)return '';const c=cs.lista.find(
 ${ps.length?ps.map(p=>`<label class="fchk"><input type="checkbox" data-fe="sel" value="${esc(p.id)}"${E.sel.has(p.id)?' checked':''}> ${br(p.ini)} a ${br(p.fim)} — ${fDur(p)} dias corridos (${ESTADO_TXT[p.estado]})</label>`).join('')+`<p class="msg">Total escolhido: ${sel.reduce((a,p)=>a+fDur(p),0)} dias corridos.</p>`
   :'<p>Nenhum período marcado ainda.</p>'}<p class="fexpl">${EXPL.dividir}</p><button type="button" data-fx="ir-calendario">Escolher no calendário</button></div>
 <h4>2. O que você quer pedir</h4>
-${tri('abono','💰 Vender dias de férias (abono pecuniário)',EXPL.abono(s.direito),E.abono==='sim'?`<label class="fcampo">Quantos dias vender<select data-fe="abonoDias">${opcoesSel(Array.from({length:maxAb},(_,i)=>[i+1,(i+1)+' dias']),E.abonoDias)}</select></label>`:'')}
+${tri('abono','💰 Vender dias de férias (abono pecuniário)',EXPL.abono(s.direito),E.abono==='sim'?(abOps.length?`<label class="fcampo">Quantos dias vender<select data-fe="abonoDias">${opcoesSel(abOps,E.abonoDias)}</select></label>`:'<p class="msg">Com este direito não há um terço para vender: o rascunho pede orientação.</p>'):'')}
 ${tri('decimo','💵 Receber parte do 13º nas férias',EXPL.decimo,E.decimo==='sim'&&sel.length?`<label class="fcampo">Em qual período<select data-fe="decimoPer">${opcoesSel([['','escolher…'],...sel.map(p=>[p.id,br(p.ini)+' a '+br(p.fim)])],E.decimoPer||'')}</select></label>`:'')}
 ${tri('adiant','🏦 Receber um adiantamento de férias',EXPL.adiant,`<label class="fcampo">🔄 Parcelas para devolver<select data-fe="parcelas"${E.adiant==='sim'?'':' disabled'}>${opcoesSel([['','—'],...[1,2,3,4,5].map(n=>[n,n+(n>1?' parcelas':' parcela')])],E.parcelas)}</select></label><p class="fexpl">${EXPL.parcelas}</p>`)}
 <div class="fitem-op"><button type="button" data-fx="nao-antecipa-email">✅ Não solicitar antecipações</button><p class="fexpl">${EXPL.nao}</p></div>
@@ -2178,10 +2190,10 @@ function acaoFx(t){const a=t.dataset.fx,cs=ciclosAgora();
   if(a==='ver-datas'){abreAbaFerias('comparar');const e=$('fDicas');if(e)e.scrollIntoView?.({block:'start'});return}
   if(a==='email'){abreEmail();return}
   if(a==='email-periodo'){abreEmail(cicloDoCartao(t),t.closest('[data-pid]').dataset.pid);return}
-  if(a==='email-fecha'){fEmail=null;renderFerias();$('fEmail')?.querySelector('input,select,button')?.focus();return}
+  if(a==='email-fecha'){if(fEmail)delete fEmailGuarda[fEmail.chave];fEmail=null;renderFerias();$('fEmail')?.querySelector('input,select,button')?.focus();return}
   if(a==='ir-calendario'){abreAbaFerias('planejar');mostraCalendario();return}
   if(a==='nao-antecipa'){const c=cicloDoCartao(t);if(c)naoAntecipa(c);return}
-  if(a==='nao-antecipa-email'&&fEmail){fEmail.decimo='nao';fEmail.adiant='nao';fEmail.parcelas='';fEmail.decimoPer=null;renderFerias();return}
+  if(a==='nao-antecipa-email'&&fEmail){fEmail.mexeu=true;fEmail.decimo='nao';fEmail.adiant='nao';fEmail.parcelas='';fEmail.decimoPer=null;renderFerias();return}
   if(a==='gerar'){geraEmail();return}
   if(a==='manter'){const st=rascunhoAgora();if(st&&st.novo){fEmail.rascunho.gerado=st.novo;renderFerias()}return}
   if(a==='copiar'){copiaEmail();return}}

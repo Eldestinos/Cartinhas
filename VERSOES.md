@@ -1,7 +1,7 @@
 # Versões do Cartinhas
 
 A versão em uso aparece no rodapé da página, por exemplo
-`Cartinhas 3.1.0 · 07/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
+`Cartinhas 3.1.1 · 08/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
 
 ## Como o número funciona
 
@@ -17,6 +17,21 @@ A versão do programa não é a versão do arquivo de dados. O `cartinhas-dados.
 formato próprio, que só muda quando o arquivo passa a guardar algo novo.
 
 ## Histórico
+
+### 3.1.1 — 08/12/2026
+
+Correções da auditoria de 08/12/2026, sem mudar nenhuma conta:
+
+- **Planejar**: com um número inválido em **Quantidade de dias** (31, 0, 2,5), clicar no calendário marcava o período
+  pelos dois cliques. Agora nada é marcado e a tela diz como corrigir. Com o campo vazio, a marcação pelo primeiro e
+  pelo último dia continua.
+- **Pedido à chefia**: **Não solicitar antecipações** como primeiro clique voltava a **A decidir**; agora vale.
+- **Pedido à chefia**: a venda de dias oferece o mesmo que o plano (um terço do direito, 10 para quem tem 30), e não mais
+  de 1 a 10. Um número antigo diferente aparece como "a confirmar", e o rascunho pede a confirmação.
+- **Pedido à chefia**: trocar o **Período concessivo** no topo e voltar apagava o rascunho editado. Agora cada período
+  aquisitivo guarda o seu e-mail enquanto a página estiver aberta.
+- **Dica de Ouro**: com dias já vendidos, o cenário dizia "Sem vender dias"; agora diz "10 dias já vendidos · sem venda
+  adicional".
 
 ### 3.1.0 — 07/12/2026
 
