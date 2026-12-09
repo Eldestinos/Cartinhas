@@ -194,12 +194,6 @@ function grava(db, conta, corpo) {
   });
 }
 
-function apaga(db, conta, data) {
-  if (!RE_DATA.test(data)) throw new Recusa('formato', 'Data invalida.');
-  const n = db.prepare('DELETE FROM dias WHERE conta_id = ? AND data = ?').run(conta.id, data).changes;
-  return { apagou: n > 0 };
-}
-
 function feriados(db) {
   return db.prepare('SELECT data, nome, tipo FROM feriados ORDER BY data').all();
 }
@@ -215,4 +209,4 @@ function poeFeriado(db, quem, data, nome, tipo) {
   return { data, nome, tipo: t };
 }
 
-module.exports = { TIPOS, limpaDia, paraFora, meses, mes, umDia, grava, apaga, feriados, poeFeriado, confereTitular };
+module.exports = { TIPOS, limpaDia, paraFora, meses, mes, umDia, grava, feriados, poeFeriado, confereTitular };

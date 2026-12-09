@@ -31,13 +31,17 @@ const TIPOS_ARQUIVO = {
 
 /* ---------- ajudantes de requisicao ---------- */
 
+function decodifica(s) {
+  try { return decodeURIComponent(s); } catch (_) { return s; }
+}
+
 function biscoitos(req) {
   const linha = req.headers.cookie || '';
   const fora = {};
   for (const p of linha.split(';')) {
     const i = p.indexOf('=');
     if (i < 0) continue;
-    fora[p.slice(0, i).trim()] = decodeURIComponent(p.slice(i + 1).trim());
+    fora[p.slice(0, i).trim()] = decodifica(p.slice(i + 1).trim());
   }
   return fora;
 }
@@ -62,7 +66,8 @@ function corpoJson(req, limite = 1024 * 1024) {
 
 function deOnde(req) {
   // Atras do Traefik o endereco real vem no cabecalho; sem ele, usa o soquete.
-  const f = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  // O ultimo endereco da lista e o que o proxy mais proximo viu; o primeiro quem chama pode inventar.
+  const f = String(req.headers['x-forwarded-for'] || '').split(',').pop().trim();
   return f || (req.socket && req.socket.remoteAddress) || '?';
 }
 
@@ -234,7 +239,7 @@ function cria(op = {}) {
     }
 
     if (p.startsWith('/api/convite/') && GET) {
-      const t = decodeURIComponent(p.slice('/api/convite/'.length));
+      const t = decodifica(p.slice('/api/convite/'.length));
       const c = contas.achaConvite(db, t);
       return responde(res, c ? 200 : 410, c ? { vale: true } : { vale: false, erro: 'convite_invalido' });
     }
@@ -255,7 +260,7 @@ function cria(op = {}) {
     }
 
     if (p.startsWith('/api/link/') && GET) {
-      const t = decodeURIComponent(p.slice('/api/link/'.length));
+      const t = decodifica(p.slice('/api/link/'.length));
       const conv = contas.achaConfirmacao(db, t);
       if (conv) return responde(res, 200, { vale: true, tipo: 'convite', matricula: conv.matricula });
       const lnk = contas.achaLinkSenha(db, t);
@@ -317,6 +322,7 @@ function cria(op = {}) {
       const eu = exigeConta(req);
       if (!eu.admin) throw new Recusa('sem_permissao', 'Somente o administrador manda o teste.', 403);
       const b = await corpoJson(req);
+      if (b.para && !contas.emailOk(b.para)) throw new Recusa('email', 'E-mail invalido.');
       const t = correio.textos.teste(base());
       const r = await postal.envia({ para: b.para || eu.email, assunto: t.assunto, corpo: t.corpo });
       return responde(res, 200, { enviado: true, modo: r.modo, para: r.para });
@@ -341,13 +347,6 @@ function cria(op = {}) {
       const b = await corpoJson(req, 4 * 1024 * 1024);
       const r = ponto.grava(db, eu, b);
       return responde(res, r.conflitos.length ? 409 : 200, r);
-    }
-
-    mm = /^\/api\/dia\/(\d{4}-\d{2}-\d{2})$/.exec(p);
-    if (mm && m === 'DELETE') {
-      exigeCabecalho(req);
-      const eu = exigeConta(req);
-      return responde(res, 200, ponto.apaga(db, eu, mm[1]));
     }
 
     if (p === '/api/feriados' && GET) {

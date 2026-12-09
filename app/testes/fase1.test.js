@@ -549,12 +549,11 @@ caso('Dados', 'Cada conta so le e altera os proprios dias', async () => {
     const mB = await b.get('/api/mes/2026-11');
     const dA = mA.dado.dias.find((x) => x.d === '2026-11-03');
     const dB = mB.dado.dias.find((x) => x.d === '2026-11-03');
-    await b.del('/api/dia/2026-11-03');
     const mADepois = await a.get('/api/mes/2026-11');
     return {
       ok: dA.obs === 'so de A' && dB.obs === 'so de B' && mA.dado.dias.length === 1 &&
           mADepois.dado.dias.length === 1 && mADepois.dado.dias[0].obs === 'so de A',
-      obs: `A ve "${dA.obs}" e B ve "${dB.obs}" no mesmo dia · apagar em B nao mexeu em A (${mADepois.dado.dias.length} dia)`,
+      obs: `A ve "${dA.obs}" e B ve "${dB.obs}" no mesmo dia · gravar em B nao mexeu em A (${mADepois.dado.dias.length} dia)`,
     };
   } finally { await c.fecha(); }
 });
@@ -819,6 +818,37 @@ caso('Fase 0', 'O teste de e-mail so roda para o administrador', async () => {
     return {
       ok: dele.status === 403 && meu.status === 200 && ultima.para === ADMIN.email && /teste/i.test(ultima.assunto),
       obs: `usuario comum ${dele.status}, administrador ${meu.status} · a mensagem foi para ${ultima.para}`,
+    };
+  } finally { await c.fecha(); }
+});
+
+caso('Fase 0', 'O teste de e-mail recusa destinatario que nao e e-mail', async () => {
+  const c = await sobe();
+  try {
+    const adm = await admEntra(c);
+    const antes = c.enviadas.length;
+    const r = await adm.post('/api/teste-email', { para: 'a@exemplo.test\r\nBcc: x@exemplo.test' });
+    return { ok: r.status === 400 && c.enviadas.length === antes, obs: `status ${r.status}, mensagens novas ${c.enviadas.length - antes}` };
+  } finally { await c.fecha(); }
+});
+
+caso('Convite', 'Renovar convite cancelado nao fura o limite de vagas', async () => {
+  const c = await sobe();
+  try {
+    const adm = await admEntra(c);
+    const ids = [];
+    for (let i = 1; i <= 9; i++) {
+      const r = await adm.post('/api/convites', { matricula: String(i).padStart(8, '0'), email: `u${i}@exemplo.test` });
+      assert.equal(r.status, 201);
+      ids.push(r.dado.id);
+    }
+    await adm.post(`/api/convites/${ids[0]}/cancelar`);
+    const outro = await adm.post('/api/convites', { matricula: '00000099', email: 'u99@exemplo.test' });
+    const ren = await adm.post(`/api/convites/${ids[0]}/renovar`);
+    const v = (await adm.get('/api/convites')).dado.vagas;
+    return {
+      ok: outro.status === 201 && ren.status === 400 && ren.dado.erro === 'sem_vaga' && v.usadas === 10,
+      obs: `renovar com as vagas cheias: ${ren.status} ${ren.dado.erro} · vagas usadas ${v.usadas}`,
     };
   } finally { await c.fecha(); }
 });

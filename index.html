@@ -429,7 +429,7 @@ const DISP={};
 const ehFeriado=d=>!!DISP[d]||FER.has(d.slice(5))||d===sextaSanta(+d.slice(0,4));
 const mk=(d,tipo,marcas)=>({d,tipo,marcas,srpMarcas:marcas,obs:''});
 
-function save(){if(cur)months[cur]={days,meta};try{localStorage.setItem(KEYM,JSON.stringify({cur,months}))}catch(e){}nuvemAgenda()}
+function save(){if(cur)months[cur]={days,meta};try{localStorage.setItem(KEYM,JSON.stringify({cur,months}))}catch(e){if(typeof status==='function')status('Não consegui salvar neste navegador (espaço cheio?). Conecte o arquivo de dados para não perder o que digitou.')}nuvemAgenda()}
 function load(){try{const v=JSON.parse(localStorage.getItem(KEYM));if(v&&v.months&&Object.keys(v.months).length)return v}catch(e){}
   try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.days)&&v.days.length){const ym=v.days[0].d.slice(0,7);return {cur:ym,months:{[ym]:{days:v.days,meta:v.meta||null}}}}}catch(e){}return null}
 const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);

@@ -150,6 +150,16 @@ function renova(db, quem, id) {
     const c = db.prepare('SELECT * FROM convites WHERE id = ?').get(id);
     if (!c) throw new Recusa('nao_achei', 'Convite nao encontrado.', 404);
     if (c.estado === 'usado') throw new Recusa('usado', 'Esse convite ja foi usado.');
+    // Convite cancelado ou vencido nao segura vaga: renovar volta a pedir uma, e nao pode
+    // deixar dois convites validos para a mesma matricula.
+    const outro = db.prepare(
+      `SELECT id FROM convites WHERE matricula = ? AND id <> ? AND estado IN ('pendente','confirmando') AND expira_em > ?`
+    ).get(c.matricula, id, agora());
+    if (outro) throw new Recusa('ja_convidado', 'Ja existe outro convite valido para essa matricula.');
+    const seguravaVaga = (c.estado === 'pendente' || c.estado === 'confirmando') && c.expira_em > agora();
+    if (!seguravaVaga && contaVagas(db).livres <= 0) {
+      throw new Recusa('sem_vaga', `As ${VAGAS} vagas estao ocupadas entre contas ativas e convites validos.`);
+    }
     const token = geraToken();
     const t = agora();
     db.prepare(

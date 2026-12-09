@@ -15,9 +15,9 @@ ENV NODE_ENV=production \
 
 WORKDIR /app
 
-# So o que o servidor precisa. Testes, scripts de montagem e o migrador ficam de fora
+# So o que o servidor e o backup diario precisam. Testes, scripts de montagem e o migrador ficam de fora
 # (ver .dockerignore): o que entra na imagem e o que roda em producao.
-COPY servidor.js ./
+COPY servidor.js backup.cjs ./
 COPY lib ./lib
 COPY web ./web
 
