@@ -112,6 +112,7 @@ button[disabled]{opacity:.55;cursor:default}
 .faixa{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);
   border-radius:14px;padding:12px 16px;font-size:14px}
 .faixa p{margin:0;flex:1 1 200px}
+.so-direto{display:none}.direto .so-direto{display:block}.direto .so-email{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 @media (min-width:620px){.dias{grid-template-columns:1fr 1fr}}
@@ -167,14 +168,19 @@ button[disabled]{opacity:.55;cursor:default}
   <form class="entrar" id="formConvite">
     <img src="logo.svg" alt="">
     <h2>Convite para o Cartinhas</h2>
-    <p class="mut">Informe a sua matrícula. Se ela conferir com o convite, enviamos um e-mail
+    <p class="mut so-email">Informe a sua matrícula. Se ela conferir com o convite, enviamos um e-mail
       para você criar a sua senha.</p>
+    <p class="mut so-direto">Informe a sua matrícula e escolha uma senha. Se a matrícula conferir com o convite, a sua conta é criada na hora.</p>
     <div>
       <label for="matConvite">Matrícula dos Correios</label>
       <input id="matConvite" inputmode="numeric" maxlength="8" pattern="[0-9]{8}"
              autocomplete="username" placeholder="oito algarismos" required>
     </div>
-    <button class="pri" type="submit">Continuar</button>
+    <div class="so-direto"><label for="senhaConvite">Escolha uma senha (pelo menos 8 caracteres)</label>
+      <input id="senhaConvite" type="password" autocomplete="new-password" minlength="8"></div>
+    <div class="so-direto"><label for="senhaConvite2">Repita a senha</label>
+      <input id="senhaConvite2" type="password" autocomplete="new-password" minlength="8"></div>
+    <button class="pri" type="submit" id="btnConvite">Continuar</button>
     <div class="aviso" id="avisoConvite"></div>
   </form>
 </main>
@@ -208,8 +214,8 @@ button[disabled]{opacity:.55;cursor:default}
     <form id="formConvidar" class="grade2">
       <div><label for="convMat">Matrícula</label>
         <input id="convMat" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" required></div>
-      <div><label for="convEmail">E-mail individual</label>
-        <input id="convEmail" type="email" required></div>
+      <div class="so-email"><label for="convEmail">E-mail individual</label>
+        <input id="convEmail" type="email"></div>
       <button class="pri" type="submit" style="grid-column:1/-1">Criar convite</button>
     </form>
     <div class="aviso" id="avisoConvidar"></div>
