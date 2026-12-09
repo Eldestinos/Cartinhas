@@ -1,7 +1,7 @@
 # Versões do Cartinhas
 
 A versão em uso aparece no rodapé da página, por exemplo
-`Cartinhas 3.1.1 · 08/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
+`Cartinhas 3.1.2 · 09/12/2026`. O `atualizar.bat` também mostra a versão que ficou instalada.
 
 ## Como o número funciona
 
@@ -17,6 +17,18 @@ A versão do programa não é a versão do arquivo de dados. O `cartinhas-dados.
 formato próprio, que só muda quando o arquivo passa a guardar algo novo.
 
 ## Histórico
+
+### 3.1.2 — 09/12/2026
+
+Junta os pedidos #3 e #4 do GitHub, de Marcos:
+
+- **Cartinhas do computador**: quando o navegador não consegue gravar (espaço cheio), aparece um aviso pedindo para
+  conectar o arquivo de dados, em vez de falhar calado.
+- **Servidor do aplicativo** (projeto suspenso): o backup diário entra na imagem do Docker; renovar convite respeita
+  o limite de vagas e um convite válido por matrícula; o e-mail de teste recusa destinatário inválido; o freio de
+  tentativas usa o endereço visto pelo proxy; link malformado responde 410; sai a rota de apagar um dia, que não era usada.
+- **Aplicativo do celular** (projeto suspenso): ícones PNG e atalhos para instalar, tela de abertura e de erro sem
+  sinal, aviso de versão nova, teclado numérico nas horas e melhorias de acessibilidade.
 
 ### 3.1.1 — 08/12/2026
 
