@@ -4,12 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#ffcc00">
+<meta name="theme-color" content="#ffcc00" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#6e6232" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Banco de horas lido do Espelho de Ponto do SRP. Ferramenta de apoio, não oficial.">
 <meta name="apple-mobile-web-app-title" content="Cartinhas">
 <title>Cartinhas</title>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 /* Mesma paleta e mesma voz do Cartinhas do computador, arrumada para a tela do celular:
@@ -28,16 +33,18 @@
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
+button,select,summary,[role=button]{touch-action:manipulation}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;
-  padding-bottom:env(safe-area-inset-bottom)}
+  padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 [hidden]{display:none !important}
 .topo{background:var(--top);color:var(--topink);padding:max(env(safe-area-inset-top),10px) 16px 12px;
   display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20}
 .topo img{width:38px;height:38px;flex:none}
 .topo h1{font:800 20px/1.1 var(--sans);margin:0;flex:1}
 .topo .quem{font-size:13px;opacity:.85;display:block;font-weight:500}
-.icone{min-height:40px;min-width:40px;padding:0 10px;border-radius:10px;border:1px solid light-dark(#10202e33,#ffffff40);
+.icone{min-height:44px;min-width:44px;padding:0 10px;border-radius:10px;border:1px solid light-dark(#10202e33,#ffffff40);
   background:light-dark(#ffffffcc,#ffffff1a);color:inherit;font:600 14px var(--sans)}
 main{padding:16px;max-width:760px;margin:0 auto;display:grid;gap:16px}
 h2{font:700 19px/1.2 var(--sans);margin:0 0 4px}
@@ -56,7 +63,7 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
 input,select,button,textarea{font:inherit;font-size:16px}
 input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
   background:var(--bg);color:var(--ink)}
-button{min-height:46px;padding:0 16px;border-radius:10px;border:1.5px solid var(--b);background:var(--bg);
+button{min-height:48px;padding:0 16px;border-radius:10px;border:1.5px solid var(--b);background:var(--bg);
   color:var(--b);font-weight:600;cursor:pointer}
 button.pri{background:var(--bb);color:#fff;border-color:var(--bb)}
 button.leve{border-color:var(--line);color:var(--ink);background:transparent}
@@ -74,7 +81,7 @@ button[disabled]{opacity:.55;cursor:default}
 .dia{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
 .dia.folga{background:var(--fs)}.dia.feriado{background:var(--fe)}.dia.ferias{background:var(--fr)}
 .dia.hoje{border-color:var(--y);border-width:2px}
-.dia .cab{display:flex;align-items:baseline;gap:8px}
+.dia .cab{display:flex;align-items:baseline;gap:8px;min-height:44px;cursor:pointer;border-radius:8px}
 .dia .data{font:700 16px var(--sans)}
 .dia .sem{color:var(--mut);font-size:13px;flex:1}
 .dia .vale{font:700 15px var(--sans)}
@@ -92,13 +99,40 @@ button[disabled]{opacity:.55;cursor:default}
 .fila{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;
   font-size:14px;display:flex;gap:10px;align-items:center;z-index:10}
 .fila:empty{display:none}
+.fila{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 .entrar{max-width:380px;margin:0 auto;display:grid;gap:12px}
 .entrar img{width:72px;height:72px;margin:8px auto 0}
 .entrar h2{text-align:center}
+/* estados: carregando, sem conexão, instalar, versão nova */
+.centro{min-height:60vh;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center}
+.giro{width:36px;height:36px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--b);animation:gira .9s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.sinal{position:sticky;top:0;z-index:30;background:var(--dbh);color:var(--dbt);font-size:14px;text-align:center;
+  padding:max(env(safe-area-inset-top),6px) 12px 6px;border-bottom:1px solid var(--line)}
+.faixa{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:12px 16px;font-size:14px}
+.faixa p{margin:0;flex:1 1 200px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 @media (min-width:620px){.dias{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
+
+<div class="sinal" id="sinal" role="status" hidden>Sem conexão. O que você editar fica guardado neste aparelho e vai para o servidor quando o sinal voltar.</div>
+<div class="faixa" id="novaVersao" role="status" hidden style="margin:12px 16px">
+  <p>Há uma versão nova do Cartinhas.</p><button class="pri" type="button" id="btnAtualizar">Atualizar agora</button>
+</div>
+
+<!-- ABRINDO e ERRO ao abrir -->
+<main id="telaCarrega" class="centro" aria-busy="true">
+  <div class="giro" aria-hidden="true"></div><p class="mut">Abrindo o Cartinhas…</p>
+</main>
+<main id="telaErro" class="centro" hidden>
+  <h2>Sem conexão com o servidor</h2>
+  <p class="mut">Não consegui abrir o seu ponto agora. Confira o sinal do celular e tente de novo. Nada do que você editou foi perdido.</p>
+  <button class="pri" type="button" id="btnTentar">Tentar de novo</button>
+</main>
 
 <header class="topo" id="topo" hidden>
   <img src="logo.svg" alt="">
@@ -108,7 +142,7 @@ button[disabled]{opacity:.55;cursor:default}
 </header>
 
 <!-- ENTRAR -->
-<main id="telaEntrar" hidden>
+<main id="telaEntrar" hidden aria-label="Entrar">
   <form class="entrar" id="formEntrar" autocomplete="on">
     <img src="logo.svg" alt="">
     <h2>Entrar no Cartinhas</h2>
@@ -193,7 +227,12 @@ button[disabled]{opacity:.55;cursor:default}
 
 <!-- APLICATIVO -->
 <main id="telaApp" hidden>
-  <section>
+  <div class="faixa" id="instalar" hidden>
+    <p id="instalarTexto">Instale o Cartinhas no celular para abrir como um aplicativo, até sem sinal.</p>
+    <button class="pri" type="button" id="btnInstalar" hidden>Instalar</button>
+    <button class="leve" type="button" id="btnDepois">Agora não</button>
+  </div>
+  <section aria-label="Saldo do mês">
     <div class="saldo" id="saldo">
       <small id="saldoLbl">Saldo do mês</small>
       <div class="big" id="saldoBig">—</div>
@@ -202,24 +241,24 @@ button[disabled]{opacity:.55;cursor:default}
     </div>
   </section>
 
-  <section class="cartao">
+  <section class="cartao" id="calculo">
     <h2>Cálculo do dia</h2>
     <p class="mut" id="calcDiaLbl"></p>
     <div class="grade2">
-      <div><label for="cE1">Entrada</label><input id="cE1" inputmode="numeric" placeholder="08:00"></div>
-      <div><label for="cS1">Saída almoço</label><input id="cS1" inputmode="numeric" placeholder="12:00"></div>
-      <div><label for="cE2">Volta almoço</label><input id="cE2" inputmode="numeric" placeholder="13:00"></div>
-      <div><label for="cS2">Saída</label><input id="cS2" inputmode="numeric" placeholder="deixe em branco"></div>
-      <div><label for="cJ">Jornada do dia</label><input id="cJ" inputmode="numeric" placeholder="08:00"></div>
-      <div><label for="cAlvo">Quero fechar o dia em</label><input id="cAlvo" placeholder="0:00"></div>
+      <div><label for="cE1">Entrada</label><input id="cE1" inputmode="numeric" autocomplete="off" enterkeyhint="next" maxlength="5" placeholder="08:00"></div>
+      <div><label for="cS1">Saída almoço</label><input id="cS1" inputmode="numeric" autocomplete="off" enterkeyhint="next" maxlength="5" placeholder="12:00"></div>
+      <div><label for="cE2">Volta almoço</label><input id="cE2" inputmode="numeric" autocomplete="off" enterkeyhint="next" maxlength="5" placeholder="13:00"></div>
+      <div><label for="cS2">Saída</label><input id="cS2" inputmode="numeric" autocomplete="off" enterkeyhint="next" maxlength="5" placeholder="deixe em branco"></div>
+      <div><label for="cJ">Jornada do dia</label><input id="cJ" inputmode="numeric" autocomplete="off" enterkeyhint="next" maxlength="5" placeholder="08:00"></div>
+      <div><label for="cAlvo">Quero fechar o dia em</label><input id="cAlvo" placeholder="0:00" autocomplete="off" enterkeyhint="done"></div>
     </div>
     <div class="linha" style="margin-top:10px">
       <button class="leve" id="btnHoje">Usar batidas de hoje</button>
     </div>
-    <div class="aviso bom" id="calcSaida"></div>
+    <div class="aviso bom" id="calcSaida" role="status" aria-live="polite"></div>
   </section>
 
-  <section class="cartao">
+  <section class="cartao" id="importar">
     <h2>Importar o espelho do SRP</h2>
     <p class="mut">No SRP: <em>Meu Espelho Ponto</em> → escolha o mês → <em>Relatório Espelho de Ponto</em> em PDF.
       Depois escolha o arquivo baixado aqui.</p>

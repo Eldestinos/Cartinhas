@@ -283,6 +283,22 @@ caso('PWA', 'O manifesto instala o aplicativo na tela inicial', async () => {
   } finally { await c.fecha(); }
 });
 
+caso('PWA', 'O manifesto tem ícone 192, 512 e maskable, e os atalhos apontam para a tela', async () => {
+  const c = await sobe();
+  try {
+    const m = await (await fetch(c.base + '/manifest.webmanifest')).json();
+    const falta = [];
+    for (const i of m.icons) { const r = await fetch(c.base + '/' + i.src); if (!r.ok) falta.push(i.src); }
+    const tem = (t, p) => m.icons.some((i) => i.sizes === t && i.purpose === p && i.type === 'image/png');
+    const atalhos = (m.shortcuts || []).every((a) => /^\/\?atalho=(calculo|importar)$/.test(a.url));
+    return {
+      ok: !falta.length && tem('192x192', 'any') && tem('512x512', 'any') && tem('512x512', 'maskable') &&
+          atalhos && m.shortcuts.length === 2 && !m.orientation,
+      obs: falta.length ? 'ícones faltando: ' + falta.join(', ') : 'ícones PNG nos três tamanhos, dois atalhos e sem trava de orientação',
+    };
+  } finally { await c.fecha(); }
+});
+
 caso('PWA', 'O service worker nunca guarda dado de ponto', () => {
   const sw = fs.readFileSync(path.join(WEB, 'sw.js'), 'utf8');
   const temGuarda = /pathname\.startsWith\('\/api\/'\)\s*\)\s*return/.test(sw);

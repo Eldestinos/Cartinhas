@@ -12,7 +12,7 @@ import { criaFila } from './fila.mjs';
 
 const $ = (id) => document.getElementById(id);
 const esc = R.esc;
-const TELAS = ['telaEntrar', 'telaConvite', 'telaSenha', 'telaUsuarios', 'telaApp'];
+const TELAS = ['telaCarrega', 'telaErro', 'telaEntrar', 'telaConvite', 'telaSenha', 'telaUsuarios', 'telaApp'];
 
 let eu = null;              // conta aberta nesta sessao
 let cur = null;             // mes na tela (AAAA-MM)
@@ -30,7 +30,9 @@ async function api(metodo, caminho, corpo) {
     op.headers['content-type'] = 'application/json';
     op.body = JSON.stringify(corpo);
   }
-  const res = await fetch(caminho, op);
+  let res;
+  try { res = await fetch(caminho, op); }
+  catch (_) { return { status: 0, ok: false, dado: {} }; }   // sem sinal: quem chamou decide o que mostrar
   let dado = null;
   try { dado = await res.json(); } catch (_) {}
   return { status: res.status, ok: res.ok, dado: dado || {} };
@@ -42,6 +44,7 @@ function avisa(id, texto, classe) {
   const e = $(id);
   if (!e) return;
   e.className = 'aviso' + (classe ? ' ' + classe : '');
+  e.setAttribute('role', classe === 'ruim' ? 'alert' : 'status');   // leitor de tela anuncia sozinho
   e.innerHTML = texto || '';
 }
 
@@ -57,7 +60,7 @@ function pintaFila(itens) {
   const n = (itens || fila.itens()).length;
   if (!eu) { e.innerHTML = ''; return; }
   if (!n) {
-    e.innerHTML = navigator.onLine ? '' : '<span class="mut">Sem conexão. O que você editar fica guardado aqui.</span>';
+    e.innerHTML = '';   // o aviso de sem sinal fica no topo (#sinal)
     return;
   }
   e.innerHTML = `<span>${n} ${n === 1 ? 'dia ainda não enviado' : 'dias ainda não enviados'}</span>` +
@@ -157,7 +160,9 @@ function poeDia(ym, d) {
 
 function mostra(qual) {
   for (const t of TELAS) $(t).hidden = t !== qual;
-  $('topo').hidden = qual === 'telaEntrar' || qual === 'telaConvite' || qual === 'telaSenha';
+  $('topo').hidden = !['telaApp', 'telaUsuarios'].includes(qual);
+  document.title = qual === 'telaApp' ? 'Cartinhas' : 'Cartinhas · ' + ({ telaUsuarios: 'Usuários', telaEntrar: 'Entrar', telaConvite: 'Convite', telaSenha: 'Senha', telaErro: 'Sem conexão' }[qual] || 'abrindo');
+  const m = $(qual); if (m) m.removeAttribute('aria-busy');
   $('rodape').hidden = false;
   $('btnUsuarios').hidden = !(eu && eu.admin);
 }
@@ -399,7 +404,7 @@ function pintaDias() {
     const classe = r.cred ? 'c' : r.deb ? 'd' : '';
     const naFila = fila.tem(x.d);
     return `<div class="dia ${esc(x.tipo)}${x.d === h ? ' hoje' : ''}${aberto === x.d ? ' aberto' : ''}" data-d="${esc(x.d)}">
-      <div class="cab">
+      <div class="cab" role="button" tabindex="0" aria-expanded="${aberto === x.d}">
         <span class="data">${esc(x.d.slice(8))}/${esc(x.d.slice(5, 7))}</span>
         <span class="sem">${esc(R.WD[R.wd(x.d)])}${x.tipo !== 'util' ? ' · ' + esc({ folga: 'folga', feriado: 'feriado', ferias: 'férias' }[x.tipo]) : ''}</span>
         <span class="vale ${classe}">${esc(vale)}</span>
@@ -423,10 +428,15 @@ function pintaDias() {
   }).join('');
 
   for (const el of $('dias').querySelectorAll('.dia')) {
-    el.querySelector('.cab').onclick = () => {
+    const alterna = () => {
       aberto = aberto === el.dataset.d ? null : el.dataset.d;
       pintaDias();
+      const c = $('dias').querySelector(`[data-d="${aberto || el.dataset.d}"] .cab`);
+      if (c) c.focus({ preventScroll: true });
     };
+    const cab = el.querySelector('.cab');
+    cab.onclick = alterna;
+    cab.onkeydown = (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); alterna(); } };
     for (const campo of el.querySelectorAll('[data-f]')) {
       campo.onchange = () => editaDia(el.dataset.d, campo.dataset.f, campo.value);
     }
@@ -542,6 +552,11 @@ function pintaCalculo(T) {
 
 for (const id of CAMPOS) {
   $(id).addEventListener('input', () => { if (eu) pintaCalculo(R.totals(true, false, dias)); });
+}
+
+/* 0800 vira 08:00 ao sair do campo; o teclado numérico do celular não tem os dois pontos. */
+for (const id of CAMPOS.slice(0, 5)) {
+  $(id).addEventListener('blur', () => { $(id).value = R.comDoisPontos($(id).value).trim(); });
 }
 
 $('btnHoje').addEventListener('click', () => {
@@ -674,6 +689,7 @@ window.addEventListener('popstate', rota);
 
 async function comeca(silencioso) {
   const r = await api('GET', '/api/eu');
+  if (r.status === 0 || r.status >= 500) { mostra('telaErro'); return false; }   // sem sinal não é sair da conta
   if (!r.dado.entrou) { if (!silencioso) paraEntrar(); else mostra('telaEntrar'); return false; }
   eu = r.dado.conta;
   $('quem').textContent = `matrícula ${eu.matricula}${eu.nome ? ' · ' + eu.nome : ''}`;
@@ -685,6 +701,7 @@ async function comeca(silencioso) {
   for (const m of (outros.dado.meses || [])) if (!months[m.ym]) months[m.ym] = { meta: m.meta, dias: [] };
   usaMes(ym);
   mostra('telaApp');
+  pintaInstalar();
   try {
     const guardado = JSON.parse(localStorage.getItem('cartinhas.app.calc') || '[]');
     if (Array.isArray(guardado) && guardado.length === CAMPOS.length) {
@@ -693,14 +710,58 @@ async function comeca(silencioso) {
   } catch (_) {}
   if (!$('cJ').value) $('btnHoje').click();
   envia();
+  const atalho = new URLSearchParams(location.search).get('atalho');   // atalhos do ícone (manifesto)
+  const alvo = atalho && $({ calculo: 'calculo', importar: 'importar' }[atalho] || '_');
+  if (alvo) alvo.scrollIntoView({ block: 'start' });
   return true;
 }
 
-/* ---------- service worker ---------- */
+/* ---------- service worker e versão nova ---------- */
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  const tinha = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js').catch(() => {});
+  // o SW novo assume sozinho; a pessoa escolhe quando recarregar, para não perder o que digitava
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (tinha) $('novaVersao').hidden = false; });
 }
+$('btnAtualizar').addEventListener('click', () => location.reload());
+
+/* ---------- instalar no celular ---------- */
+
+const CH_INSTALAR = 'cartinhas.app.instalar';
+let convite = null;                                   // evento do Chrome/Edge/Android
+const jaInstalado = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+
+function pintaInstalar() {
+  let dispensado = false;
+  try { dispensado = localStorage.getItem(CH_INSTALAR) === 'nao'; } catch (_) {}
+  const mostrar = !!eu && !jaInstalado() && !dispensado && (convite || ios);
+  $('instalar').hidden = !mostrar;
+  $('btnInstalar').hidden = !convite;
+  if (ios && !convite) $('instalarTexto').textContent = 'Para instalar: toque em Compartilhar e depois em “Adicionar à Tela de Início”.';
+}
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); convite = e; pintaInstalar(); });
+window.addEventListener('appinstalled', () => { convite = null; pintaInstalar(); });
+$('btnInstalar').addEventListener('click', async () => {
+  if (!convite) return;
+  convite.prompt();
+  await convite.userChoice.catch(() => {});
+  convite = null;
+  pintaInstalar();
+});
+$('btnDepois').addEventListener('click', () => {
+  try { localStorage.setItem(CH_INSTALAR, 'nao'); } catch (_) {}
+  pintaInstalar();
+});
+
+/* ---------- sem sinal ---------- */
+
+function pintaSinal() { $('sinal').hidden = navigator.onLine; }
+window.addEventListener('online', pintaSinal);
+window.addEventListener('offline', pintaSinal);
+pintaSinal();
+$('btnTentar').addEventListener('click', () => { mostra('telaCarrega'); rota(); });
 
 api('GET', '/api/saude').then((r) => {
   $('versao').textContent = r.ok ? `versão ${r.dado.versao} · ${r.dado.vagas.ativas} de ${r.dado.vagas.total} vagas em uso` : '';
