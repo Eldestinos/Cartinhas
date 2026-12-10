@@ -853,6 +853,27 @@ caso('Convite', 'Renovar convite cancelado nao fura o limite de vagas', async ()
   } finally { await c.fecha(); }
 });
 
+caso('Fase 0', 'Sem STARTTLS o e-mail nao sai nem leva senha em texto aberto', async () => {
+  const recebido = [];
+  const falso = require('node:net').createServer((s) => {
+    s.on('error', () => {});
+    s.write('220 falso\r\n');
+    s.on('data', (d) => { recebido.push(String(d)); s.write('250 ok\r\n'); });
+  });
+  await new Promise((ok) => falso.listen(0, '127.0.0.1', ok));
+  try {
+    const postal = require('../lib/correio').criaCorreio({
+      modo: 'smtp', host: '127.0.0.1', porta: falso.address().port,
+      usuario: 'u', senha: 'segredo', remetente: 'a@exemplo.test', de: 'a@exemplo.test', ehlo: 'teste',
+    });
+    let erro = '';
+    try { await postal.envia({ para: 'b@exemplo.test', assunto: 'x', corpo: 'y' }); }
+    catch (e) { erro = e.message; }
+    const tudo = recebido.join('');
+    return { ok: /STARTTLS/.test(erro) && !/AUTH|MAIL FROM|RCPT/.test(tudo), obs: erro || 'enviou mesmo sem STARTTLS' };
+  } finally { falso.close(); }
+});
+
 caso('Fase 0', 'A pagina do aplicativo pede para ficar fora dos buscadores', async () => {
   const c = await sobe();
   try {

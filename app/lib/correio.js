@@ -100,7 +100,9 @@ async function porSmtp(cfg, msg) {
   try {
     await conversa(s, [220]);
     let r = await manda(s, `EHLO ${cfg.ehlo}`, [250]);
-    if (!implicito && /STARTTLS/i.test(r.texto)) {
+    if (!implicito) {
+      // Senha do e-mail e links de conta nunca vao em texto aberto: sem STARTTLS, nao envia.
+      if (!/STARTTLS/i.test(r.texto)) throw new Error('O servidor de e-mail nao oferece STARTTLS; nada foi enviado.');
       await manda(s, 'STARTTLS', [220]);
       s = await viraTls(s, cfg.host);
       r = await manda(s, `EHLO ${cfg.ehlo}`, [250]);
